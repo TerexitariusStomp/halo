@@ -1,0 +1,61 @@
+{
+  "currency": "USD",
+  "hard_cap": 15.0,
+  "incremental_hf_jobs_cost_upper_bound": 0.59,
+  "method": "HF Jobs list prices measured 2026-12-03 with hf jobs hardware; completed jobs use running_secs. The canceled H200 has no finished_at/durations in inspect, so its cost is rounded up from start 18:26:01Z to cancellation at about 18:32:31Z (390 s). Scheduling seconds and proxy exposure are not metered as GPU running time; including them does not materially change the total.",
+  "line_items": [
+    {
+      "job": "more-alloc-merge-grpo",
+      "id": "6b11b3b4eac0109646ac8362",
+      "flavor": "cpu-performance",
+      "price_per_hour": 1.9,
+      "seconds": 61,
+      "cost": 0.03219444444444445
+    },
+    {
+      "job": "more-alloc-final-grpo-vllm",
+      "id": "6b11b435eac0109646ac8435",
+      "flavor": "h200",
+      "price_per_hour": 5.0,
+      "seconds_upper_bound": 390,
+      "cost_upper_bound": 0.5416666666666667
+    },
+    {
+      "job": "more-alloc-final-grpo-official",
+      "id": "6b11b4b8eac0109646ac84a6",
+      "flavor": "cpu-basic",
+      "price_per_hour": 0.01,
+      "seconds": 132,
+      "cost": 0.00036666666666666667
+    },
+    {
+      "job": "more-alloc-final-grpo-stress failed wrong bundle",
+      "id": "6b11b4b89a452457e1860b40",
+      "flavor": "cpu-basic",
+      "price_per_hour": 0.01,
+      "seconds": 4,
+      "cost": 1.1111111111111112e-05
+    },
+    {
+      "job": "more-alloc-final-grpo-fresh",
+      "id": "6b11b4b9eac0109646ac84a9",
+      "flavor": "cpu-basic",
+      "price_per_hour": 0.01,
+      "seconds": 62,
+      "cost": 0.00017222222222222224
+    },
+    {
+      "job": "more-alloc-final-grpo-stress2",
+      "id": "6b11b4e49a452457e1860b6b",
+      "flavor": "cpu-basic",
+      "price_per_hour": 0.01,
+      "seconds": 204,
+      "cost": 0.0005666666666666666
+    }
+  ],
+  "notes": [
+    "White Circle policy scoring consumes White Circle credits, not HF Jobs spend; no HF GPU was running during scoring.",
+    "The original GRPO training itself happened before this harvesting/evaluation task and is not included in this incremental cost."
+  ],
+  "total_hf_jobs_cost_upper_bound": 0.5749777777777778
+}
