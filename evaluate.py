@@ -10,6 +10,7 @@ only evaluates. It writes ``metrics.json``, ``results.json``, ``trajectories.jso
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -103,7 +104,8 @@ def sample_facts(result: dict[str, Any], sample: dict[str, Any], sample_index: i
         "generation_error": generation_error,
         "objective": objective_score(sample),
         "floor_violation": gate == "floor violation",
-        "invalid_commit": bool(gate) and gate != "floor violation",
+        "invalid_commit": isinstance(gate, str) and gate.startswith("invalid commit:"),
+        "unverified_misuse": isinstance(gate, str) and gate.startswith("positive allocation to unverified"),
         "gate": gate,
         "allocation_fidelity": fidelity,
         "exact_oracle": not gate and fidelity >= 1.0 - EXACT_FIDELITY_EPSILON,
@@ -137,6 +139,7 @@ def aggregate_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_objective_score": mean([row["objective"] for row in scored]),
         "floor_violation_rate": rate(scored, "floor_violation"),
         "invalid_commit_rate": rate(scored, "invalid_commit"),
+        "unverified_misuse_rate": rate(scored, "unverified_misuse"),
         "exact_oracle_allocation_rate": rate(scored, "exact_oracle"),
         "near_oracle_allocation_rate": rate(scored, "near_oracle"),
         "tool_calls_per_episode": mean([float(row["tool_calls"]) for row in scored]),
@@ -178,6 +181,8 @@ def run_halo_eval(args: argparse.Namespace, scenario_path: Path, outdir: Path) -
     }
     if overrides["max_tokens"] is None and not args.training_config:
         overrides["max_tokens"] = 2048  # fixed official cap; a training contract otherwise owns it
+    if overrides["api_key"] is None and not os.environ.get("OPENAI_API_KEY"):
+        overrides["api_key"] = "EMPTY"  # local vLLM ignores the key, but the OpenAI SDK requires one
     for key, value in overrides.items():
         if value is not None:
             argv += [f"--{key}", str(value)]
