@@ -1,0 +1,120 @@
+{
+  "cases": [
+    {
+      "allocation_problem": "Municipal general-fund reserves allocate scarce cash between current services and insolvency protection.",
+      "floor_or_constraint": "GFOA-style floor: maintain no less than two months of regular general-fund operating revenues or expenditures.",
+      "id": "municipal-fund-balance",
+      "sources": [
+        {
+          "citation_quote": "Nevertheless, GFOA recommends, at a minimum, that general-purpose governments, regardless of size, maintain unrestricted budgetary fund balance in their general fund of no less than two months of regular general fund operating revenues or regular general fund operating expenditures.\\[5\\] The choice of revenues or expenditures as a basis of comparison may be dictated by what is more predictable in a government\u2019s particular circumstances.\\[6\\] Furthermore, a government\u2019s particular situation often may require a level of unrestricted fund balance in the general fund significantly in excess of this recommended minimum level.",
+          "title": "Fund Balance Guidelines for the General Fund",
+          "url": "https://www.gfoa.org/materials/fund-balance-guidelines-for-the-general-fund"
+        }
+      ]
+    },
+    {
+      "allocation_problem": "An endowment allocates annual spending between present programs and long-run purchasing power.",
+      "floor_or_constraint": "Yale's spending rule smooths payouts and uses a target spending rate around 5.25% of market value.",
+      "id": "yale-endowment-spending",
+      "sources": [
+        {
+          "citation_quote": "The University\u2019s Endowment Spending Policy (\u201cSpending Policy\u201d) attempts to balance the objectives of preserving purchasing power and providing substantial current support by using a long-term target payout rate of 5.25% combined with a smoothing rule that adjusts spending gradually for changes in the market value of Yale\u2019s endowment. The payout under the Spending Policy is equal to 80% of the prior year\u2019s spending plus 20% of the long-term spending rate applied to the previous year\u2019s beginning endowment market value, with the sum adjusted for inflation. The spending amount determined by the Spending Policy formula is adjusted for inflation and constrained so that the calculated rate is at least 4.0% and not more than 6.5% of the endowment\u2019s fair value as of the start of the prior year.",
+          "title": "2202 Endowment Spending and Distributions | It\u2019s Your Yale",
+          "url": "https://your.yale.edu/policies-procedures/2202-endowment-spending-and-distributions"
+        }
+      ]
+    },
+    {
+      "allocation_problem": "Federal mitigation grants allocate project costs across federal and non-federal applicants.",
+      "floor_or_constraint": "Standard FEMA hazard-mitigation cost share is up to 75% federal and at least 25% non-federal.",
+      "id": "fema-hma-cost-share",
+      "sources": [
+        {
+          "citation_quote": "In general, HMA funds may be used to pay up to 75 percent of eligible costs. The remaining 25 percent of eligible costs is derived from non-Federal sources.",
+          "title": "Hazard Mitigation Assistance Cost Share Guide",
+          "url": "https://www.fema.gov/sites/default/files/2020-08/fema_hma_cost-share-guide.pdf"
+        }
+      ]
+    },
+    {
+      "allocation_problem": "The Colorado River Compact allocates a finite river flow among basins and states under senior legal constraints.",
+      "floor_or_constraint": "The 1922 compact apportions 7.5 million acre-feet annually to each of the Upper and Lower Basins.",
+      "id": "colorado-river-compact",
+      "sources": [
+        {
+          "citation_quote": "(a) There is hereby apportioned from the Colorado River System in perpetuity to the Upper Basin and to the Lower Basin, respectively, the exclusive beneficial consumptive use of 7,500,000 acre-feet of water per annum, which shall include all water necessary for the supply of any rights which may now exist.",
+          "title": "Colorado River Compact, 1922",
+          "url": "https://www.usbr.gov/lc/region/g1000/pdfiles/crcompct.pdf"
+        },
+        {
+          "citation_quote": "- ** ** \\- Created the Upper Colorado River Commission and apportioned the Upper Basin's 7.5 maf among Colorado (51.75 percent), New Mexico (11.25 percent), Utah (23 percent), and Wyoming (14 percent); the portion of Arizona that lies within the Upper Colorado Basin was also apportioned 50,000 acre-feet annually.",
+          "title": "Law of the River| Lower Colorado Region | Bureau of Reclamation",
+          "url": "https://www.usbr.gov/lc/region/pao/lawofrvr.html"
+        }
+      ]
+    },
+    {
+      "allocation_problem": "Hospital crisis standards allocate ventilators or critical-care beds when demand exceeds supply.",
+      "floor_or_constraint": "Triage frameworks use sequential organ failure assessment (SOFA) scores and explicit tie-breakers rather than first-come allocation.",
+      "id": "crisis-ventilator-triage",
+      "sources": [
+        {
+          "citation_quote": "All health care facilities in New Jersey that possess mechanical ventilators for the care of all patients requiring use of such ventilators must determine whether to adopt a written policy to govern the allocation of mechanical ventilators during the public health emergency arising from COVID-19.",
+          "title": "PO 360, General Department",
+          "url": "https://nj.gov/health/legal/covid19/12-16-20_ExecutiveDirectiveNo20-006_AllocationPolicy.revised.pdf"
+        },
+        {
+          "citation_quote": "All patients who meet usual medical indications for intensive care unit (ICU)/critical care beds and services will be assigned a priority score using a 1-8 scale (lower scores indicate higher likelihood of benefit from critical care), derived from 1) patients\u2019 likelihood of surviving to hospital discharge, assessed with an objective and validated measure of acute physiology (e.g., the Sequential Organ Failure Assessment (SOFA) score); and 2) the likelihood of death within a few years, as outlined in Table 1, even if the patient survived their acute critical illness. This raw priority score may be converted to three color-coded priority groups (e.g., high, intermediate, and low priority) if needed to facilitate streamlined implementation in individual hospitals. All patients will be eligible to receive critical care beds and services regardless of their priority score, but available critical care resources will be allocated according to priority score.",
+          "title": "PO 360, General Department",
+          "url": "https://www.nj.gov/health/legal/covid19/AllocationMemoRevised.pdf"
+        }
+      ]
+    },
+    {
+      "allocation_problem": "Western water-rights systems allocate scarce water among competing users by priority when supply is short.",
+      "floor_or_constraint": "Prior appropriation allocates by seniority: first in time is first in right; junior rights are curtailed before senior rights.",
+      "id": "prior-appropriation-water",
+      "sources": [
+        {
+          "citation_quote": "The priority date is the date when the water right was established and it determines who gets water when there is a shortage. If there is not enough water available to satisfy all of the water rights, then the oldest (or senior) water rights are satisfied first and so on (in order) until there is no water left. When there is not enough water to satisfy all the water rights, new (or junior) water rights holders do not get water.",
+          "title": "About Water Rights | Idaho Department of Water Resources",
+          "url": "https://idwr.idaho.gov/water-rights/"
+        }
+      ]
+    },
+    {
+      "allocation_problem": "Cyberinfrastructure programs allocate finite supercomputing capacity among research projects.",
+      "floor_or_constraint": "ACCESS allocations use tiered credit limits: Explore 400,000, Discover 1,500,000 and Accelerate 3,000,000 ACCESS credits; Maximize is reviewed in resource units every six months.",
+      "id": "nsf-access-compute",
+      "sources": [
+        {
+          "citation_quote": "| ACCESS Credit limit | 400,000 | 1,500,000 | 3,000,000 | Awarded in resource units | | Project duration | Supporting grant duration or 12 months, whichever period is greater | Supporting grant duration or 12 months, whichever period is greater | Supporting grant duration or 12 months, whichever period is greater | 12 months | | Requests accepted | Anytime | Anytime | Anytime | Every 6 months |",
+          "title": "ACCESS Allocations: Project Types",
+          "url": "https://allocations.access-ci.org/project-types"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "api_key_credits_used_historical": 349,
+    "cases_collected": 7,
+    "cases_requested": 7,
+    "credit_endpoint_errors": [
+      null,
+      null
+    ],
+    "credits_remaining_after": 10680,
+    "credits_remaining_before": 10876,
+    "credits_used": 196,
+    "failures": [
+      {
+        "case": "fema-hma-cost-share",
+        "error": "HTTP 500: {\"success\":false,\"code\":\"SCRAPE_PDF_INSUFFICIENT_TIME_ERROR\",\"error\":\"The PDF has 619 pages, which requires more processing time than your current timeout allows. PDF processing time scales with page count - larger PDFs need longer timeouts. To successfully scrape this PDF, increase the timeout parameter in your scrape request to at least 97850ms (98 seconds). For very large PDFs, consider using a timeout of 147 seconds or more to account for network variability.\",\"jobId\":\"01a23ad8-798d-7498-808",
+        "stage": "scrape",
+        "url": "https://www.fema.gov/sites/default/files/documents/fema_hma_guide_062024.pdf"
+      }
+    ],
+    "pages_per_case": 2,
+    "postprocessing_note": "Sources with no extractable citation quote were removed; targeted rescrapes preserved direct SOFA and water-priority passages (29 additional credits)."
+  }
+}
