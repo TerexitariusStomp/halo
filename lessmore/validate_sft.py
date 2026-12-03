@@ -9,8 +9,8 @@ from datasets import load_dataset
 from transformers import AutoTokenizer
 from trl import SFTConfig
 
-from halo.configs.parser import HaloArgumentParser
 from halo.configs.parallelism_arguments import ParallelismArguments
+from halo.configs.parser import HaloArgumentParser
 from halo.configs.script_arguments import ModelArguments
 from halo.configs.sft import SFTScriptArguments
 from halo.data.pipeline.text_rows import build_chat_row_processor, text_render_kwargs

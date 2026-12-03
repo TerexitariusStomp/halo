@@ -1,6 +1,11 @@
 #!/usr/bin/env python
 """Collect real allocation/constraint grounding cases with Firecrawl search and scrape APIs."""
-import argparse, json, re, time, urllib.error, urllib.request
+import argparse
+import json
+import re
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -23,17 +28,20 @@ CASES = [
 def request_json(method, path, key, payload=None, tries=5):
     data = None if payload is None else json.dumps(payload).encode()
     for attempt in range(tries):
-        time.sleep(max(0.0, 4.5 - (time.time() - LAST_CALL[0]))); LAST_CALL[0] = time.time()
+        time.sleep(max(0.0, 4.5 - (time.time() - LAST_CALL[0])))
+        LAST_CALL[0] = time.time()
         req = urllib.request.Request(API + path, data=data, headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"}, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=180) as r: return json.load(r), None
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.load(r), None
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:500]
             retry = e.code in (408,409,425,429) or e.code >= 500
             err = f"HTTP {e.code}: {detail}"
         except Exception as e:
             retry, err = True, f"{type(e).__name__}: {e}"
-        if not retry or attempt == tries - 1: return None, err
+        if not retry or attempt == tries - 1:
+            return None, err
         time.sleep(min(30, 2 ** attempt + 0.2))
     return None, "unreachable"
 
@@ -53,8 +61,10 @@ def choose_urls(results, prefer, count=2):
     for x in sorted(results, key=rank):
         u = x.get("url","")
         if u and u not in seen and u.startswith("http"):
-            seen.add(u); rows.append(x)
-        if len(rows) == count: break
+            seen.add(u)
+            rows.append(x)
+        if len(rows) == count:
+            break
     return rows
 
 
@@ -73,8 +83,10 @@ def quote(markdown, terms, hint=""):
     for s in chunks:
         low = s.lower()
         score = (8 if hint and hint.lower() in low else 0) + sum(2 for t in terms if t.lower() in low) + sum(1 for x in re.findall(r"(?:\d+(?:\.\d+)?\s*(?:%|percent)|\d[\d,.]*\s*(?:million|acre-feet|months|credits))", low))
-        if score: scored.append((score, len(s), s))
-    if not scored: return "No concise matching quote extracted; inspect raw scrape."
+        if score:
+            scored.append((score, len(s), s))
+    if not scored:
+        return "No concise matching quote extracted; inspect raw scrape."
     return max(scored, key=lambda x:(x[0],-abs(x[1]-300)))[2][:900]
 
 
@@ -89,7 +101,8 @@ def main():
     for case in CASES:
         res, err = request_json("POST", "/search", key, {"query":case["query"],"limit":6})
         if err or not res or not res.get("success"):
-            failures.append({"case":case["id"],"stage":"search","error":err or "search unsuccessful"}); continue
+            failures.append({"case":case["id"],"stage":"search","error":err or "search unsuccessful"})
+            continue
         searches[case["id"]] = res
         chosen = [{"url":u} for u in case.get("urls", [])] or choose_urls(res.get("data",{}).get("web",[]), case["prefer"], min(args.pages_per_case, case.get("pages", 2)))
         pages = []
@@ -97,7 +110,8 @@ def main():
             url = picked["url"]
             scr, serr = request_json("POST", "/scrape", key, {"url":url,"formats":["markdown"],"onlyMainContent":True,"timeout":60000})
             if serr or not scr or not scr.get("success"):
-                failures.append({"case":case["id"],"stage":"scrape","url":url,"error":serr or "scrape unsuccessful"}); continue
+                failures.append({"case":case["id"],"stage":"scrape","url":url,"error":serr or "scrape unsuccessful"})
+                continue
             data = scr.get("data",{})
             md = data.get("markdown") or ""
             meta = data.get("metadata") or {}
@@ -122,7 +136,8 @@ def main():
         plain.append("")
     for name,obj in [("cases.json",result),("raw-firecrawl.json",raw),("cases.txt","TEXT")]:
         text = "\n".join(plain) if obj == "TEXT" else json.dumps(obj, indent=2, sort_keys=True)
-        if key in text: raise RuntimeError("refusing to write output containing API key")
+        if key in text:
+            raise RuntimeError("refusing to write output containing API key")
         (OUT/name).write_text(text)
     print(json.dumps(result["metadata"], indent=2, sort_keys=True))
 

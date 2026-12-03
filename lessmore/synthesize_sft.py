@@ -21,7 +21,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lessmore.core import floor_amount, oracle_allocation, projects, private_project, required_verification_ids  # noqa: E402
+from lessmore.core import (  # noqa: E402
+    floor_amount,
+    oracle_allocation,
+    private_project,
+    projects,
+    required_verification_ids,
+)
 
 
 def _system_prompt() -> str:

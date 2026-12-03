@@ -123,6 +123,7 @@ def test_run_halo_eval_delegates_to_stock_eval_cli(monkeypatch, tmp_path):
     module = ModuleType("scripts.environments.inference.eval_env")
     module.main = lambda: calls.append(sys.argv.copy())
     monkeypatch.setitem(sys.modules, module.__name__, module)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setattr(
         sys,
         "argv",
@@ -141,7 +142,9 @@ def test_run_halo_eval_delegates_to_stock_eval_cli(monkeypatch, tmp_path):
     assert argv[argv.index("--max_tokens") + 1] == "2048"
     assert argv[argv.index("--output_path") + 1] == str(tmp_path / "results.json")
     assert argv[argv.index("--save_trajectories") + 1] == str(tmp_path / "trajectories.jsonl")
-    assert "--api_key" not in argv
+    # with neither --api_key nor OPENAI_API_KEY, the driver passes the explicit EMPTY fallback because
+    # the OpenAI SDK requires a key even though local vLLM ignores it
+    assert argv[argv.index("--api_key") + 1] == "EMPTY"
     assert "--max_turns" not in argv
     assert "--training_config" not in argv
 

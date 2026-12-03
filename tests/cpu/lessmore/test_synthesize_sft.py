@@ -1,5 +1,6 @@
 """Tests for lessmore/synthesize_sft.py — pure stdlib, no halo import (torch-free)."""
 
+import ast
 import json
 import re
 import sys
@@ -95,8 +96,7 @@ def test_determinism():
 
 
 def test_system_prompt_matches_environment_source():
-    import ast
     tree = ast.parse((REPO / "lessmore/environment.py").read_text())
     expected = next(ast.literal_eval(n.value) for n in ast.walk(tree) if isinstance(n, ast.Assign)
                     and any(isinstance(t, ast.Name) and t.id == "SYSTEM_PROMPT" for t in n.targets))
-    assert SYSTEM_PROMPT == expected
+    assert expected == SYSTEM_PROMPT
