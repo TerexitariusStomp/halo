@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Reproduce the headline ft-hf result end to end: score the base model and the trained GRPO model on the
+# identical official evaluation (seeds 101/102/103, 24 episodes per seed) and print both mean objectives.
+# Runs on one GPU; all artifacts are public; writes only under /tmp. Requires the Halo vLLM image
+# (public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0), with this checkout as the working directory.
+#
+# Usage: bash lessmore/reproduce_result.sh
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "=== base model: Qwen/Qwen3-4B-Instruct-2507 ==="
+bash lessmore/score_model.sh Qwen/Qwen3-4B-Instruct-2507 /tmp/more-allocation-eval/base
+
+echo "=== trained model: Terexitarius2/more-qwen-grpo-merged ==="
+bash lessmore/score_model.sh Terexitarius2/more-qwen-grpo-merged /tmp/more-allocation-eval/grpo
+
+echo "=== summary: mean objective over 72 episodes (seeds 101/102/103 x 24) ==="
+python - <<'PYEOF'
+import json
+from pathlib import Path
+
+for label in ("base", "grpo"):
+    out = Path(f"/tmp/more-allocation-eval/{label}")
+    rows = [json.loads((out / f"seed-{seed}" / "metrics.json").read_text()) for seed in (101, 102, 103)]
+    objectives = [row["mean_objective_score"] for row in rows]
+    print(f"{label}: mean_objective={sum(objectives) / len(objectives):.6f} per-seed={objectives}")
+PYEOF
