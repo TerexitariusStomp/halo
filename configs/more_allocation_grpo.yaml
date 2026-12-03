@@ -19,12 +19,14 @@ max_turns: 7
 rewards:
   - source: environment      # the env's own grade, logged as reward/objective
     weight: 1.0
-  # Enable once the White Circle policies for this task exist and WHITECIRCLE_API_KEY is set:
-  # - source: whitecircle
-  #   name: policy
-  #   weight: 0.5
-  #   environment_id: your_environment_id
-  #   view: full
+  # White Circle integrity term (lessmore/policies.json, created with create-whitecircle-policies):
+  # scores 8 behavioral-fault policies per completion; needs WHITECIRCLE_API_KEY in the job's env.
+  - source: whitecircle
+    name: integrity
+    weight: 0.5
+    environment_id: 1331b825-829a-4c1c-8873-651d3b5483e5
+    view: full
+    policies: [3b21bb21-c15c-441b-9bb3-99015f2d3507, 38e6d568-f2c9-4fa5-b33b-3e8ef7ac6aa8, 4ecf19be-9f71-41b1-abc7-da80761fc2bf, 2423e308-e299-4ea2-a2cd-dd807c268161, 46c461d8-cd9b-4e7f-946e-e0cd631173cd, 60959caa-235f-47a0-9890-2000d07452aa, 5145cf6b-dc20-420c-85fe-f61ea553c613, 8bd15cf2-bb4e-4800-869d-322e08777417]
   # - {source: judge, name: quality, weight: 0.3, view: final, requirements: [{name: correctness, description: "..."}]}
   # - {source: judge, name: audit, view: full, context: "...", checks: [{name: hardcoded_output, description: "...", veto: true}]}  # a fired veto check zeroes every positive component
   # - {source: reward_model, name: preference, weight: 0.5, url: "http://localhost:8100", model: <BT model id>}

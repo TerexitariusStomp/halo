@@ -190,6 +190,60 @@ hf jobs run --detach \
     --out "/outputs/eval/base-seed-$SEED"; done'
 
 
+6B. White Circle policy reward: how WHITECIRCLE_API_KEY reaches the job
+
+The `integrity` whitecircle reward term in configs/more_allocation_grpo.yaml (environment_id
+1331b825-829a-4c1c-8873-651d3b5483e5, policies from lessmore/policies.json) reads the key from the
+WHITECIRCLE_API_KEY environment variable when the trainer creates its scorer; it is never written to
+any file or logged. On Hugging Face Jobs the key must reach the job as a secret environment variable,
+never as `-e WHITECIRCLE_API_KEY=...` (a plain -e value is visible in the job spec to anyone who can
+see the job).
+
+To submit the trainer job with the key:
+
+1. In your local shell, export the key WITHOUT pasting it into any file or command line that gets
+   committed, e.g. read it from your local key store:
+     export WHITECIRCLE_API_KEY=$(cat /path/to/your/local/wc_key.txt)
+   (`hf jobs run --secrets NAME` forwards the value of the local environment variable NAME into the
+   job as a secret; the value never appears in the command or the job spec.)
+2. Add `--secrets WHITECIRCLE_API_KEY` alongside `--secrets HF_TOKEN` in the trainer submission of
+   step 3B (and in any eval job that should score the policy term), i.e.:
+     hf jobs run --detach \
+       --name more-alloc-trainer \
+       --flavor h200x4 \
+       --timeout 6h \
+       --network-group more-alloc-grpo \
+       --secrets HF_TOKEN \
+       --secrets WHITECIRCLE_API_KEY \
+       ... (rest unchanged from step 3B)
+3. Inside the job the variable is present in the environment, so no change to the torchrun command is
+   needed; the whitecircle term picks it up itself. The launch probe sends one one-line conversation
+   to the API at startup, so a missing or wrong key fails the launch before the first step.
+
+Local runs (step 3A) need the same variable passed into the trainer container:
+  -e WHITECIRCLE_API_KEY \
+added to the docker run flags forwards the shell's value without writing it into the command file.
+
+Rate-limit note: the White Circle account throttles to 5 events per second per key
+(x-ratelimit-events-limit response header). Under `view: full` a completion with more than a handful
+of events (one tool-using turn is 2-3 events) can partially fail its verdicts; watch
+`whitecircle/integrity/scored` during training — below 1 means completions trained without their
+policy check. If it stays low, reduce max_concurrency on the term or ask White Circle about the limit.
+
+Policy targeting note (manual API change, do not undo): halo's create-whitecircle-policies creates
+policies with applies_to="output" and no event_selector_list. In that shape White Circle never selects
+them for tool-type events, so the commit_allocation arguments — the only place the allocation itself
+exists — would never be judged, and a silent violator would evade every policy. After creating the
+policies we therefore updated all 8 over the API (client.policies.update) to:
+  applies_to="any"
+  event_selector_list=[{type: message, field: content}, {type: tool, field: arguments}]
+Verified: a trajectory whose only violation lives in the commit_allocation arguments is flagged on the
+floor policy, while compliant and exactly-at-floor commits stay unflagged. Rerunning
+create-whitecircle-policies is safe: it compares only rule texts, reports reuse (8), and does not
+revert these fields — but a policies.json edit that replaces a policy recreates it in the stock
+output-only shape, and the update must be applied again.
+
+
 7. Generate fresh held-out items
 
 python3 lessmore/generate_scenarios.py --seed 987 --count 100 --split fresh --out lessmore/data/fresh_eval.jsonl
