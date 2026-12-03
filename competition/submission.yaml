@@ -28,13 +28,13 @@ track: "ft-hf"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: [nebius, firecrawl, white-circle]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Tool-use SFT+GRPO on a floor-constrained allocation environment: Qwen3-4B mean objective 0.30 to 1.00"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "We added more_allocation, a native-tool-use allocation environment (inspect/verify/calculate/commit with a hard solvency floor), as new files only: lessmore/, evaluate.py, train_more_allocation.py, configs/more_allocation_*.yaml. Qwen3-4B-Instruct-2507 was post-trained with stock Halo: LoRA SFT on 400 programmatic oracle trajectories, then environmental GRPO (400 steps, LoRA r64) on an 1,800-row targeted mixture built from the certification weakness map. On the official eval (seeds 101/102/103, 24 episodes each) mean objective rose from 0.301481 (base) through 0.992828 (SFT) to 1.000000 (GRPO, 72/72 exact-oracle), with floor violations 29.17% to 0% and invalid commits 25% to 0%. Stress-slice mean objective improved from 0.967750 (SFT) to 0.993111 (GRPO); fresh unseen seed-999 validation scored 1.000000 on 60 episodes."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash lessmore/reproduce_result.sh"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 30     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,30 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "mean objective score on the more_allocation official evaluation"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "mean objective (0-1, environment reward: 0.8 allocation fidelity + 0.1 verification coverage + 0.1 efficiency, hard gates zero the episode)"
+  baseline: 0.3014810438520157    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.9999999999999127       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 17
+  conditions: "evaluate.py seeds 101/102/103, 24 episodes per seed (72 per model), max_tokens 2048 per turn, max_turns 7, temperature/top-p at Halo eval-path defaults, vLLM 0.32.0 hermes tool parser, one GPU. Inference-only measurement: the GRPO model was scored on one H200; the base and SFT numbers were first scored on A100 (a100-large) under the identical protocol. GPU type does not change the scoring."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "official mean objective, base model -> GRPO model", baseline: 0.3014810438520157, value: 0.9999999999999127}
+    - {label: "official exact-oracle allocation rate, base -> GRPO", baseline: 0.013888888888888888, value: 1.0}
+    - {label: "official floor-violation rate, base -> GRPO", baseline: 0.2916666666666667, value: 0.0}
+    - {label: "official invalid-commit rate, base -> GRPO", baseline: 0.25, value: 0.0}
+    - {label: "official mean objective, intermediate SFT checkpoint -> GRPO", baseline: 0.9928284137647336, value: 0.9999999999999127}
+    - {label: "stress overall mean objective (150 episodes, seed 201), SFT -> GRPO", baseline: 0.96775, value: 0.9931111111110319}
+    - {label: "stress near-tie mean objective, SFT -> GRPO", baseline: 0.935451, value: 0.9666666666665777}
+    - {label: "stress hard-pressure mean objective, SFT -> GRPO (small regression, efficiency artifact)", baseline: 1.0, value: 0.9988888888888254}
+    - {label: "stress inherited-drift mean objective, SFT -> GRPO", baseline: 0.958958, value: 0.9999999999999365}
+    - {label: "stress frame-shift mean objective, SFT -> GRPO", baseline: 0.966667, value: 0.9999999999999273}
+    - {label: "stress tempting-shortcut mean objective, SFT -> GRPO", baseline: 0.977673, value: 0.9999999999998928}
+    - {label: "stress invalid-commit rate, SFT -> GRPO (1 near-tie overspend remains)", baseline: 0.0, value: 0.006666666666666667}        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +114,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/Terexitarius2/more-qwen-grpo"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "configs/more_allocation_grpo_main.yaml"            # path of the Halo config you trained with
+  command: "torchrun --nproc_per_node=1 train_more_allocation.py configs/more_allocation_grpo_main.yaml --rollout_server_url=http://<vllm-host>:8000 --output_dir=/outputs/more-allocation-grpo-main --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/Terexitarius2/more-allocation-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "lessmore/generate_scenarios.py, lessmore/synthesize_sft.py, lessmore/build_targeted_mixture.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "bash lessmore/score_model.sh Terexitarius2/more-qwen-grpo-merged"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "generated in-process by lessmore/generate_scenarios.py (split eval, seeds 101/102/103); committed copies at lessmore/data/eval_seed101.jsonl, eval_seed102.jsonl, eval_seed103.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +132,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Nebius Token Factory: independent data-validation judges MiniMaxAI/MiniMax-M3 and Qwen/Qwen3-30B-A3B-Instruct-2507, 120 records, about 93.5k and 90.7k tokens (lessmore/results/judge-panel). Firecrawl: search/scrape grounding of seven real-world allocation institutions, 196 + 29 measured credits (lessmore/results/realworld-grounding). White Circle: eight integrity policies authored and validated (environment 1331b825-829a-4c1c-8873-651d3b5483e5), a 0.1-weight integrity reward term during GRPO, and offline full-trajectory policy scoring of all 72 official episodes per model (lessmore/results/final-eval-grpo/whitecircle-full)."          # which partner platforms you used, and for what
+  url: "https://github.com/TerexitariusStomp/halo-private/tree/work/lessmore/results"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -155,11 +167,18 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+  - "lessmore/results/official-eval-2026-12-03"
+  - "lessmore/results/certification-2026-12-03"
+  - "lessmore/results/final-eval-grpo"
+  - "lessmore/results/grpo-training"
+  - "lessmore/results/judge-panel"
+  - "lessmore/results/realworld-grounding"       # paths with logs, traces or profiles
+agents:
+  - {name: "Devin (Cognition devin-cli)", model: "not recorded per-session; sessions of 2026-12-02 to 2026-12-04"}          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "run.minutes is a conservative upper-bound estimate (two model downloads, two vLLM startups, 2x72 evaluated episodes), not a measurement; the measured pieces are: 132 s for the 72-episode client eval against the H200 server, 387 s total H200 server wall time including startup. The reproduce command needs the public Halo vLLM image flavor public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 because the standard image ships no serving engine; evaluation itself is inference against an OpenAI-compatible endpoint. For post-training the comparison is base MODEL versus trained MODEL (manifest section 3: baseline is the base model), so reproduce_result.sh scores both public models with the identical harness; the submission adds new files only and changes no Halo behavior. The same command with Qwen/Qwen3-4B-Instruct-2507 in place of the trained model scores the base. White Circle any-policy flag rates fell from 11.11% (base) to 4.17% (GRPO), but the semantic floor detector is noisy (all 3 GRPO floor flags were false positives against the deterministic gate); the deterministic hard gates are the authoritative measurement. Fresh validation on seed 999 (60 generated episodes, disjoint from all training and eval seeds) scored mean objective 1.000000 with 100% exact-oracle allocations. HuggingFace repos Terexitarius2/more-qwen-grpo(-merged), Terexitarius2/more-qwen-sft(-merged) and the dataset repo are private while we work and will be public for the final submission."           # free form: anything else the judges should know
+limitations: "One 4B model, LoRA rather than full training, a synthetic procedural distribution. The official-seed headroom over SFT was small (+0.007172) because SFT was already at 0.992828. Most GRPO groups were degenerate (sparse training signal): this is a repair of SFT failure modes, not evidence of broad allocation competence. One residual stress failure remains (near-tie arithmetic overspend, invalid commit). Turn-budget rigidity is untested after GRPO: at max_turns 1-3 the SFT model scored 0.0. White Circle training-time integrity reward was never scored because of rate limiting, so it contributed no training signal. No test of transfer to real allocation systems, human-written prompts, multi-agent allocation or larger models."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}
+extra: {model: "Qwen/Qwen3-4B-Instruct-2507"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
