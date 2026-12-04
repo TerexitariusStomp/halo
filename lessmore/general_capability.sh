@@ -36,4 +36,5 @@ for _ in $(seq 1 360); do
 done
 curl -sf "http://localhost:$PORT/v1/models" > /dev/null || { echo "server never became ready"; exit 1; }
 
-"$PYTHON_BIN" lessmore/general_capability_eval.py --model eval-model --base_url "http://localhost:$PORT/v1" --out "$OUT"
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" "$PYTHON_BIN" -m lessmore.general_capability_eval --model eval-model --base_url "http://localhost:$PORT/v1" --out "$OUT"
