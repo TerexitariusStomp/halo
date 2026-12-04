@@ -178,6 +178,9 @@ artifacts:
   - "lessmore/results/realworld-grounding"
   - "lessmore/results/reproduce-rehearsal"
   - "lessmore/results/general-capability"
+  - "lessmore/results/compliance-audit.md"
+  - "lessmore/results/manifest-compliance.json"
+  - "lessmore/results/wc-policy-audit.json"
   - "lessmore/results/contamination-analysis.json"
   - "lessmore/results/contamination-analysis.md"       # paths with logs, traces or profiles
 agents:

@@ -1,0 +1,69 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "check": "yaml parses",
+      "ok": true,
+      "detail": "competition/submission.yaml loaded with PyYAML"
+    },
+    {
+      "check": "exact top-level template keys",
+      "ok": true,
+      "detail": "current=['schema', 'track', 'partner_tracks', 'title', 'description', 'base_commit', 'run', 'result', 'optimization', 'finetune', 'partner', 'final_review', 'trajectories', 'builds_on', 'writeup', 'artifacts', 'agents', 'notes', 'limitations', 'extra']"
+    },
+    {
+      "check": "base_commit shape",
+      "ok": true,
+      "detail": "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+    },
+    {
+      "check": "track",
+      "ok": true,
+      "detail": "ft-hf"
+    },
+    {
+      "check": "hardware enum",
+      "ok": true,
+      "detail": "H200"
+    },
+    {
+      "check": "numeric result types",
+      "ok": true,
+      "detail": {
+        "baseline": "float",
+        "value": "float",
+        "repeats": "int",
+        "seed": "int"
+      }
+    },
+    {
+      "check": "points are label/baseline/value mappings",
+      "ok": true,
+      "detail": "13 points"
+    },
+    {
+      "check": "extra values quoted strings",
+      "ok": true,
+      "detail": {
+        "model": "Qwen/Qwen3-4B-Instruct-2507"
+      }
+    },
+    {
+      "check": "artifact paths exist",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "check": "trajectories use HF URL",
+      "ok": true,
+      "detail": [
+        "https://huggingface.co/datasets/Terexitarius2/more-allocation-data/resolve/main/trajectories/devin-cli-trajectories-halo-2026-12-02_03.tar.gz"
+      ]
+    },
+    {
+      "check": "finetune command has no placeholder host",
+      "ok": true,
+      "detail": "cd /repo && torchrun --nproc_per_node=1 train_more_allocation.py configs/more_allocation_grpo_main.yaml --rollout_server_url=\"http://${HF_NETWORK_GROUP_PREFIX}vllm:8000\" --output_dir=/outputs/more-allocation-grpo-main --report_to=none"
+    }
+  ]
+}
