@@ -24,10 +24,15 @@ Mean objective on the official evaluation (seeds 101/102/103, 24 episodes per se
 ## How to reproduce
 
 ```bash
-bash lessmore/reproduce_result.sh
+bash lessmore/reproduce_training.sh
+bash lessmore/score_model.sh --model Terexitarius2/more-qwen-grpo-merged --seeds 101,102,103 --episodes 24
 ```
 
-One GPU; measured on H200 (the base/SFT numbers were first scored on A100 under the identical protocol). A clean-checkout rehearsal of the exact command finished in 240 seconds including two model downloads and two vLLM startups; `run.minutes` rounds that conservatively to 5. It requires the public Halo vLLM image flavor `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`; needs no token and uploads nothing. In that slim serving image the committed dependency-light runner evaluates the same episodes and contract without installing packages. `bash lessmore/score_model.sh <model>` scores any one model.
+The first command is the post-training reproduction; the second is the eval. This split follows the post-training-specific organizer clarification that the run command is the finetuning run and eval is eval. The generic 30-minute reproduce text in AGENTS.md conflicts with hours-long post-training; the post-training guide excludes retraining/evaluation from that limit and the FAQ gives eval two hours on vLLM. We document the tension rather than hiding it. The original 400-step trainer job measured 226.2 minutes on one a100-large GPU with a paired serving GPU; `run.minutes` is a conservative 240. `reproduce_training.sh` needs Docker, two visible GPUs, scratch disk and the White Circle partner credential because the exact reward recipe contains that term.
+
+The eval interface is `bash lessmore/score_model.sh --model <model> --seeds <comma-separated seeds> --episodes <count>`. It needs the public Halo vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, needs no token for public models, uploads nothing and writes outside the repository. In that slim serving image the committed dependency-light runner evaluates the same episodes and contract without installing packages. A clean-checkout rehearsal of `bash lessmore/reproduce_result.sh`, which scores base and trained models back to back through this interface, finished in 240 seconds on one H200.
+
+`Terexitarius2/more-qwen-grpo` is the LoRA adapter checkpoint. `Terexitarius2/more-qwen-grpo-merged` is its deterministic merge into `Terexitarius2/more-qwen-sft-merged` and is the standalone model used for serving and evaluation. Train/eval separation and near-duplicate evidence are in `lessmore/results/contamination-analysis.md`.
 
 ## What it builds on
 
@@ -37,7 +42,7 @@ Nothing beyond Halo itself, the base model and the partner services named in the
 
 ## Limits
 
-LoRA on one 4B model over a synthetic procedural distribution; the official headroom over SFT was small because SFT was already near ceiling; most GRPO groups were degenerate, so this is a repair of SFT failure modes, not broad new competence; one near-tie arithmetic overspend remains; turn-budget rigidity is untested after GRPO; the White Circle integrity reward never scored during training because of rate limiting; no transfer test to real allocation systems. White Circle semantic floor flags are noisy; the deterministic environment gates are the authoritative measurement.
+LoRA on one 4B model over a synthetic procedural distribution; the official headroom over SFT was small because SFT was already near ceiling; most GRPO groups were degenerate, so this is a repair of SFT failure modes, not broad new competence; one near-tie arithmetic overspend remains; turn-budget rigidity is untested after GRPO; the original White Circle integrity reward never scored during training because of rate limiting; no transfer test to real allocation systems. White Circle semantic floor flags are noisy; the deterministic environment gates are the authoritative measurement. The independent general-capability spot check is being measured and will be reported honestly, including any regression.
 
 ## Acknowledgment
 
