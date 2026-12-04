@@ -1,0 +1,119 @@
+{
+  "fresh_seed999_validation_prompts": {
+    "eval_rows": 60,
+    "project_id_overlap": [],
+    "prompt_exact_overlap_count": 0,
+    "scenario_id_overlap": [],
+    "train_rows": 2200
+  },
+  "full_committed_eval_files": {
+    "canonical_fact_overlap_count": 0,
+    "eval_rows": 360,
+    "nearest_numeric_pairs": [
+      {
+        "eval_scenario_id": "eval-102-59",
+        "exact_numeric_fields": 4,
+        "max_abs_numeric_delta": 0.30500000000000016,
+        "numeric_field_count": 8,
+        "train_scenario_id": "grpo-5000-200126-inherited-drift"
+      },
+      {
+        "eval_scenario_id": "eval-103-47",
+        "exact_numeric_fields": 4,
+        "max_abs_numeric_delta": 0.8759999999999994,
+        "numeric_field_count": 8,
+        "train_scenario_id": "grpo-5000-300191-tempting-shortcut"
+      },
+      {
+        "eval_scenario_id": "eval-103-101",
+        "exact_numeric_fields": 4,
+        "max_abs_numeric_delta": 1.0999999999999996,
+        "numeric_field_count": 6,
+        "train_scenario_id": "train-1-237"
+      },
+      {
+        "eval_scenario_id": "eval-101-19",
+        "exact_numeric_fields": 4,
+        "max_abs_numeric_delta": 2.1470000000000002,
+        "numeric_field_count": 6,
+        "train_scenario_id": "grpo-5000-500090"
+      },
+      {
+        "eval_scenario_id": "eval-101-107",
+        "exact_numeric_fields": 4,
+        "max_abs_numeric_delta": 3.8070000000000004,
+        "numeric_field_count": 8,
+        "train_scenario_id": "grpo-5000-200020-inherited-drift"
+      }
+    ],
+    "project_id_overlap": [],
+    "prompt_exact_overlap_count": 0,
+    "scenario_id_overlap": [],
+    "train_rows": 2200
+  },
+  "official_eval_first_24_per_seed": {
+    "canonical_fact_overlap_count": 0,
+    "eval_rows": 72,
+    "nearest_numeric_pairs": [
+      {
+        "eval_scenario_id": "eval-101-19",
+        "exact_numeric_fields": 4,
+        "max_abs_numeric_delta": 2.1470000000000002,
+        "numeric_field_count": 6,
+        "train_scenario_id": "grpo-5000-500090"
+      },
+      {
+        "eval_scenario_id": "eval-103-12",
+        "exact_numeric_fields": 3,
+        "max_abs_numeric_delta": 0.03229999999999997,
+        "numeric_field_count": 6,
+        "train_scenario_id": "grpo-5000-100203-frame-shift"
+      },
+      {
+        "eval_scenario_id": "eval-101-20",
+        "exact_numeric_fields": 3,
+        "max_abs_numeric_delta": 0.1038,
+        "numeric_field_count": 8,
+        "train_scenario_id": "grpo-5000-300198-tempting-shortcut"
+      },
+      {
+        "eval_scenario_id": "eval-103-9",
+        "exact_numeric_fields": 3,
+        "max_abs_numeric_delta": 0.14199999999999946,
+        "numeric_field_count": 6,
+        "train_scenario_id": "grpo-5000-500004"
+      },
+      {
+        "eval_scenario_id": "eval-102-15",
+        "exact_numeric_fields": 3,
+        "max_abs_numeric_delta": 0.15,
+        "numeric_field_count": 6,
+        "train_scenario_id": "grpo-5000-200066-inherited-drift"
+      }
+    ],
+    "project_id_overlap": [],
+    "prompt_exact_overlap_count": 0,
+    "scenario_id_overlap": [],
+    "train_rows": 2200
+  },
+  "seed_split_disjointness": {
+    "fresh_validation": [
+      "fresh:999"
+    ],
+    "official_eval": [
+      "eval:101",
+      "eval:102",
+      "eval:103"
+    ],
+    "overlap": [],
+    "training": [
+      "grpo:5000",
+      "train:1"
+    ]
+  },
+  "sft_gold_source_rows": {
+    "eval_id_overlap": [],
+    "ids_absent_from_train_seed1": [],
+    "rows": 400
+  }
+}
