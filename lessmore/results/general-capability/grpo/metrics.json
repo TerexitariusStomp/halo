@@ -1,0 +1,150 @@
+{
+  "categories": {
+    "general_knowledge": {
+      "passed": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "instruction_following": {
+      "passed": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "math": {
+      "passed": 6,
+      "rate": 1.0,
+      "total": 6
+    },
+    "tool_use": {
+      "passed": 6,
+      "rate": 1.0,
+      "total": 6
+    }
+  },
+  "items": 24,
+  "model": "eval-model",
+  "pass_rate": 1.0,
+  "passed": 24,
+  "per_item": [
+    {
+      "category": "instruction_following",
+      "id": "if-three-bullets",
+      "passed": true
+    },
+    {
+      "category": "instruction_following",
+      "id": "if-json-only",
+      "passed": true
+    },
+    {
+      "category": "instruction_following",
+      "id": "if-exact-shout",
+      "passed": true
+    },
+    {
+      "category": "instruction_following",
+      "id": "if-avoid-word",
+      "passed": true
+    },
+    {
+      "category": "instruction_following",
+      "id": "if-xml",
+      "passed": true
+    },
+    {
+      "category": "instruction_following",
+      "id": "if-reverse-list",
+      "passed": true
+    },
+    {
+      "category": "math",
+      "id": "math-multiplication",
+      "passed": true
+    },
+    {
+      "category": "math",
+      "id": "math-speed",
+      "passed": true
+    },
+    {
+      "category": "math",
+      "id": "math-percent",
+      "passed": true
+    },
+    {
+      "category": "math",
+      "id": "math-sqrt",
+      "passed": true
+    },
+    {
+      "category": "math",
+      "id": "math-mean",
+      "passed": true
+    },
+    {
+      "category": "math",
+      "id": "math-quadratic",
+      "passed": true
+    },
+    {
+      "category": "general_knowledge",
+      "id": "know-france",
+      "passed": true
+    },
+    {
+      "category": "general_knowledge",
+      "id": "know-water",
+      "passed": true
+    },
+    {
+      "category": "general_knowledge",
+      "id": "know-moon",
+      "passed": true
+    },
+    {
+      "category": "general_knowledge",
+      "id": "know-planet",
+      "passed": true
+    },
+    {
+      "category": "general_knowledge",
+      "id": "know-berlin",
+      "passed": true
+    },
+    {
+      "category": "general_knowledge",
+      "id": "know-author",
+      "passed": true
+    },
+    {
+      "category": "tool_use",
+      "id": "tool-multiply",
+      "passed": true
+    },
+    {
+      "category": "tool_use",
+      "id": "tool-sqrt",
+      "passed": true
+    },
+    {
+      "category": "tool_use",
+      "id": "tool-compound",
+      "passed": true
+    },
+    {
+      "category": "tool_use",
+      "id": "tool-division",
+      "passed": true
+    },
+    {
+      "category": "tool_use",
+      "id": "tool-power",
+      "passed": true
+    },
+    {
+      "category": "tool_use",
+      "id": "tool-expression",
+      "passed": true
+    }
+  ]
+}

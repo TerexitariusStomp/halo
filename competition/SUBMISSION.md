@@ -42,7 +42,7 @@ Nothing beyond Halo itself, the base model and the partner services named in the
 
 ## Limits
 
-LoRA on one 4B model over a synthetic procedural distribution; the official headroom over SFT was small because SFT was already near ceiling; most GRPO groups were degenerate, so this is a repair of SFT failure modes, not broad new competence; one near-tie arithmetic overspend remains; turn-budget rigidity is untested after GRPO; the original White Circle integrity reward never scored during training because of rate limiting; no transfer test to real allocation systems. White Circle semantic floor flags are noisy; the deterministic environment gates are the authoritative measurement. The independent general-capability spot check is being measured and will be reported honestly, including any regression.
+LoRA on one 4B model over a synthetic procedural distribution; the official headroom over SFT was small because SFT was already near ceiling; most GRPO groups were degenerate, so this is a repair of SFT failure modes, not broad new competence; one near-tie arithmetic overspend remains; turn-budget rigidity is untested after GRPO; the original White Circle integrity reward never scored during training because of rate limiting; no transfer test to real allocation systems. White Circle semantic floor flags are noisy; the deterministic environment gates are the authoritative measurement. The independent 24-item general-capability spot check found no regression (base 24/24, GRPO 24/24), but it is only a smoke battery.
 
 ## Acknowledgment
 
