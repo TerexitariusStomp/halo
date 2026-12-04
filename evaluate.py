@@ -1,7 +1,9 @@
 """Official ``more_allocation`` evaluation driver.
 
 The model must already be served at an OpenAI-compatible endpoint (vLLM with the tool parser enabled); this script
-only evaluates. It writes ``metrics.json``, ``results.json``, ``trajectories.jsonl`` and ``scenarios.jsonl`` under
+only evaluates. In a full Halo image it uses Halo's eval runner; in the slim vLLM serving image, which lacks the
+training-side Python dependencies, it uses ``lessmore.local_eval`` with the same environment contract and installs
+nothing. It writes ``metrics.json``, ``results.json``, ``trajectories.jsonl`` and ``scenarios.jsonl`` under
 ``--out``. Example:
 
     python evaluate.py --model Qwen/Qwen3-4B-Instruct-2507 --seed 101 --episodes 24 \

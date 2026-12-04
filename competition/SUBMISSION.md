@@ -27,7 +27,7 @@ Mean objective on the official evaluation (seeds 101/102/103, 24 episodes per se
 bash lessmore/reproduce_result.sh
 ```
 
-One GPU; measured on H200 (the base/SFT numbers were first scored on A100 under the identical protocol); about 30 minutes including two model downloads and two vLLM startups. Requires the public Halo vLLM image flavor `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`; needs no token and uploads nothing. `bash lessmore/score_model.sh <model>` scores any one model.
+One GPU; measured on H200 (the base/SFT numbers were first scored on A100 under the identical protocol). A clean-checkout rehearsal of the exact command finished in 240 seconds including two model downloads and two vLLM startups; `run.minutes` rounds that conservatively to 5. It requires the public Halo vLLM image flavor `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`; needs no token and uploads nothing. In that slim serving image the committed dependency-light runner evaluates the same episodes and contract without installing packages. `bash lessmore/score_model.sh <model>` scores any one model.
 
 ## What it builds on
 
