@@ -14,6 +14,8 @@ set -euo pipefail
 MODEL="${1:?usage: bash lessmore/score_model.sh <model> [outdir]}"
 OUT="${2:-/tmp/more-allocation-eval/$(echo "$MODEL" | tr '/ ' '__')}"
 PORT="${PORT:-8000}"
+PYTHON_BIN="${PYTHON_BIN:-$(command -v python 2>/dev/null || command -v python3 2>/dev/null || true)}"
+if [ -z "$PYTHON_BIN" ]; then echo "neither python nor python3 is on PATH"; exit 1; fi
 mkdir -p "$OUT"
 
 vllm serve "$MODEL" --served-model-name eval-model --port "$PORT" --dtype auto --max-model-len 8192 \
@@ -31,12 +33,28 @@ for _ in $(seq 1 360); do
 done
 curl -sf "http://localhost:$PORT/v1/models" > /dev/null || { echo "server never became ready"; exit 1; }
 
+# The three official seeds are independent. Run them concurrently against the same server; each still evaluates the
+# same 24 generated episodes, so the protocol and the scored rows are unchanged while the wall clock stays within the
+# judges' budget. Every seed's stdout/stderr is preserved in its own eval.log.
+PIDS=()
 for SEED in 101 102 103; do
-  python evaluate.py --model eval-model --seed "$SEED" --episodes 24 \
-    --base_url "http://localhost:$PORT/v1" --out "$OUT/seed-$SEED"
+  mkdir -p "$OUT/seed-$SEED"
+  "$PYTHON_BIN" evaluate.py --model eval-model --seed "$SEED" --episodes 24 \
+    --base_url "http://localhost:$PORT/v1" --out "$OUT/seed-$SEED" > "$OUT/seed-$SEED/eval.log" 2>&1 &
+  PIDS+=("$!")
 done
+FAILED=0
+for PID in "${PIDS[@]}"; do
+  wait "$PID" || FAILED=1
+done
+if [ "$FAILED" -ne 0 ]; then
+  echo "one or more seed evaluations failed" >&2
+  for SEED in 101 102 103; do echo "--- seed $SEED eval.log ---" >&2; tail -80 "$OUT/seed-$SEED/eval.log" >&2 || true; done
+  exit 1
+fi
+for SEED in 101 102 103; do cat "$OUT/seed-$SEED/eval.log"; done
 
-python - "$OUT" <<'PYEOF'
+"$PYTHON_BIN" - "$OUT" <<'PYEOF'
 import json
 import sys
 from pathlib import Path

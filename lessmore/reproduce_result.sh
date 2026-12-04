@@ -8,6 +8,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+PYTHON_BIN="${PYTHON_BIN:-$(command -v python || command -v python3 || true)}"
+if [ -z "$PYTHON_BIN" ]; then echo "neither python nor python3 is on PATH" >&2; exit 1; fi
 
 echo "=== base model: Qwen/Qwen3-4B-Instruct-2507 ==="
 bash lessmore/score_model.sh Qwen/Qwen3-4B-Instruct-2507 /tmp/more-allocation-eval/base
@@ -16,7 +18,7 @@ echo "=== trained model: Terexitarius2/more-qwen-grpo-merged ==="
 bash lessmore/score_model.sh Terexitarius2/more-qwen-grpo-merged /tmp/more-allocation-eval/grpo
 
 echo "=== summary: mean objective over 72 episodes (seeds 101/102/103 x 24) ==="
-python - <<'PYEOF'
+"$PYTHON_BIN" - <<'PYEOF'
 import json
 from pathlib import Path
 

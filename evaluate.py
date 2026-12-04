@@ -150,7 +150,54 @@ def aggregate_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def run_halo_eval(args: argparse.Namespace, scenario_path: Path, outdir: Path) -> None:
-    from scripts.environments.inference.eval_env import main as eval_env_main  # noqa: PLC0415 — image-only dependency
+    overrides = {
+        key: getattr(args, key)
+        for key in ("api_key", "max_turns", "temperature", "top_p", "max_tokens", "request_timeout")
+    }
+    if overrides["max_tokens"] is None and not args.training_config:
+        overrides["max_tokens"] = 2048  # fixed official cap; a training contract otherwise owns it
+    if overrides["api_key"] is None and not os.environ.get("OPENAI_API_KEY"):
+        overrides["api_key"] = "EMPTY"  # local vLLM ignores the key, but the OpenAI SDK requires one
+
+    try:
+        from scripts.environments.inference.eval_env import main as eval_env_main  # noqa: PLC0415 — optional full-image dependency
+    except ModuleNotFoundError as exc:
+        # Halo's serving image is deliberately slim: it has vLLM and openai but not the training-side packages
+        # (trl/datasets/ray/backoff/ddgs) imported by eval_env. Run the same environment contract dependency-light
+        # rather than installing anything, which the reproduction rules forbid.
+        import asyncio  # noqa: PLC0415 — only needed on the serving-image path
+
+        from lessmore.local_eval import evaluate_rows, write_outputs  # noqa: PLC0415
+
+        print(f"full Halo eval unavailable in this image ({exc.name} missing); using dependency-light runner")
+        rows = read_jsonl(scenario_path)
+        max_turns = overrides["max_turns"] if overrides["max_turns"] is not None else 7
+        results = asyncio.run(
+            evaluate_rows(
+                rows,
+                base_url=args.base_url,
+                api_key=overrides["api_key"] or "EMPTY",
+                model=args.model,
+                max_workers=args.max_workers,
+                max_turns=max_turns,
+                max_tokens=overrides["max_tokens"] or 2048,
+                temperature=overrides["temperature"] if overrides["temperature"] is not None else 0.7,
+                top_p=overrides["top_p"] if overrides["top_p"] is not None else 0.95,
+                request_timeout=overrides["request_timeout"] or 180.0,
+            )
+        )
+        write_outputs(
+            outdir,
+            rows,
+            results,
+            model=args.model,
+            max_turns=max_turns,
+            max_tokens=overrides["max_tokens"] or 2048,
+            temperature=overrides["temperature"] if overrides["temperature"] is not None else 0.7,
+            top_p=overrides["top_p"] if overrides["top_p"] is not None else 0.95,
+            request_timeout=overrides["request_timeout"] or 180.0,
+        )
+        return
 
     argv = [
         "eval_env.py",
@@ -175,14 +222,6 @@ def run_halo_eval(args: argparse.Namespace, scenario_path: Path, outdir: Path) -
         "--save_trajectories",
         str(outdir / "trajectories.jsonl"),
     ]
-    overrides = {
-        key: getattr(args, key)
-        for key in ("api_key", "max_turns", "temperature", "top_p", "max_tokens", "request_timeout")
-    }
-    if overrides["max_tokens"] is None and not args.training_config:
-        overrides["max_tokens"] = 2048  # fixed official cap; a training contract otherwise owns it
-    if overrides["api_key"] is None and not os.environ.get("OPENAI_API_KEY"):
-        overrides["api_key"] = "EMPTY"  # local vLLM ignores the key, but the OpenAI SDK requires one
     for key, value in overrides.items():
         if value is not None:
             argv += [f"--{key}", str(value)]
@@ -202,14 +241,16 @@ def main() -> None:
     scenario_path = outdir / "scenarios.jsonl"
     write_jsonl(scenario_path, rows)
     try:
-        import lessmore.environment  # noqa: F401, PLC0415 — registration side effect; optional until the env lands
+        import lessmore.environment  # noqa: F401, PLC0415 — registration side effect in the full Halo image
     except ModuleNotFoundError as exc:
-        if exc.name not in {"lessmore", "lessmore.environment"}:
-            raise
-        raise SystemExit(
-            "lessmore/environment.py is required because it registers the 'more_allocation' environment; "
-            "run from the submission checkout containing that module."
-        ) from exc
+        if exc.name in {"lessmore", "lessmore.environment"}:
+            raise SystemExit(
+                "lessmore/environment.py is required because it registers the 'more_allocation' environment; "
+                "run from the submission checkout containing that module."
+            ) from exc
+        # The slim serving image lacks training-side transitive dependencies such as ray/ddgs. The fallback in
+        # run_halo_eval carries the same environment contract, so a missing optional dependency is not fatal here.
+        print(f"full environment registration unavailable ({exc.name} missing); dependency-light path remains available")
     run_halo_eval(args, scenario_path, outdir)
     results = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
     metrics = {
