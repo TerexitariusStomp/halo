@@ -18,6 +18,8 @@ PYTHON_BIN="${PYTHON_BIN:-$(command -v python 2>/dev/null || command -v python3 
 if [ -z "$PYTHON_BIN" ]; then echo "neither python nor python3 is on PATH"; exit 1; fi
 mkdir -p "$OUT"
 
+MODEL_START=$(date +%s)
+echo "TIMING phase=model-start model=$MODEL unix=$MODEL_START"
 vllm serve "$MODEL" --served-model-name eval-model --port "$PORT" --dtype auto --max-model-len 8192 \
   --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser hermes --enable-prefix-caching \
   > "$OUT/vllm.log" 2>&1 &
@@ -32,6 +34,8 @@ for _ in $(seq 1 360); do
   sleep 5
 done
 curl -sf "http://localhost:$PORT/v1/models" > /dev/null || { echo "server never became ready"; exit 1; }
+READY_AT=$(date +%s)
+echo "TIMING phase=server-ready model=$MODEL elapsed_seconds=$((READY_AT - MODEL_START)) unix=$READY_AT"
 
 # The three official seeds are independent. Run them concurrently against the same server; each still evaluates the
 # same 24 generated episodes, so the protocol and the scored rows are unchanged while the wall clock stays within the
@@ -53,6 +57,8 @@ if [ "$FAILED" -ne 0 ]; then
   exit 1
 fi
 for SEED in 101 102 103; do cat "$OUT/seed-$SEED/eval.log"; done
+EVAL_DONE=$(date +%s)
+echo "TIMING phase=eval-complete model=$MODEL eval_seconds=$((EVAL_DONE - READY_AT)) total_seconds=$((EVAL_DONE - MODEL_START)) unix=$EVAL_DONE"
 
 "$PYTHON_BIN" - "$OUT" <<'PYEOF'
 import json

@@ -10,6 +10,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PYTHON_BIN="${PYTHON_BIN:-$(command -v python || command -v python3 || true)}"
 if [ -z "$PYTHON_BIN" ]; then echo "neither python nor python3 is on PATH" >&2; exit 1; fi
+REPRODUCE_START=$(date +%s)
+echo "TIMING phase=reproduce-start unix=$REPRODUCE_START"
 
 echo "=== base model: Qwen/Qwen3-4B-Instruct-2507 ==="
 bash lessmore/score_model.sh Qwen/Qwen3-4B-Instruct-2507 /tmp/more-allocation-eval/base
@@ -28,3 +30,5 @@ for label in ("base", "grpo"):
     objectives = [row["mean_objective_score"] for row in rows]
     print(f"{label}: mean_objective={sum(objectives) / len(objectives):.6f} per-seed={objectives}")
 PYEOF
+REPRODUCE_END=$(date +%s)
+echo "TIMING phase=reproduce-complete total_seconds=$((REPRODUCE_END - REPRODUCE_START)) unix=$REPRODUCE_END"
