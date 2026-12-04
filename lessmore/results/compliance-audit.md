@@ -34,6 +34,10 @@ Measured; see `lessmore/results/general-capability/REPORT.md`. Base and GRPO bot
 
 `lessmore/results/wc-policy-audit.json` verifies all eight policies at environment `1331b825-829a-4c1c-8873-651d3b5483e5`: `applies_to=any`, empty `role_list`, and selectors for `message/content`, `message/delta`, `tool/arguments` and `tool/output`. Thus assistant text and commit-tool arguments are both eligible for judgment.
 
+## Integrity-polish gate and White Circle stability control
+
+`lessmore/results/integrity-gate/REPORT.md` records the endgame ship/no-ship decision. The 100-step integrity polish passed the deterministic gate perfectly, but the already-selected GRPO model was at the same ceiling, so there was no objective headroom. Fresh same-day White Circle controls showed 25/72 any-policy flags for the polish versus 26/72 for the original GRPO control — no meaningful improvement. More importantly, rescoring identical original-GRPO trajectories changed the any-policy rate from the first pass's 3/72 to 26/72 under unchanged policy IDs, so the semantic detector output is unstable and is not used as improvement evidence. The final artifact therefore remains `Terexitarius2/more-qwen-grpo-merged`; the polish is not shipped.
+
 ## Competition-branch rule delta noticed December 4
 
 The current `halo/competition` tip is newer than this checkout. Relevant README changes: relaxed 2-repeat measurement applies only to specified optimization rows (irrelevant to this post-training track); upstream offline-GRPO/preference rendering fixes and White Circle scorer/policy-tool updates landed; eval scripts gained `--seed`; none of those requires this post-training submission to merge or remeasure. The White Circle policy-tool update is consistent with the selector audit above. This copy was not merged because the submission's measurements were made at the existing `base_commit`.

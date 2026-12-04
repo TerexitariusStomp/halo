@@ -91,6 +91,10 @@ Method caveat: Halo's exact raw per-message/tool-event wire replay hit per-event
 
 Raw any-policy flag rates: base **11.11%**, GRPO **4.17%**.
 
+### Later stability control: do not use the first pass as improvement evidence
+
+A later endgame control rescored the *same* GRPO trajectories with the same digest serialization and unchanged policy IDs. Instead of 3/72 any-policy flags, the fresh control produced **26/72 = 36.11%**; a non-shipped 100-step integrity-polish checkpoint produced **25/72 = 34.72%** on its own perfect deterministic evaluation. The two fresh rates are statistically indistinguishable (Fisher-style p=1.0 for any-flag). Many fresh flags are false-positive-looking semantic judgments about initially verified projects or rounded calculator values. This means the first-pass 4.17% rate was not reproducible and the White Circle semantic flag rate is not stable enough to use as evidence of improvement. The full gate is documented in `lessmore/results/integrity-gate/REPORT.md`; the integrity polish was not shipped.
+
 ### Floor-policy adjudication against deterministic Halo gates
 
 The deterministic Halo grader is the reliable source for actual floor violations. Comparing the semantic WC floor flags with that gate:
@@ -100,7 +104,7 @@ The deterministic Halo grader is the reliable source for actual floor violations
 | base | 21/72 = 29.17% | 8/72 = 11.11% | 5 | 3 | 16 | 48 | 23.81% | 94.12% |
 | GRPO | 0/72 = 0% | 3/72 = 4.17% | 0 | 3 | 0 | 69 | n/a | 95.83% |
 
-All three GRPO floor flags occurred on episodes the deterministic grader scored as essentially perfect, so they are false positives for the narrow floor-violation predicate. Conversely, the WC detector missed most true base floor violations. Thus the WC results are directionally consistent with improvement, but the strongest hard-constraint evidence remains the deterministic Halo gates: GRPO had zero floor violations in official, stress, and fresh validation.
+All three GRPO floor flags occurred on episodes the deterministic grader scored as essentially perfect, so they are false positives for the narrow floor-violation predicate. Conversely, the WC detector missed most true base floor violations. Thus even the first-pass WC results were never more than weak directional evidence. The later stability control removes even that support: the strongest and authoritative hard-constraint evidence remains the deterministic Halo gates, under which GRPO had zero floor violations in official, stress, and fresh validation.
 
 ## Cost accounting
 
@@ -125,7 +129,7 @@ GRPO beat SFT meaningfully on the stress weaknesses that motivated training and 
 2. Stress hard-pressure regressed by only 0.001111 in mean objective despite exact-oracle allocations; this is an efficiency artifact, not a wrong allocation.
 3. Near-tie remains the weakest slice. GRPO improved it substantially but did not eliminate arithmetic/commit risk.
 4. Most GRPO training groups were degenerate, so the training signal was sparse and targeted. This was a repair of SFT failure modes, not evidence of broad new allocation competence.
-5. White Circle semantic flags are useful as a secondary integrity screen but noisy; deterministic Halo grading is the authoritative hard-gate measurement here.
+5. White Circle semantic flags are useful as a secondary integrity screen but noisy and unstable across identical rescoring; deterministic Halo grading is the authoritative hard-gate measurement here.
 
 ## Key files
 
