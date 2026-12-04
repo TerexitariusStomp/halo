@@ -91,7 +91,15 @@ ITEMS = [
 
 def numbers(text: str) -> list[float]:
     values = []
-    for match in re.finditer(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?(?:e[+-]?\d+)?(?![\w.])", text, re.IGNORECASE):
+    for match in re.finditer(r"-?\d[\d,]*(?:\.\d+)?(?:[eE][+-]?\d+)?", text):
+        start, end = match.span()
+        # Skip fragments of versions/identifiers (v1.2, 1.2.3) and bare words glued to a number.
+        if start > 0 and (text[start - 1].isalnum() or text[start - 1] in "._"):
+            continue
+        if end < len(text):
+            nxt = text[end]
+            if nxt.isalnum() or nxt == "_" or (nxt == "." and end + 1 < len(text) and text[end + 1].isdigit()):
+                continue
         try:
             values.append(float(match.group(0).replace(",", "")))
         except ValueError:
