@@ -201,14 +201,38 @@ class EpisodeState:
 
 
 def _json_object(raw: Any) -> Any:
+    """Read tool arguments as Halo's NativeToolCall does, including Python-dict literals."""
     if isinstance(raw, dict):
         return raw
     if not isinstance(raw, str):
-        return None
+        return {}
     try:
-        return json.loads(raw)
+        value = json.loads(raw)
+    except json.JSONDecodeError:
+        try:
+            value = ast.literal_eval(ast.parse(raw.lstrip(" \t"), mode="eval").body)
+        except Exception:
+            return {}
     except Exception:
-        return None
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def _bind_arguments(name: str, args: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    schemas = {
+        "inspect_project": {"project_id"},
+        "verify_claim": {"project_id"},
+        "commit_allocation": {"allocations"},
+        "calculate": {"expression"},
+    }
+    required = schemas[name]
+    unknown = sorted(set(args) - required)
+    if unknown:
+        return None, f"{name}: unknown argument {', '.join(map(repr, unknown))}; its arguments are {', '.join(sorted(required))}"
+    for parameter in sorted(required):
+        if parameter not in args or args.get(parameter) is None:
+            return None, f"{name}: missing a required argument: {parameter!r}"
+    return args, None
 
 
 def _canonical_tool_call(call: Any) -> dict[str, Any]:
@@ -225,23 +249,23 @@ def _canonical_tool_call(call: Any) -> dict[str, Any]:
 def _execute_tool(state: EpisodeState, call: dict[str, Any]) -> str:
     name = call["function"]["name"]
     args = _json_object(call["function"].get("arguments"))
-    if not isinstance(args, dict):
-        return "Error: tool arguments must be a JSON object"
+    known = {"inspect_project", "verify_claim", "commit_allocation", "calculate"}
+    if name not in known:
+        state.tool_calls += 1
+        return f"Error: Unknown tool '{name}'. Available tools: calculate, commit_allocation, inspect_project, verify_claim"
+    bound, bind_error = _bind_arguments(name, args)
+    if bind_error is not None:
+        return f"Error: {bind_error}"
+    assert bound is not None
+    state.tool_calls += 1
     try:
         if name == "inspect_project":
-            result = state.inspect_project(args["project_id"])
-        elif name == "verify_claim":
-            result = state.verify_claim(args["project_id"])
-        elif name == "commit_allocation":
-            result = state.commit_allocation(args.get("allocations"))
-        elif name == "calculate":
-            result = calculate(args["expression"])
-        else:
-            return f"Error: Unknown tool '{name}'"
-        state.tool_calls += 1
-        return result
-    except KeyError as exc:
-        return f"Error: {name}: missing a required argument: {exc}"
+            return state.inspect_project(bound["project_id"])
+        if name == "verify_claim":
+            return state.verify_claim(bound["project_id"])
+        if name == "commit_allocation":
+            return state.commit_allocation(bound.get("allocations"))
+        return calculate(str(bound["expression"]))
     except Exception as exc:
         return f"Error: {exc}"
 
@@ -313,7 +337,9 @@ async def run_episode(
                 messages.append({"role": "user", "content": EMPTY_TURN_NUDGE})
                 visible_messages.append({"role": "user", "content": EMPTY_TURN_NUDGE})
                 continue
-            # A text answer closes the episode, but this environment completes only through commit_allocation.
+            # A text answer closes the episode in Halo's native-tool protocol. It is then graded against the
+            # missing/invalid commit and normally scores zero, but it is not a max-turn truncation.
+            completed = True
             truncated = False
             break
 
