@@ -14,10 +14,10 @@ REPRODUCE_START=$(date +%s)
 echo "TIMING phase=reproduce-start unix=$REPRODUCE_START"
 
 echo "=== base model: Qwen/Qwen3-4B-Instruct-2507 ==="
-bash lessmore/score_model.sh Qwen/Qwen3-4B-Instruct-2507 /tmp/more-allocation-eval/base
+bash lessmore/score_model.sh --model Qwen/Qwen3-4B-Instruct-2507 --outdir /tmp/more-allocation-eval/base --seeds 101,102,103 --episodes 24
 
 echo "=== trained model: Terexitarius2/more-qwen-grpo-merged ==="
-bash lessmore/score_model.sh Terexitarius2/more-qwen-grpo-merged /tmp/more-allocation-eval/grpo
+bash lessmore/score_model.sh --model Terexitarius2/more-qwen-grpo-merged --outdir /tmp/more-allocation-eval/grpo --seeds 101,102,103 --episodes 24
 
 echo "=== summary: mean objective over 72 episodes (seeds 101/102/103 x 24) ==="
 "$PYTHON_BIN" - <<'PYEOF'
