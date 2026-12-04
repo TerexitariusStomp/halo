@@ -281,17 +281,26 @@ def install() -> None:
     composer.SCORERS[WhiteCircleTerm] = PacedCompactWhiteCircleScorer
 
 
-def register_environment_type() -> None:
-    """Register a distinct environment name whose factory import carries this integration to Ray actors."""
-    from halo.environments.registry import register_environment
+def build_wc_environment(env_config):
+    """Build the environment with this module's scorer override explicitly installed.
+
+    This named importable function (not a lambda) is deliberate: Ray cloudpickles registered
+    factories into fresh actor processes. A lambda closed over the environment class but did not
+    re-import this module there, so actors silently fell back to Halo's stock scorer. Importing or
+    deserializing this function installs the override again inside every actor before construction.
+    """
+    install()
     from lessmore.environment import MoreAllocationEnvironment
 
+    return MoreAllocationEnvironment(**env_config)
+
+
+def register_environment_type() -> None:
+    """Register a distinct environment name whose factory carries this integration to Ray actors."""
+    from halo.environments.registry import register_environment
+
     install()
-    register_environment(
-        "more_allocation_wc",
-        lambda env_config: MoreAllocationEnvironment(**env_config),
-        override=True,
-    )
+    register_environment("more_allocation_wc", build_wc_environment, override=True)
 
 
 register_environment_type()
