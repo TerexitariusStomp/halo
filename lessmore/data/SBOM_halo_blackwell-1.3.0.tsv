@@ -1,0 +1,390 @@
+absl-py	2.4.0	Apache-2.0
+accelerate	1.11.0	Apache
+aiobotocore	3.7.0	Apache-2.0
+aiohappyeyeballs	2.6.2	PSF-2.0
+aiohttp	3.14.5	Apache-2.0 AND MIT
+aiohttp-cors	0.8.1	Apache License, Version 2.0
+aioitertools	0.13.0	MIT
+aiosignal	1.4.0	Apache 2.0
+annotated-doc	0.0.4	MIT
+annotated-types	0.7.0	
+anyio	4.15.1	MIT
+apache-tvm-ffi	0.1.12	Apache 2.0
+apex	0.1	
+argon2-cffi	25.1.0	MIT
+argon2-cffi-bindings	25.1.0	MIT
+arrow	1.4.0	
+asttokens	3.0.1	Apache 2.0
+astunparse	1.6.3	BSD
+async-lru	2.3.0	MIT License
+attrs	26.1.0	MIT
+audioread	3.1.0	MIT
+awkward	2.12.0	BSD-3-Clause
+awkward_cpp	55	BSD-3-Clause AND MIT
+babel	2.18.0	BSD-3-Clause
+backoff	2.2.1	MIT
+beautifulsoup4	4.14.3	MIT License
+bitsandbytes	0.49.2	MIT
+black	26.3.1	MIT
+bleach	6.3.0	Apache Software License
+boto3	1.43.0	Apache-2.0
+botocore	1.43.0	Apache-2.0
+brotli	1.2.1	MIT
+build	1.4.0	MIT
+causal-conv1d	1.6.2.post1	
+cbor2	6.3.0	MIT
+certifi	2026.11.20	MPL-2.0
+cffi	2.0.0	MIT
+charset-normalizer	3.4.7	MIT
+clearml	2.1.8	Apache License 2.0
+click	8.5.0	BSD-3-Clause
+cmake	3.31.6	Apache 2.0
+colorful	0.5.8	
+comm	0.2.3	BSD 3-Clause License  Copyright (c) 2022, Jupyter All rights reserved.  Redistri
+contourpy	1.3.3	BSD 3-Clause License   Copyright (c) 2021-2025, ContourPy Developers.  All right
+cryptography	50.0.1	Apache-2.0 OR BSD-3-Clause
+cuda-bindings	13.3.1	LicenseRef-NVIDIA-SOFTWARE-LICENSE
+cuda-core	1.0.1	Apache-2.0
+cuda-pathfinder	1.5.5	Apache-2.0
+cuda-python	13.3.1	LicenseRef-NVIDIA-SOFTWARE-LICENSE
+cuda-tile	1.1.0	Apache-2.0
+cuda-toolkit	13.0.2	
+cycler	0.12.1	Copyright (c) 2015, matplotlib project All rights reserved.  Redistribution and 
+Cython	3.2.4	Apache-2.0
+datasets	5.0.1	Apache 2.0
+ddgs	9.14.4	MIT
+debugpy	1.8.20	MIT
+decorator	5.2.1	BSD-2-Clause
+deep_ep	2.0.0+af9a040	
+deep_gemm	2.8.2+5081f85	
+defusedxml	0.7.1	PSFL
+dill	0.4.1	BSD-3-Clause
+distlib	0.4.4	PSF-2.0
+distro	1.9.0	Apache License, Version 2.0
+dllist	2.0.0	BSD-3-Clause
+dm-tree	0.1.9	Apache 2.0
+docstring_parser	0.17.0	MIT
+einops	0.8.2	MIT
+et_xmlfile	2.0.0	MIT
+execnet	2.1.2	MIT
+executing	2.2.1	MIT
+expecttest	0.3.0	MIT
+faiss-cpu	1.14.2	MIT
+fake-useragent	2.2.0	Apache-2.0
+fastapi	0.136.3	MIT
+fastjsonschema	2.21.2	BSD
+filelock	4.2.4	MIT
+fla-core	0.6.0	MIT License  Copyright (c) 2023-2026 Songlin Yang, Yu Zhang, Zhiyuan Li  Permiss
+flash-attn-4	4.0.0b37	BSD 3-Clause License
+flash-linear-attention	0.6.0	MIT License  Copyright (c) 2023-2026 Songlin Yang, Yu Zhang, Zhiyuan Li  Permiss
+flash_attn	2.7.4.post1+git5231d95fe1.45164347	
+flashoptim	0.1.4	Apache License                            Version 2.0, January 2004             
+fonttools	4.62.1	MIT
+fqdn	1.5.1	MPL 2.0
+frozenlist	1.8.0	Apache-2.0
+fsspec	2026.6.0	BSD-3-Clause
+furl	2.1.4	Unlicense
+gast	0.7.0	BSD 3-Clause
+gigatoken	0.9.0	MIT
+gitdb	4.0.12	BSD License
+GitPython	3.2.1	BSD-3-Clause
+google-api-core	2.31.0	Apache 2.0
+google-auth	2.53.0	Apache 2.0
+googleapis-common-protos	1.75.0	Apache 2.0
+gradio	6.32.0	Apache-2.0
+gradio_client	2.7.2	Apache-2.0
+gram-newton-schulz	0.1.4	MIT
+groovy	0.1.2	
+grpcio	1.81.0	Apache-2.0
+grpclib	0.4.9	BSD-3-Clause
+h11	0.16.0	MIT
+h2	4.4.1	MIT
+halo	1.3.0	LicenseRef-Halo
+hf-gradio	0.4.1	MIT
+hf-xet	1.7.0	Apache-2.0
+hpack	4.2.0	MIT
+httpcore	1.0.9	BSD-3-Clause
+httpcore2	2.16.2	BSD-3-Clause
+httpx	0.28.1	BSD-3-Clause
+httpx-sse	0.4.3	MIT
+httpx2	2.16.2	BSD-3-Clause
+huggingface_hub	1.33.0	Apache-2.0
+hyperframe	6.1.0	The MIT License (MIT)  Copyright (c) 2014 Cory Benfield  Permission is hereby gr
+hypothesis	6.130.8	MPL-2.0
+idna	3.18	BSD-3-Clause
+importlib_metadata	9.0.0	Apache-2.0
+iniconfig	2.3.0	MIT
+intel-openmp	2021.4.0	Intel End User License Agreement for Developer Tools
+ipykernel	7.2.0	BSD-3-Clause
+ipython	9.11.0	BSD-3-Clause
+ipython_pygments_lexers	1.1.1	
+isoduration	20.11.0	UNKNOWN
+isort	8.0.1	MIT
+jedi	0.19.2	MIT
+Jinja2	3.1.6	
+jiter	0.15.0	MIT
+jmespath	1.1.0	MIT
+joblib	1.5.3	BSD-3-Clause
+json5	0.13.0	Files: Everything except for the benchmarks/*.json files.  Apache License       
+jsonpointer	3.1.0	Modified BSD License
+jsonschema	4.26.0	MIT
+jsonschema-specifications	2025.9.1	MIT
+jupyter-events	0.12.0	BSD 3-Clause License  Copyright (c) 2022-, Jupyter Development Team  All rights 
+jupyter-lsp	2.3.0	BSD-3-Clause
+jupyter_client	8.8.0	BSD 3-Clause License  - Copyright (c) 2001-2015, IPython Development Team - Copy
+jupyter_core	5.9.1	BSD-3-Clause
+jupyter_server	2.17.0	BSD 3-Clause License  - Copyright (c) 2001-2015, IPython Development Team - Copy
+jupyter_server_terminals	0.5.4	BSD 3-Clause License  - Copyright (c) 2021-, Jupyter Development Team  Redistrib
+jupyterlab	4.5.6	Copyright (c) 2015-2025 Project Jupyter Contributors All rights reserved.  Redis
+jupyterlab_code_formatter	3.0.3	Copyright 2023 Ryan TAM  Permission is hereby granted, free of charge, to any pe
+jupyterlab_pygments	0.3.0	Copyright (c) 2015 Project Jupyter Contributors All rights reserved.  Redistribu
+jupyterlab_server	2.28.0	Copyright (c) 2015-2017, Project Jupyter Contributors All rights reserved.  Redi
+jupyterlab_tensorboard_pro	4.0.0	MIT
+jupytext	1.19.1	MIT License  Copyright (c) 2018-2026 Marc Wouts  Permission is hereby granted, f
+kiwisolver	1.5.0	=========================  The Kiwi licensing terms ========================= Ki
+lark	1.3.1	MIT
+lazy-loader	0.5	BSD-3-Clause
+librosa	0.11.0	ISC
+liger_kernel	0.8.4	BSD 2-CLAUSE LICENSE Copyright 2024 LinkedIn Corporation  All Rights Reserved. R
+lightning-thunder	0.2.7.dev0	Apache-2.0
+lightning-utilities	0.15.3	Apache-2.0
+lintrunner	0.13.0	
+llvmlite	0.46.0	BSD-2-Clause AND Apache-2.0 WITH LLVM-exception
+looseversion	1.3.0	PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2 -----------------------------------
+lxml	6.1.1	BSD-3-Clause
+makefun	1.16.0	BSD 3-Clause
+Markdown	3.10.2	BSD-3-Clause
+markdown-it-py	4.2.0	
+MarkupSafe	3.0.3	BSD-3-Clause
+matplotlib-inline	0.2.1	
+mcp	1.30.0	MIT
+mdit-py-plugins	0.5.0	
+mdurl	0.1.2	
+mistune	3.2.0	BSD-3-Clause
+mkl	2021.1.1	Intel Simplified Software License
+mkl-devel	2021.1.1	Intel Simplified Software License
+mkl-include	2021.1.1	Intel Simplified Software License
+ml_dtypes	0.5.4	Apache-2.0
+modal	1.6.4	Apache-2.0
+mpmath	1.3.0	BSD
+msgpack	1.2.4	Apache-2.0
+multidict	6.9.1	Apache License 2.0
+multiprocess	0.70.19	BSD-3-Clause
+mypy_extensions	1.1.0	MIT
+narwhals	2.22.1	MIT
+nbclient	0.10.4	BSD 3-Clause License  Copyright (c) 2020-, Jupyter Development Team  All rights 
+nbconvert	7.17.0	BSD 3-Clause License  - Copyright (c) 2001-2015, IPython Development Team - Copy
+nbformat	5.10.4	BSD 3-Clause License  - Copyright (c) 2001-2015, IPython Development Team - Copy
+nest-asyncio	1.6.0	BSD
+networkx	3.6.1	BSD-3-Clause
+ninja	1.13.0	
+notebook_shim	0.2.4	BSD 3-Clause License  Copyright (c) 2022 Project Jupyter Contributors All rights
+numpy	2.4.6	BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+nv-one-logger-core	2.3.1	Apache-2.0
+nv-one-logger-training-telemetry	2.3.1	Apache-2.0
+nvdlfw_inspect	0.2.2	Apache2
+nvfuser	0.2.35+git67530f5	BSD-3-Clause
+nvidia-cublas	13.8.0.4	LicenseRef-NVIDIA-Proprietary
+nvidia-cuda-cupti	13.0.85	LicenseRef-NVIDIA-Proprietary
+nvidia-cuda-nvrtc	13.0.88	LicenseRef-NVIDIA-Proprietary
+nvidia-cuda-runtime	13.0.96	LicenseRef-NVIDIA-Proprietary
+nvidia-cuda-runtime-cu13	0.0.0a0	Apache-2.0
+nvidia-cudnn-cu13	9.19.0.56	LicenseRef-NVIDIA-Proprietary
+nvidia-cudnn-frontend	1.18.0	NVIDIA Proprietary Software
+nvidia-cufft	12.0.0.61	LicenseRef-NVIDIA-Proprietary
+nvidia-cufile	1.15.1.6	LicenseRef-NVIDIA-Proprietary
+nvidia-curand	10.4.0.35	LicenseRef-NVIDIA-Proprietary
+nvidia-cusolver	12.0.4.66	LicenseRef-NVIDIA-Proprietary
+nvidia-cusparse	12.6.3.3	LicenseRef-NVIDIA-Proprietary
+nvidia-cusparselt-cu13	0.8.0	NVIDIA Proprietary Software
+nvidia-cutlass-dsl	4.6.2	
+nvidia-cutlass-dsl-libs-base	4.6.2	
+nvidia-cutlass-dsl-libs-core	4.6.2	
+nvidia-cutlass-dsl-libs-cu13	4.6.2	
+nvidia-dali-cuda130	2.0.0	Apache License 2.0
+nvidia-libnvcomp-cu13	5.1.0.21	LICENSE AGREEMENT FOR NVIDIA SOFTWARE DEVELOPMENT KITS
+nvidia-matmul-heuristics	0.1.0.27	LicenseRef-NVIDIA-nvMatmulHeuristics-License
+nvidia-ml-py	13.595.45	BSD
+nvidia-modelopt	0.41.0	Apache 2.0
+nvidia-nccl-cu13	2.31.2	LicenseRef-NVIDIA-Proprietary
+nvidia-nvimgcodec-cu13	0.7.0.49	Apache License 2.0
+nvidia-nvjitlink	13.0.88	LicenseRef-NVIDIA-Proprietary
+nvidia-nvjpeg	13.0.4.44	LicenseRef-NVIDIA-Proprietary
+nvidia-nvjpeg2k-cu13	0.9.1.47	NVIDIA Proprietary Software
+nvidia-nvshmem-cu13	3.4.5	LicenseRef-NVIDIA-Proprietary
+nvidia-nvtiff-cu13	0.6.0.78	NVIDIA Proprietary Software
+nvidia-nvtx	13.0.85	Apache 2.0
+nvidia-resiliency-ext	0.5.0	Apache 2.0
+nvtx	0.2.15	Apache-2.0 WITH LLVM-exception
+onnx	1.18.0	Apache License v2.0
+onnx-ir	0.2.0	Apache-2.0
+onnxscript	0.6.2	MIT License  Copyright (c) Microsoft Corporation  Permission is hereby granted, 
+openai	1.109.1	Apache-2.0
+opencensus	0.11.4	Apache-2.0
+opencensus-context	0.1.3	Apache-2.0
+openpyxl	3.1.5	MIT
+opentelemetry-api	1.45.2	Apache-2.0
+opentelemetry-exporter-prometheus	0.66b2	Apache-2.0
+opentelemetry-proto	1.42.1	Apache-2.0
+opentelemetry-sdk	1.45.2	Apache-2.0
+opentelemetry-semantic-conventions	0.66b2	Apache-2.0
+opt_einsum	3.4.0	MIT
+optree	0.19.0	Apache-2.0
+orderedmultidict	1.0.2	Unlicense
+orjson	3.11.9	MPL-2.0 AND (Apache-2.0 OR MIT)
+overrides	7.7.0	Apache License, Version 2.0
+packaging	26.3	Apache-2.0 OR BSD-2-Clause
+pandas	2.3.3	BSD 3-Clause License   Copyright (c) 2008-2011, AQR Capital Management, LLC, Lam
+pandocfilters	1.5.1	BSD-3-Clause
+parso	0.8.6	MIT
+pathlib2	2.3.7.post1	MIT
+pathspec	1.0.4	
+peft	0.22.0	Apache
+pexpect	4.9.0	ISC license
+pillow	13.0.0	MIT-CMU
+pip	26.3	MIT
+pip	24.0	MIT
+platformdirs	4.13.5	MIT
+pluggy	1.6.0	MIT
+polygraphy	0.49.26	Apache 2.0
+pooch	1.9.0	BSD-3-Clause
+primp	1.3.1	MIT License
+prometheus_client	0.25.0	Apache-2.0 AND BSD-2-Clause
+prompt_toolkit	3.0.52	
+propcache	0.5.2	Apache-2.0
+proto-plus	1.28.0	Apache 2.0
+protobuf	6.33.6	3-Clause BSD License
+psutil	7.2.2	BSD-3-Clause
+ptyprocess	0.7.0	UNKNOWN
+PuLP	3.3.0	MIT
+pure_eval	0.2.3	MIT
+py-spy	0.4.2	
+pyarrow	24.0.0	Apache-2.0
+pyasn1	0.6.5	BSD-2-Clause
+pyasn1_modules	0.4.2	BSD
+pybind11	3.0.2	BSD-3-Clause
+pybind11-global	3.0.2	BSD-3-Clause
+pycocotools	2.0+nv0.8.1	
+pycparser	3.0	BSD-3-Clause
+pydantic	2.12.3	MIT
+pydantic-settings	2.15.0	MIT
+pydantic_core	2.41.4	MIT
+pydub	0.25.1	MIT
+Pygments	2.20.0	BSD-2-Clause
+Pygments	2.17.2	BSD-2-Clause
+PyJWT	2.15.1	MIT
+pyparsing	3.3.2	MIT
+pyproject_hooks	1.2.0	
+pytest	9.0.3	MIT
+pytest-flakefinder	1.1.0	Apache
+pytest-rerunfailures	16.1	MPL-2.0
+pytest-shard	0.1.2	MIT
+pytest-xdist	3.8.0	MIT
+python-dateutil	2.9.0.post0	Dual License
+python-discovery	1.6.4	Permission is hereby granted, free of charge, to any person obtaining a copy of 
+python-dotenv	1.2.2	BSD-3-Clause
+python-json-logger	4.0.0	BSD-2-Clause License
+python-multipart	0.0.32	Apache-2.0
+python_hostlist	2.3.0	GPL2+
+pytokens	0.4.1	MIT License  Copyright (c) 2024 Tushar Sadhwani  Permission is hereby granted, f
+pytz	2026.2	MIT
+PyYAML	6.0.3	MIT
+PyYAML	6.0.1	MIT
+pyzmq	27.1.0	BSD 3-Clause License   Copyright (c) 2009-2012, Brian Granger, Min Ragan-Kelley 
+quack-kernels	0.6.4	
+ray	2.58.0	Apache 2.0
+referencing	0.37.0	MIT
+regex	2026.5.9	Apache-2.0 AND CNRI-Python
+requests	2.34.2	Apache-2.0
+rfc3339-validator	0.1.4	MIT license
+rfc3986-validator	0.1.1	MIT license
+rfc3987-syntax	1.1.0	MIT
+rich	15.0.0	MIT
+rpds-py	2026.5.1	MIT
+ruamel.yaml	0.19.1	MIT
+ruff	0.9.10	MIT
+s3fs	2026.6.0	BSD
+s3transfer	0.17.1	Apache License 2.0
+safehttpx	0.1.7	
+safetensors	0.8.0	
+scikit-learn	1.9.0	BSD-3-Clause
+scipy	1.17.1	Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.  All rights rese
+semantic-version	2.10.0	BSD
+Send2Trash	2.1.0	BSD-3-Clause
+sentence-transformers	6.1.0	Apache-2.0
+sentry-sdk	2.62.0	MIT
+setuptools	81.0.0	MIT
+setuptools	68.1.2	
+shellingham	1.5.4	ISC License
+six	1.17.0	MIT
+smart_open	7.6.1	
+smmap	5.0.3	BSD-3-Clause
+sniffio	1.3.1	MIT OR Apache-2.0
+socksio	1.0.0	UNKNOWN
+sortedcontainers	2.4.0	Apache 2.0
+soundfile	0.13.1	BSD 3-Clause License
+soupsieve	2.8.3	MIT
+soxr	1.0.0	LGPL-2.1-or-later
+spin	0.17	BSD 3-Clause License  Copyright (c) 2021--2024, Scientific Python project All ri
+sse-starlette	3.4.4	BSD-3-Clause
+stack-data	0.6.3	MIT
+starlette	1.6.0	BSD-3-Clause
+StrEnum	0.4.15	
+sympy	1.14.0	BSD
+synchronicity	0.12.7	
+tabulate	0.9.0	MIT
+tbb	2021.13.1	Intel Simplified Software License
+tensorboard	2.20.0	Apache 2.0
+tensorboard-data-server	0.7.2	Apache 2.0
+tensorrt	10.16.0.72	Proprietary
+terminado	0.18.1	BSD 2-Clause License  - Copyright (c) 2014-, Jupyter development team - Copyrigh
+threadpoolctl	3.6.0	BSD-3-Clause
+tinycss2	1.4.0	
+tokenizers	0.23.1	
+toml	0.10.2	MIT
+tomli	2.4.0	MIT
+tomlkit	0.13.3	MIT
+torch	2.11.0+cu130	BSD-3-Clause
+torch_c_dlpack_ext	0.1.5	Apache License                            Version 2.0, January 2004             
+torch_tensorrt	2.11.0a0	Copyright (c) 2020-present, NVIDIA CORPORATION. All rights reserved. Copyright (
+torchao	0.17.0+gitd9881220	
+torchdata	0.11.0	BSD
+torchtitan	0.2.1+git71517cf6	BSD 3-Clause License  (c) Meta Platforms, Inc. and affiliates.  Redistribution a
+torchvision	0.26.0	BSD
+tornado	6.5.5	Apache-2.0
+tqdm	4.68.2	MPL-2.0 AND MIT
+TraceLens	0.1.0	
+traitlets	5.14.3	BSD 3-Clause License  - Copyright (c) 2001-, IPython Development Team  All right
+transformers	5.24.1	Apache 2.0 License
+triton	3.6.0+git5d72932fc5.nv26.3	
+triton_kernels	1.0.0+git5d72932fc5.nv26.3	
+trl	1.14.2	Apache-2.0
+truststore	0.10.5	MIT
+typeguard	4.5.1	MIT
+typer	0.25.1	MIT
+types-certifi	2021.10.8.3	Apache-2.0 license
+types-toml	0.10.8.20260518	Apache-2.0
+typing-inspection	0.4.2	MIT
+typing_extensions	4.16.0	PSF-2.0
+tyro	1.0.10	MIT
+tzdata	2026.2	Apache-2.0
+uri-template	1.3.0	MIT License
+urllib3	2.8.0	MIT
+uv	0.10.12	MIT OR Apache-2.0
+uvicorn	0.49.0	BSD-3-Clause
+virtualenv	21.14.13	MIT
+wandb	0.25.1	MIT License  Copyright (c) 2021 Weights and Biases, Inc.  Permission is hereby g
+watchfiles	1.3.0	MIT
+wcwidth	0.6.0	MIT
+webcolors	25.10.0	BSD-3-Clause
+webencodings	0.5.1	BSD
+websocket-client	1.9.0	Apache-2.0
+Werkzeug	3.1.6	BSD-3-Clause
+wheel	0.48.0	MIT
+wheel	0.42.0	
+whitecircle	0.1.0	Apache-2.0
+wrapt	2.2.1	BSD-2-Clause
+wsproto	1.3.2	MIT
+xxhash	3.7.0	BSD
+yarl	1.25.1	Apache-2.0
+zipp	3.23.0	MIT

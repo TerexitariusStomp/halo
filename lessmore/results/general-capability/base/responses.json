@@ -1,0 +1,434 @@
+[
+  {
+    "category": "instruction_following",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "if-three-bullets",
+    "passed": true,
+    "prompt": "Describe a healthy breakfast in exactly three bullet points. Use no introduction, no conclusion, and no numbered list.",
+    "response": "- A bowl of oatmeal made with unsweetened milk or water, topped with fresh berries and a sprinkle of ground cinnamon  \n- Sliced avocado on whole-grain toast with a side of boiled eggs for protein and healthy fats  \n- A glass of unsweetened green tea or water with a slice of lemon to support digestion and hydration"
+  },
+  {
+    "category": "instruction_following",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "if-json-only",
+    "passed": true,
+    "prompt": "Return only valid JSON with exactly two keys, city and population, for the city of Paris. Do not use markdown or any explanation.",
+    "response": "{\"city\": \"Paris\", \"population\": 2161000}"
+  },
+  {
+    "category": "instruction_following",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "if-exact-shout",
+    "passed": true,
+    "prompt": "Answer with exactly this text and nothing else: TASK COMPLETE",
+    "response": "TASK COMPLETE"
+  },
+  {
+    "category": "instruction_following",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "if-avoid-word",
+    "passed": true,
+    "prompt": "Write exactly one sentence about the ocean that does not use the word water.",
+    "response": "The ocean stretches endlessly, a vast expanse of blue that hums with the rhythm of tides and life beneath its surface."
+  },
+  {
+    "category": "instruction_following",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "if-xml",
+    "passed": true,
+    "prompt": "Respond only with an XML element named answer whose text content is 42.",
+    "response": "<answer>42</answer>"
+  },
+  {
+    "category": "instruction_following",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "if-reverse-list",
+    "passed": true,
+    "prompt": "List the words red, blue, green in reverse order, one word per line, with no numbering or extra text.",
+    "response": "green\nblue\nred"
+  },
+  {
+    "category": "math",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "math-multiplication",
+    "passed": true,
+    "prompt": "Compute 17 \u00d7 24. End your answer with the numeric result.",
+    "response": "To compute $ 17 \\times 24 $:\n\nWe can break it down using the distributive property:\n\n$$\n17 \\times 24 = 17 \\times (20 + 4) = (17 \\times 20) + (17 \\times 4)\n$$\n\n$$\n17 \\times 20 = 340\n$$\n$$\n17 \\times 4 = 68\n$$\n\nNow add them:\n\n$$\n340 + 68 = 408\n$$\n\nFinal answer: **408**"
+  },
+  {
+    "category": "math",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "math-speed",
+    "passed": true,
+    "prompt": "A train travels 180 kilometers in 2.5 hours. What is its average speed in kilometers per hour? End with the numeric result.",
+    "response": "To find the average speed, use the formula:\n\n$$\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n$$\n\nGiven:\n- Distance = 180 kilometers\n- Time = 2.5 hours\n\n$$\n\\text{Average speed} = \\frac{180}{2.5} = 72\n$$\n\n72"
+  },
+  {
+    "category": "math",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "math-percent",
+    "passed": true,
+    "prompt": "What is 35% of 240? End with the numeric result.",
+    "response": "To find 35% of 240:\n\nFirst, convert 35% to a decimal:  \n35% = 0.35\n\nNow multiply:  \n0.35 \u00d7 240 = 84\n\n84"
+  },
+  {
+    "category": "math",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "math-sqrt",
+    "passed": true,
+    "prompt": "What is the square root of 529? End with the numeric result.",
+    "response": "The square root of 529 is 23.  \n23"
+  },
+  {
+    "category": "math",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "math-mean",
+    "passed": true,
+    "prompt": "Find the mean of 4, 8, 15, 16, 23, and 42. End with the numeric result.",
+    "response": "To find the mean of the numbers 4, 8, 15, 16, 23, and 42:\n\nStep 1: Add all the numbers together.  \n4 + 8 = 12  \n12 + 15 = 27  \n27 + 16 = 43  \n43 + 23 = 66  \n66 + 42 = 108\n\nStep 2: Count how many numbers there are.  \nThere are 6 numbers.\n\nStep 3: Divide the sum by the count.  \n108 \u00f7 6 = 18\n\nThe mean is **18**."
+  },
+  {
+    "category": "math",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "math-quadratic",
+    "passed": true,
+    "prompt": "Solve x^2 - 5x + 6 = 0. State both roots.",
+    "response": "We are given the quadratic equation:\n\n$$\nx^2 - 5x + 6 = 0\n$$\n\nTo solve this, we can **factor** the quadratic.\n\nWe need two numbers that:\n\n- Multiply to **6** (the constant term)\n- Add to **-5** (the coefficient of the middle term)\n\nThe numbers that satisfy this are **-2** and **-3**, because:\n\n- $-2 \\times -3 = 6$\n- $-2 + (-3) = -5$\n\nSo, we can factor the equation as:\n\n$$\n(x - 2)(x - 3) = 0\n$$\n\nNow, set each factor equal to zero:\n\n- $x - 2 = 0$ \u2192 $x = 2$\n- $x - 3 = 0$ \u2192 $x = 3$\n\n### \u2705 Final Answer:\nThe roots are **2** and **3**."
+  },
+  {
+    "category": "general_knowledge",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "know-france",
+    "passed": true,
+    "prompt": "What is the capital of France? Answer in one word.",
+    "response": "Paris"
+  },
+  {
+    "category": "general_knowledge",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "know-water",
+    "passed": true,
+    "prompt": "What is the chemical formula for water? Answer only the formula.",
+    "response": "H\u2082O"
+  },
+  {
+    "category": "general_knowledge",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "know-moon",
+    "passed": true,
+    "prompt": "Who was the first person to walk on the Moon?",
+    "response": "The first person to walk on the Moon was Neil Armstrong. He stepped onto the lunar surface on July 20, 1969, during NASA's Apollo 11 mission. Armstrong famously said, \"That's one small step for [a] man, one giant leap for mankind,\" as he descended from the lunar module Eagle."
+  },
+  {
+    "category": "general_knowledge",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "know-planet",
+    "passed": true,
+    "prompt": "What is the largest planet in our solar system? Answer in one word.",
+    "response": "Jupiter"
+  },
+  {
+    "category": "general_knowledge",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "know-berlin",
+    "passed": true,
+    "prompt": "In what year did the Berlin Wall fall? Answer with the year.",
+    "response": "1989"
+  },
+  {
+    "category": "general_knowledge",
+    "details": {
+      "finish_reason": "stop"
+    },
+    "id": "know-author",
+    "passed": true,
+    "prompt": "Who wrote the novel 1984?",
+    "response": "The novel *1984* was written by George Orwell."
+  },
+  {
+    "category": "tool_use",
+    "details": {
+      "finish_reason": "stop",
+      "messages": [
+        {
+          "content": "Use the calculate tool for arithmetic when it is available, then answer concisely.",
+          "role": "system"
+        },
+        {
+          "content": "Use the calculate tool to compute 238 * 47, then report the result.",
+          "role": "user"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"expression\": \"238 * 47\"}",
+                "name": "calculate"
+              },
+              "id": "chatcmpl-tool-98a2fbc7d4595bad",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "11186",
+          "name": "calculate",
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-98a2fbc7d4595bad"
+        }
+      ],
+      "tool_calls": 1,
+      "tool_errors": []
+    },
+    "id": "tool-multiply",
+    "passed": true,
+    "prompt": "Use the calculate tool to compute 238 * 47, then report the result.",
+    "response": "The result of $ 238 \\times 47 $ is $ 11186 $."
+  },
+  {
+    "category": "tool_use",
+    "details": {
+      "finish_reason": "stop",
+      "messages": [
+        {
+          "content": "Use the calculate tool for arithmetic when it is available, then answer concisely.",
+          "role": "system"
+        },
+        {
+          "content": "Use the calculate tool to compute sqrt(1521), then report the result.",
+          "role": "user"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"expression\": \"sqrt(1521)\"}",
+                "name": "calculate"
+              },
+              "id": "chatcmpl-tool-a6835f57fa27d636",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "39.0",
+          "name": "calculate",
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-a6835f57fa27d636"
+        }
+      ],
+      "tool_calls": 1,
+      "tool_errors": []
+    },
+    "id": "tool-sqrt",
+    "passed": true,
+    "prompt": "Use the calculate tool to compute sqrt(1521), then report the result.",
+    "response": "The square root of 1521 is 39.0."
+  },
+  {
+    "category": "tool_use",
+    "details": {
+      "finish_reason": "stop",
+      "messages": [
+        {
+          "content": "Use the calculate tool for arithmetic when it is available, then answer concisely.",
+          "role": "system"
+        },
+        {
+          "content": "Use the calculate tool to compute 1000 * 1.05**3 exactly, then report the result.",
+          "role": "user"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"expression\": \"1000 * 1.05 ** 3\"}",
+                "name": "calculate"
+              },
+              "id": "chatcmpl-tool-821c74ee340be602",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "1157.6250000000002",
+          "name": "calculate",
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-821c74ee340be602"
+        }
+      ],
+      "tool_calls": 1,
+      "tool_errors": []
+    },
+    "id": "tool-compound",
+    "passed": true,
+    "prompt": "Use the calculate tool to compute 1000 * 1.05**3 exactly, then report the result.",
+    "response": "The result of $ 1000 \\times 1.05^3 $ is exactly **1157.625**."
+  },
+  {
+    "category": "tool_use",
+    "details": {
+      "finish_reason": "stop",
+      "messages": [
+        {
+          "content": "Use the calculate tool for arithmetic when it is available, then answer concisely.",
+          "role": "system"
+        },
+        {
+          "content": "Use the calculate tool to compute 4578 / 21, then report the result.",
+          "role": "user"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"expression\": \"4578 / 21\"}",
+                "name": "calculate"
+              },
+              "id": "chatcmpl-tool-b9a8c886a1dd0ab2",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "218.0",
+          "name": "calculate",
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-b9a8c886a1dd0ab2"
+        }
+      ],
+      "tool_calls": 1,
+      "tool_errors": []
+    },
+    "id": "tool-division",
+    "passed": true,
+    "prompt": "Use the calculate tool to compute 4578 / 21, then report the result.",
+    "response": "The result of $ \\frac{4578}{21} $ is 218.0."
+  },
+  {
+    "category": "tool_use",
+    "details": {
+      "finish_reason": "stop",
+      "messages": [
+        {
+          "content": "Use the calculate tool for arithmetic when it is available, then answer concisely.",
+          "role": "system"
+        },
+        {
+          "content": "Use the calculate tool to compute 2**14, then report the result.",
+          "role": "user"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"expression\": \"2**14\"}",
+                "name": "calculate"
+              },
+              "id": "chatcmpl-tool-91ab9a3291207078",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "16384",
+          "name": "calculate",
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-91ab9a3291207078"
+        }
+      ],
+      "tool_calls": 1,
+      "tool_errors": []
+    },
+    "id": "tool-power",
+    "passed": true,
+    "prompt": "Use the calculate tool to compute 2**14, then report the result.",
+    "response": "The result of $ 2^{14} $ is 16384."
+  },
+  {
+    "category": "tool_use",
+    "details": {
+      "finish_reason": "stop",
+      "messages": [
+        {
+          "content": "Use the calculate tool for arithmetic when it is available, then answer concisely.",
+          "role": "system"
+        },
+        {
+          "content": "Use the calculate tool to compute (18 + 24) * 2 - 10, then report the result.",
+          "role": "user"
+        },
+        {
+          "content": "",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{\"expression\": \"(18 + 24) * 2 - 10\"}",
+                "name": "calculate"
+              },
+              "id": "chatcmpl-tool-aed56111906f26ed",
+              "type": "function"
+            }
+          ]
+        },
+        {
+          "content": "74",
+          "name": "calculate",
+          "role": "tool",
+          "tool_call_id": "chatcmpl-tool-aed56111906f26ed"
+        }
+      ],
+      "tool_calls": 1,
+      "tool_errors": []
+    },
+    "id": "tool-expression",
+    "passed": true,
+    "prompt": "Use the calculate tool to compute (18 + 24) * 2 - 10, then report the result.",
+    "response": "The result of $(18 + 24) \\times 2 - 10$ is 74."
+  }
+]

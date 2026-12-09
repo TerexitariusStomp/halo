@@ -1,0 +1,60 @@
+# SFT warm start for the more_allocation environment.
+# Qwen3-4B LoRA on 400 gold tool-use trajectories; mirrors the GRPO adapter shape
+# (rank 64, alpha 128, q/k/v/o targets) so the adapter can warm-start the RL run.
+# Launch on one GPU: halo launch sft configs/more_allocation_sft.yaml
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset: /repo/lessmore/data/sft_gold.jsonl
+conversation_field: prompt
+tools_field: tools
+system_prompt: null
+assistant_message_template: "<|im_start|>assistant\n"
+train_on_completions_only: true
+chat_template: /repo/jinja-templates/qwen3/qwen3-native.jinja
+force_chat_template: true
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+lora_task_type: CAUSAL_LM
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+num_train_epochs: 3.0
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+seed: 17
+data_seed: 17
+bf16: true
+
+# --- Sequence length & packing ---
+max_length: 4096
+packing: true
+
+# --- Output ---
+output_dir: /outputs/more-qwen-sft-run
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataset_num_proc: 2
+dataloader_num_workers: 2

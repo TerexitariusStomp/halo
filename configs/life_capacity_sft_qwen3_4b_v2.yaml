@@ -1,0 +1,53 @@
+# Research-only QLoRA SFT of Qwen3-4B on the v2 five-stock/eleven-subfloor life-capacity trajectories.
+# This is NOT the ft-gpt-oss submission model; it derisks the v2 objective on a GPU that cannot
+# host gpt-oss-20b. Data: lessmore/data/life_capacity_v2_sft_gptoss.jsonl (project-authored, CC0).
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- 4-bit Quantization (BitsAndBytes) ---
+load_in_4bit: true
+use_bnb_nested_quant: true
+
+# --- Dataset ---
+dataset: lessmore/data/life_capacity_v2_sft_gptoss.jsonl
+conversation_field: prompt
+tools_field: tools
+system_prompt: null
+assistant_message_template: "<|im_start|>assistant\n"
+train_on_completions_only: true
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 1.0
+gradient_accumulation_steps: 8
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+seed: 17
+data_seed: 17
+bf16: true
+
+max_length: 4096
+packing: true
+
+# --- Output ---
+output_dir: /outputs/life-capacity-v2-qwen3-4b-qlora-sft
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataset_num_proc: 2
+dataloader_num_workers: 2

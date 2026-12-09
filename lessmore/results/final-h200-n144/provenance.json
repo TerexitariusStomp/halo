@@ -1,0 +1,123 @@
+{
+  "baseline_repo": "Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1",
+  "checkpoint_repo": "Terexitarius2/more-gptoss-grpo-internalize-v3",
+  "checkpoint_subfolder": "checkpoint-100",
+  "comparison": {
+    "baseline_floor_violations": 19,
+    "baseline_mean": 0.7239583333333334,
+    "checkpoint100_floor_violations": 11,
+    "checkpoint100_mean": 0.7866319444444445,
+    "episodes": 144,
+    "mean_difference": 0.06267361111111111,
+    "paired_se": 0.025882815663010993,
+    "paired_t": 2.421437139108388
+  },
+  "estimated_gpu_cost_usd": 0.8,
+  "estimated_total_gpu_cost_usd": 0.81,
+  "evaluation_runner": "evaluate.py selected the dependency-light local runner; the image lacked the training-side Halo evaluator modules.",
+  "finished_at": "2026-12-09T07:21:08.406000+00:00",
+  "flavor": "h200",
+  "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+  "job_id": "6b18ff1c6c85904311537514",
+  "job_total_seconds": 583,
+  "job_url": "https://huggingface.co/jobs/Terexitarius2/6b18ff1c6c85904311537514",
+  "launch_command": "bash lessmore/reproduce_result.sh",
+  "non_scoring_attempts": [
+    {
+      "job_id": "6b18fefc126924c4c8525da5",
+      "reason": "container image had no `python` command; stopped before model download or scoring; retry used the script autodetection path.",
+      "running_seconds": 7,
+      "status": "ERROR"
+    }
+  ],
+  "per_seed_means": {
+    "internalize-v3-checkpoint-100": {
+      "101": {
+        "floor_violations": 0,
+        "mean_objective": 0.8500000000000001,
+        "n": 24
+      },
+      "102": {
+        "floor_violations": 0,
+        "mean_objective": 0.8375,
+        "n": 24
+      },
+      "103": {
+        "floor_violations": 2,
+        "mean_objective": 0.7697916666666668,
+        "n": 24
+      },
+      "104": {
+        "floor_violations": 1,
+        "mean_objective": 0.8239583333333335,
+        "n": 24
+      },
+      "105": {
+        "floor_violations": 3,
+        "mean_objective": 0.7531250000000002,
+        "n": 24
+      },
+      "106": {
+        "floor_violations": 5,
+        "mean_objective": 0.6854166666666668,
+        "n": 24
+      }
+    },
+    "v28-baseline": {
+      "101": {
+        "floor_violations": 1,
+        "mean_objective": 0.8302083333333333,
+        "n": 24
+      },
+      "102": {
+        "floor_violations": 3,
+        "mean_objective": 0.7375000000000002,
+        "n": 24
+      },
+      "103": {
+        "floor_violations": 4,
+        "mean_objective": 0.6989583333333335,
+        "n": 24
+      },
+      "104": {
+        "floor_violations": 4,
+        "mean_objective": 0.6822916666666666,
+        "n": 24
+      },
+      "105": {
+        "floor_violations": 2,
+        "mean_objective": 0.728125,
+        "n": 24
+      },
+      "106": {
+        "floor_violations": 5,
+        "mean_objective": 0.6666666666666666,
+        "n": 24
+      }
+    }
+  },
+  "protocol": {
+    "episodes_per_seed": 24,
+    "mandate": "full",
+    "max_tokens": 768,
+    "max_turns": 16,
+    "max_workers": 2,
+    "n_per_model": 144,
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "surface": "canonical",
+    "temperature": 0.7,
+    "vllm": "0.32.0"
+  },
+  "repository_commit": "b04ff1a141c169ee70cc5bbc1f790593df0ab74e",
+  "reproduction_command_seconds": 569,
+  "running_seconds": 576,
+  "started_at": "2026-12-09T07:11:31.479000+00:00",
+  "status": "COMPLETED"
+}

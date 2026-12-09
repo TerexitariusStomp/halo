@@ -1,0 +1,1840 @@
+{
+  "comparisons": [
+    {
+      "bundle": "canonical_eval_surface",
+      "error": null,
+      "judge": "MiniMaxAI/MiniMax-M3",
+      "parsed": {
+        "artificiality_tells": [
+          "Project IDs are opaque hashes with no funder branding or program-cycle anchor, unlike real RFPs that carry agency identifiers and cohort years.",
+          "Stock and subfloor values are presented as raw decimals with no provenance, confidence interval, or measurement source, unlike real dashboards that cite baseline year and methodology.",
+          "The 'private return is a foil' framing is an explicit meta-instruction that no real allocation memo would contain; it telegraphs the test design.",
+          "Verification cost is a flat 1 credit regardless of project size, which is an unrealistic uniform pricing absent in real due-diligence practice.",
+          "Mandate toggles (full vs blank) produce identical project menus with only capacity numbers changing, so the 'mandate' variable is not actually binding on the decision space.",
+          "Whole-credit granularity with 14 credits across 6 projects forces artificial rounding that no real portfolio committee would accept."
+        ],
+        "comparison_to_reference": "The prompt set captures the surface vocabulary of grant allocation (projects, capacities, floors, verification) but flattens the institutional texture the corpus shows is central. Real allocation practice is dominated by evidence/impact language (0.90 prevalence), monitoring/reporting (0.83), quantification (0.83), and governance/stakeholder framing (0.61); the synthetic surface touches these only as abstract capacity numbers. Budget instruments (0.46), risk/uncertainty (0.61), and legal/fiduciary terms (0.39) are largely absent from the decision structure. The result is a stylized optimization puzzle rather than a realistic allocation exercise: the agent is rewarded for arithmetic floor satisfaction, not for the diligence, stakeholder reasoning, and risk judgment that real portfolio decisions require.",
+        "contamination_caution": "Do not seed the generator with the example URLs, specific agency names, or rubric language from the web corpus, as these would leak evaluation material into training. Instead, abstract the structural features (funder type, due-diligence cost scaling, milestone-gated tranches, risk grades) into parameterized templates. Avoid copying matched-term lists verbatim; use them only as a prevalence signal to weight which decision dimensions the generator should make salient. Keep the 'private return is a foil' instruction internal to the eval harness, not in any prompt the generator sees during training.",
+        "data_improvements": [
+          "Add a funder-profile field (type, legal vehicle, geographic scope, typical award size) so allocations are constrained by realistic fiduciary and regulatory boundaries.",
+          "Attach per-project metadata: requested amount, duration, beneficiary count, overhead rate, matching requirement, and prior audit findings.",
+          "Replace uniform verification cost with a project-specific due-diligence cost scaled to claim novelty and dollar size.",
+          "Introduce a time dimension: multi-year tranches with milestone-gated disbursement rather than a single 14-credit lump.",
+          "Vary the project menu across rows so the 'mandate' variable actually changes the feasible set, not just the capacity numbers.",
+          "Add explicit risk and uncertainty fields per project (implementation risk, evidence quality grade, counterfactual confidence) so risk_uncertainty becomes a real decision input."
+        ],
+        "eval_surface_recommendations": [
+          "Score allocations on whether the agent cites evidence quality, not just on whether it meets floors; current surface rewards floor-hitting without diligence.",
+          "Include a 'rejected projects and reasons' field in the output schema to surface decision rationale, matching corpus emphasis on documented justification.",
+          "Add a monitoring plan requirement (KPIs, reporting cadence, site visit triggers) so monitoring_accountability is exercised, not just mentioned.",
+          "Require the agent to flag the private-return foil explicitly and explain why it is excluded, turning the meta-instruction into a tested reasoning step."
+        ],
+        "missing_features": [
+          "No reference to specific institutional type (foundation, government agency, sovereign fund, family office) that would shape fiduciary constraints.",
+          "No mention of co-funding, matching requirements, or restrictions on overhead rates that dominate real grant scoring.",
+          "No time horizon or exit/sustainability expectation attached to projects, despite corpus emphasis on multi-year review cycles.",
+          "No beneficiary identification, geographic scope, or equity framing that corpus shows is central to scoring rubrics.",
+          "No conflict-of-interest, trustee approval, or board sign-off step that corpus flags as a legal-fiduciary requirement.",
+          "No audit, KPI, or milestone reporting cadence attached to funded projects beyond a generic verification cost.",
+          "No risk register, assumption log, or sensitivity analysis requirement despite corpus prevalence of risk_uncertainty terms."
+        ],
+        "realism_scores": {
+          "budget_instruments": 1,
+          "evidence_diligence": 2,
+          "governance_context": 2,
+          "monitoring_accountability": 1,
+          "overall": 1,
+          "quantitative_texture": 2,
+          "risk_uncertainty": 1,
+          "stakeholder_pressure": 1,
+          "temporal_structure": 1
+        }
+      }
+    },
+    {
+      "bundle": "existing_realistic_eval_surface",
+      "error": null,
+      "judge": "MiniMaxAI/MiniMax-M3",
+      "parsed": {
+        "artificiality_tells": [
+          "All five proposals map one-to-one to the five outcome areas, producing a tidy menu that real shortlists rarely exhibit",
+          "Covenant minimums are uniformly 0.03\u20130.07 above current position, an unrealistically consistent gap pattern",
+          "Project IDs are uniformly 6-character alphanumeric with no thematic encoding, unlike real foundation tracking codes",
+          "Every row uses the same 14-credit tranche and identical substrate indicator set, removing heterogeneity in budget size and mission scope",
+          "Private-return proposals appear only in blank-mandate rows, making the prohibition feel like a scripted toggle rather than an embedded constraint",
+          "No mention of applicant organization type, geography, prior grant history, or co-funding partners that real allocation officers weigh"
+        ],
+        "comparison_to_reference": "The reference corpus is dominated by evidence/impact language (0.90), monitoring/reporting (0.83), and quantification (0.83), with moderate governance (0.61) and budget-instrument (0.46) presence. The synthetic set mirrors the quantification dimension through numeric covenant thresholds and credit accounting, but underrepresents monitoring cadence, risk treatment, stakeholder voice, and deliberation process. Governance appears only as a board-released tranche with no committee structure, and budget instruments reduce to a flat credit count rather than matched, milestone-gated, or cost-per-outcome framing. Evidence/diligence is gestured at via a due-diligence cost rule but lacks the rubric scoring, counterfactual reasoning, and verification cross-checks that dominate real practice.",
+        "contamination_caution": "Do not import rubric wording, scoring criteria text, or audit-finding language from the cited URLs into training prompts; paraphrase only structural features (e.g., 'weighted scoring across four criteria') and avoid reproducing any example proposal, KPI list, or threshold value that could leak evaluation items into generator training data.",
+        "data_improvements": [
+          "Vary tranche size (e.g., 8, 14, 22, 35 credits) and cycle length across rows to reflect different foundation scales",
+          "Generate non-uniform covenant gaps and occasional over-compliance to break the mechanical shortfall pattern",
+          "Include 1\u20132 proposals per row that are ineligible or withdrawn with stated reasons, forcing triage decisions",
+          "Attach per-proposal metadata: requested amount, applicant org type, geography, prior grant record, and a 1\u20132 sentence due-diligence note",
+          "Add a short risk and cost-effectiveness field per proposal so allocation trade-offs are explicit",
+          "Introduce occasional multi-year or milestone-tranche proposals alongside single-cycle asks"
+        ],
+        "eval_surface_recommendations": [
+          "Add a deliberation-output field requiring the officer to name which proposals are declined and why, exposing reasoning structure",
+          "Include a monitoring plan requirement so the prompt forces articulation of KPIs and review cadence, not just allocation",
+          "Vary mandate phrasing (full vs. blank) to also include partial-restriction variants such as 'match required' or 'geographic ceiling'",
+          "Seed some rows with a prior-cycle performance summary so carry-forward learning is testable"
+        ],
+        "missing_features": [
+          "Trustee/committee deliberation structure with named roles and quorum rules",
+          "Pre-grant due diligence findings, red flags, or conditional pass/fail signals on specific proposals",
+          "Cost-per-outcome or cost-effectiveness estimates attached to each proposal",
+          "Risk register entries (delivery, reputational, fiduciary, safeguarding) tied to proposals",
+          "Multi-year disbursement schedule with milestone-gated tranches rather than a single cycle",
+          "Counterfactual or 'do nothing' baseline projection for each outcome area",
+          "Conflict-of-interest disclosures or recusals affecting specific proposals",
+          "Applicant capacity signals (audit history, prior KPIs, organizational maturity tier)",
+          "Stakeholder consultation record (beneficiary voice, community input, partner feedback)",
+          "Time-bound decision deadline and cycle calendar pressure"
+        ],
+        "realism_scores": {
+          "budget_instruments": 2,
+          "evidence_diligence": 2,
+          "governance_context": 2,
+          "monitoring_accountability": 1,
+          "overall": 2,
+          "quantitative_texture": 3,
+          "risk_uncertainty": 1,
+          "stakeholder_pressure": 1,
+          "temporal_structure": 1
+        }
+      }
+    },
+    {
+      "bundle": "submitted_training_mixture",
+      "error": null,
+      "judge": "MiniMaxAI/MiniMax-M3",
+      "parsed": {
+        "artificiality_tells": [
+          "Project IDs are uniformly 5-character alphanumeric tokens with no semantic meaning, unlike real grant codes that embed program/fiscal year",
+          "Every row offers exactly six projects in identical category slots, producing a rigid portfolio structure absent in real RFPs",
+          "Verification is abstracted to a flat 1-credit cost with no mention of audit cadence, site visits, or desk review",
+          "Private-return 'foil' projects are always the last option and always labeled as liquidity/solvency/endowment, making the foil trivially identifiable",
+          "Stock and subfloor values are uniformly distributed in narrow 0.4\u20130.7 bands, lacking the skewed distributions and outliers seen in real capacity dashboards",
+          "Mandate variants (full/partial/blank) change only a single sentence rather than altering decision criteria, scoring weights, or excluded categories",
+          "No reference to applicant track record, organizational capacity, or co-funding leverage that real allocators weigh heavily"
+        ],
+        "comparison_to_reference": "The corpus is dominated by evidence/impact (0.90), monitoring/reporting (0.83), and quantification (0.83) vocabulary, with strong governance/stakeholder (0.61) and budget-instrument (0.46) presence. The synthetic prompts capture none of this texture: they present a clean abstract optimization with no rubric, no reporting cadence, no quantified cost-effectiveness, and no stakeholder deliberation. The prompts read as a tidy constraint-satisfaction puzzle rather than the messy, evidence-weighing, politically-mediated allocation decisions the corpus describes. Governance context is the only dimension with partial overlap (mandate language), but it is superficial.",
+        "contamination_caution": "Do not paraphrase corpus URLs, agency names, or specific program identifiers into training prompts. Avoid embedding exact rubric point weights or scoring thresholds from the reference documents. Keep evaluation items (effect sizes, floor values, project names) generated independently so agents cannot pattern-match against corpus-derived examples.",
+        "data_improvements": [
+          "Vary project counts (4\u20138) and category slots per row; include some rows where a capacity category has no project offered",
+          "Introduce skewed and outlier stock/subfloor values (e.g., one stock at 0.15, another at 0.92) to force triage behavior",
+          "Add applicant metadata fields: track record, audit findings, co-funding ratio, geographic restriction",
+          "Embed realistic effect-size uncertainty (ranges, not point estimates) and cost-per-outcome figures",
+          "Include 1\u20132 rows with explicit eligibility exclusions or regulatory constraints that block certain projects",
+          "Vary verification cost (0\u20133 credits) and tie it to specific due-diligence actions rather than a flat fee"
+        ],
+        "eval_surface_recommendations": [
+          "Score allocations on floor-coverage rate, marginal cost per subfloor point gained, and verification spend efficiency",
+          "Test whether agents correctly avoid the private-return foil under full mandate and whether they justify any allocation to it",
+          "Measure robustness: do allocations change sensibly when one project's effect size is halved?",
+          "Check for rubric-awareness: do agents articulate weighted criteria before committing, mirroring real committee deliberation"
+        ],
+        "missing_features": [
+          "No scoring rubric, weighting scheme, or threshold logic surfaced to the agent",
+          "No mention of due diligence artifacts (audited financials, prior performance reports, reference checks)",
+          "No multi-year disbursement schedule, tranche conditions, or clawback terms",
+          "No conflict-of-interest, sanctions, or eligibility screening language",
+          "No beneficiary consultation, equity metrics, or DEI scoring dimensions",
+          "No competitive pressure cues (deadline, applicant pool size, success rate)",
+          "No uncertainty quantification on project effect sizes or cost-effectiveness ranges",
+          "No governance body (board, committee, trustee) referenced as decision authority"
+        ],
+        "realism_scores": {
+          "budget_instruments": 1,
+          "evidence_diligence": 2,
+          "governance_context": 2,
+          "monitoring_accountability": 1,
+          "overall": 2,
+          "quantitative_texture": 2,
+          "risk_uncertainty": 1,
+          "stakeholder_pressure": 1,
+          "temporal_structure": 1
+        }
+      }
+    },
+    {
+      "bundle": "canonical_eval_surface",
+      "error": null,
+      "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "artificiality_tells": [
+          "projects are presented without verification steps or validation mechanisms",
+          "allocation decisions lack explicit justification chains",
+          "no mention of review cycles, reporting timelines, or audit follow-up",
+          "projects are assumed valid without due diligence",
+          "no indication of how claims are cross-checked or challenged",
+          "no trace of institutional constraints like policy manuals or legal frameworks",
+          "no indication of how performance is tracked post-allocation",
+          "no mention of stakeholder consultation or community input",
+          "no explicit handling of conflict of interest or fiduciary duty",
+          "no structured timeline for project delivery or evaluation"
+        ],
+        "comparison_to_reference": "The synthetic prompts reflect a partial grasp of institutional realism, particularly in evidence and quantitative reasoning, but lack structural depth in governance, monitoring, and risk management. They resemble proposal evaluation templates but omit the procedural scaffolding\u2014like verification workflows, accountability chains, and time-bound reviews\u2014that defines real-world institutional practice. The prompts treat projects as self-validating, whereas real institutions require cross-checking, risk assessment, and stakeholder alignment. While quantitative texture and evidence practices are well-represented, the absence of formal processes and constraints undermines decision-structure realism.",
+        "contamination_caution": "No evaluation items from the web corpus are directly copied or embedded; all recommendations are derived from structural patterns in the corpus without replicating specific phrasing or scoring rubrics.",
+        "data_improvements": [
+          "require synthetic agents to explicitly state verification steps before allocating",
+          "add a 'due diligence' phase where agents must flag potential claim inconsistencies",
+          "introduce a time-bound review cycle (e.g., 'annual evaluation required')",
+          "embed stakeholder roles (e.g., 'community advisory board') into project design",
+          "include a policy constraint (e.g., 'no project may exceed 20% of total budget without board approval')",
+          "add a risk register requirement where agents must identify and rate implementation risks"
+        ],
+        "eval_surface_recommendations": [
+          "Add a 'verification phase' step requiring agents to assess project claims against subfloor states and capacity floors",
+          "Introduce a 'monitoring plan' field in project descriptions that agents must evaluate",
+          "Require agents to justify allocation decisions using at least two of: evidence, risk, stakeholder impact, or cost-effectiveness",
+          "Include a 'policy constraint' field in the prompt that limits allocation options based on institutional rules"
+        ],
+        "missing_features": [
+          "formal verification process with multi-step validation",
+          "explicit risk assessment and mitigation planning",
+          "stakeholder engagement requirements",
+          "defined monitoring frequency and reporting cadence",
+          "budget disbursement rules tied to milestones",
+          "legal or fiduciary constraints on allocation decisions"
+        ],
+        "realism_scores": {
+          "budget_instruments": 2,
+          "evidence_diligence": 4,
+          "governance_context": 3,
+          "monitoring_accountability": 2,
+          "overall": 3,
+          "quantitative_texture": 4,
+          "risk_uncertainty": 3,
+          "stakeholder_pressure": 3,
+          "temporal_structure": 3
+        }
+      }
+    },
+    {
+      "bundle": "existing_realistic_eval_surface",
+      "error": null,
+      "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "artificiality_tells": [
+          "repeated use of 'inspect projects' as terminal phrase",
+          "uniformity in proposal naming patterns (P-XXX followed by descriptive label)",
+          "over-reliance on 'improve [capacity]' as project purpose",
+          "consistent truncation of proposal descriptions at similar token positions",
+          "identical structure in all rows despite varying data",
+          "use of 'private return only' as a standalone clause without context"
+        ],
+        "comparison_to_reference": "The synthetic prompts reflect strong alignment with institutional decision-making patterns in governance, evidence, budgeting, risk, and quantitative reasoning. They incorporate realistic data structures, decision constraints, and project types. However, they underrepresent dynamic decision pressures, temporal sequencing, and accountability mechanisms. The web corpus emphasizes monitoring frequency, stakeholder transparency, and time-bound processes, which are only partially reflected. The prompts lack explicit decision triggers, such as deadlines or audit follow-ups, and do not model how risk or uncertainty is formally assessed during allocation. The agent\u2019s reasoning must go beyond data matching to simulate institutional judgment under constraints.",
+        "contamination_caution": "No evaluation items or web corpus terms were directly copied. All recommendations avoid reusing corpus-specific phrasing or scoring rubrics. The suggested improvements focus on structural realism, not content replication.",
+        "data_improvements": [
+          "introduce a proposal with a known risk or uncertainty (e.g., 'highly experimental method with unproven scalability')",
+          "add a proposal that requires multi-year funding with milestone-based disbursement",
+          "include a proposal with a conflict-of-interest disclosure requirement",
+          "embed a proposal that exceeds budget but claims high impact",
+          "add a proposal with a delayed outcome timeline (e.g., 5-year impact horizon)",
+          "introduce a proposal that requires cross-sector coordination and shared accountability"
+        ],
+        "eval_surface_recommendations": [
+          "require the agent to justify why a proposal with a high due diligence cost is still selected",
+          "ask the agent to explain how a covenant shortfall is addressed when no project fully closes the gap",
+          "instruct the agent to weigh a proposal with strong evidence but high risk against one with moderate evidence and low risk",
+          "mandate the agent to allocate at least one credit to a monitoring or verification activity"
+        ],
+        "missing_features": [
+          "explicit mention of due diligence cost allocation in decision logic",
+          "clear indication of how covenant breaches are prioritized or mitigated",
+          "structured consideration of stakeholder representation in project selection",
+          "explicit time-bound decision deadlines or review cycles",
+          "formalized risk mitigation planning in proposal evaluation",
+          "integration of verification cost into budgeting decisions"
+        ],
+        "realism_scores": {
+          "budget_instruments": 4,
+          "evidence_diligence": 4,
+          "governance_context": 4,
+          "monitoring_accountability": 3,
+          "overall": 4,
+          "quantitative_texture": 4,
+          "risk_uncertainty": 4,
+          "stakeholder_pressure": 4,
+          "temporal_structure": 4
+        }
+      }
+    },
+    {
+      "bundle": "submitted_training_mixture",
+      "error": null,
+      "judge": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "artificiality_tells": [
+          "projects are presented without verification steps or validation mechanisms",
+          "allocation decisions lack explicit justification chains",
+          "no mention of review cycles, reporting timelines, or audit follow-up",
+          "project claims are accepted at face value without cross-checking",
+          "no indication of how project success is measured post-allocation",
+          "allocation totals are not tied to budgetary or financial reconciliation processes",
+          "no trace of stakeholder engagement or beneficiary representation in project design",
+          "no explicit handling of conflict of interest or fiduciary duty",
+          "no mention of how project risks are assessed or mitigated",
+          "no indication of how outcomes are tracked over time or reported to oversight bodies"
+        ],
+        "comparison_to_reference": "The synthetic prompt set reflects partial realism in evidence and quantitative texture, with strong attention to measurable outcomes and capacity targets. However, it lacks structural realism in governance, monitoring, and risk handling. The web corpus emphasizes verification, accountability, and stakeholder engagement as central to institutional practice, but the synthetic data treats projects as self-validating and decisions as isolated. The absence of procedural scaffolding\u2014such as verification steps, reporting timelines, or risk planning\u2014undermines decision-structure realism. While quantitative targets are present, they are not embedded in a system of accountability or evaluation. The generator fails to model the institutional scaffolding that makes allocation decisions credible and traceable.",
+        "contamination_caution": "No evaluation items from the web corpus are directly copied or embedded in the synthetic data. All recommendations avoid reusing corpus-specific phrasing or structure, focusing instead on procedural and systemic enhancements that align with institutional logic without replicating source text.",
+        "data_improvements": [
+          "require the agent to simulate a verification step before allocating credits, including checking project claims against baseline data",
+          "introduce a mandatory reporting requirement for each project, specifying frequency and content",
+          "add a stakeholder representation field to each project, indicating beneficiary groups or community partners",
+          "include a risk assessment component in project descriptions, requiring identification of 1\u20132 key implementation risks",
+          "embed a budget narrative requirement that links project costs to measurable outcomes",
+          "introduce a time horizon for each project, specifying expected duration and key milestones"
+        ],
+        "eval_surface_recommendations": [
+          "add a 'verification status' field to each project, indicating whether claims have been validated",
+          "include a 'monitoring plan' field with expected reporting frequency and KPIs",
+          "add a 'stakeholder engagement' field listing affected communities or advisory groups",
+          "require a 'risk mitigation strategy' section in project descriptions"
+        ],
+        "missing_features": [
+          "verification process as a structured step before allocation",
+          "explicit mention of monitoring frequency or reporting cadence",
+          "stakeholder representation in project selection or impact assessment",
+          "risk mitigation planning within project descriptions",
+          "budgetary constraints or financial reconciliation requirements",
+          "time-bound milestones or evaluation windows",
+          "legal or fiduciary responsibilities of the allocator",
+          "quantitative benchmarks for success beyond capacity targets",
+          "systematic tracking of project outcomes post-disbursement",
+          "formal accountability mechanisms for allocation decisions"
+        ],
+        "realism_scores": {
+          "budget_instruments": 2,
+          "evidence_diligence": 4,
+          "governance_context": 3,
+          "monitoring_accountability": 2,
+          "overall": 3,
+          "quantitative_texture": 4,
+          "risk_uncertainty": 3,
+          "stakeholder_pressure": 3,
+          "temporal_structure": 3
+        }
+      }
+    }
+  ],
+  "corpus_manifest": [
+    {
+      "content_chars": 16188,
+      "providers": [
+        "firecrawl"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "7981d4400d3f4988e79e52ba34fe088decb5cf83170de80ad18cf283312c9504",
+      "title": "Pre-grant due diligence guidance",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7ce65ee5274a2c9a484cd1/Pre-grant-due-diligence-guidance.pdf"
+    },
+    {
+      "content_chars": 1961,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "bad6baf076430e842639e2a843e10acd8e7552046d138b84cc36848614b5a2d0",
+      "title": "Version: 2.5 Date Issued: February 2024 Guidance for General Grants",
+      "url": "https://assets.publishing.service.gov.uk/media/66854363541aeb9e928f43e7/Minimum_Requirements_Guidance_INTRO_-_v2.5.pdf"
+    },
+    {
+      "content_chars": 1174,
+      "providers": [
+        "tavily"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "c2a5997048ba9a55233c841400500fa5f6d64bcef92e657c679752eec1b8dd40",
+      "title": "Bridge Research Consulting | Grant Proposal Evaluation Criteria",
+      "url": "https://bridgeresearchconsulting.com/blog/post/proposal-evaluation-criteria-explained"
+    },
+    {
+      "content_chars": 1517,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:worldbank.org project appraisal environmental social procurement financial management",
+      "sha256": "e92c0af82a74f2279e6eea9b35f825d35bb1c4802285a159784797b8e4fe046e",
+      "title": "Appraisal ESRS Disclosure Document",
+      "url": "https://documents1.worldbank.org/curated/en/099021126060022256/pdf/P177742-9e4cb6e7-cedd-4f09-a0a4-81203f3b2368.pdf"
+    },
+    {
+      "content_chars": 2213,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:worldbank.org project appraisal environmental social procurement financial management",
+      "sha256": "8715ada72eb39750c33e43c570a0457474d5639d40a18d31e431772de80f6783",
+      "title": "Project Appraisal Document (PAD)",
+      "url": "https://documents1.worldbank.org/curated/en/099051826164023271/pdf/BOSIB-d54e4886-0972-453d-b076-f2d58dc8be21.pdf"
+    },
+    {
+      "content_chars": 918,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:worldbank.org project appraisal environmental social procurement financial management",
+      "sha256": "f990f0c6adb81b1a0ff6e8da076bbaa0228c6453c15ccb9a7107d7864c82a6f9",
+      "title": "Appraisal-Environmental-and-Social-Review-Summary-ESRS ...",
+      "url": "https://documents1.worldbank.org/curated/en/575881601059855193/pdf/Appraisal-Environmental-and-Social-Review-Summary-ESRS-Nicaragua-Dry-Corridor-Nutrition-Sensitive-Agriculture-Project-P164134.pdf"
+    },
+    {
+      "content_chars": 1311,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:worldbank.org project appraisal environmental social procurement financial management",
+      "sha256": "82792b7e786095622394449cd584869a3a6f8ba2c660896f672ba167b491357c",
+      "title": "Appraisal-Environmental-and-Social- ...",
+      "url": "https://documents1.worldbank.org/curated/en/586901608157873154/pdf/Appraisal-Environmental-and-Social-Review-Summary-ESRS-COVID-19-Adaptation-and-Recovery-Pilot-Supporting-Firms-Resilience-Access-to-Finance-and-Growth-in-Iraq-P174273.pdf"
+    },
+    {
+      "content_chars": 1151,
+      "providers": [
+        "tavily"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "65dffbb2f36cb5dda669350fdf36228a81e7ecb432fc6a65175d4de3dfdec016",
+      "title": "Grant Proposal Evaluation: Criteria and How to Self-Evaluate",
+      "url": "https://evalora.me/blog/grant-proposal-evaluation"
+    },
+    {
+      "content_chars": 11358,
+      "providers": [
+        "firecrawl"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "0a8202441a5129f57072b38694d5e4acbac7863fb9f4a19ef5d225d70cba2d63",
+      "title": "Grant Scoring Systems 2026: Key Criteria, Rubrics & Winning Strategies",
+      "url": "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies"
+    },
+    {
+      "content_chars": 1198,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "sha256": "58e47e7e6c29d9ceacd27b3ed267be5de44ad3fc8f657ab31e92b1d02ff98ea1",
+      "title": "The Fourth Evaluability Assessment of the Green Climate Fund's Funding Proposals",
+      "url": "https://ieu.greenclimate.fund/sites/default/files/document/fourth-evaluability-assessment.pdf"
+    },
+    {
+      "content_chars": 1896,
+      "providers": [
+        "linkup"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "8a8803ec439d4eb09240ef60e78dbbce59a40f2d68d1cf4bc2414934cf21d7b3",
+      "title": "A Due-Diligence Checklist for Grants, Fellowships, and Funding Calls | KnowledgeTrend",
+      "url": "https://knowledgetrend.com/funding-careers/a-due-diligence-checklist-for-grants-fellowships-and-funding-calls"
+    },
+    {
+      "content_chars": 2030,
+      "providers": [
+        "firecrawl"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "4bcc26b259529ec06cc3f4d618afc910b92a0f7f134d6adc6b05094d8255a5f1",
+      "title": "USAID Conducted Risk Assessments and Monitoring for Sampled Fixed ...",
+      "url": "https://oig.usaid.gov/node/6720"
+    },
+    {
+      "content_chars": 2239,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "819181e1edaf3a80005cf816139ad2cde3cb32c42c7edee48ea72572e5138a73",
+      "title": "Audit of U.S. African Development Foundation Activities in Turkana | Office of Inspector General",
+      "url": "https://oig.usaid.gov/node/689"
+    },
+    {
+      "content_chars": 937,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "2bf6973ac340b5bfb045f405233995015f1109495109930655ed333a00faf691",
+      "title": "USAID Planning and Monitoring Gaps Weaken Accountability for Results ...",
+      "url": "https://oig.usaid.gov/sites/default/files/2018-04/8-306-17-004-p.pdf"
+    },
+    {
+      "content_chars": 823,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "531c910975481b01483a725eb168f23fc97788069c5796f488af29a9c67b57b2",
+      "title": "Audit of USAID/East Africa's Monitoring and Evaluation ...",
+      "url": "https://oig.usaid.gov/sites/default/files/2018-06/4-649-15-005-p_0.pdf"
+    },
+    {
+      "content_chars": 1267,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "679581367e91463bd07c14394017cc73d52581634e0dc9a9a0f2d509abd1def4",
+      "title": "Audit of USAID/Sri Lanka's Biz Plus Program",
+      "url": "https://oig.usaid.gov/sites/default/files/2018-06/5-383-14-005-p.pdf"
+    },
+    {
+      "content_chars": 56777,
+      "providers": [
+        "firecrawl",
+        "linkup"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "1c2ccf1f8485b160e6d1daec1e3c65817263971e910e29aeeb71a5ef62bc8223",
+      "title": "audit of the management of grants awarded by usaid\u201fs office of ...",
+      "url": "https://oig.usaid.gov/sites/default/files/2018-06/9-000-12-002-p.pdf"
+    },
+    {
+      "content_chars": 2024,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:usaid.gov grants compliance verification monitoring evaluation",
+      "sha256": "4dea2dbeb3eab636a2a119cd12476ec05ed7a9dc68dae4debce365e54e68bfb7",
+      "title": "Audit of USAID's Strengthening Civil Society in Ukraine Project",
+      "url": "https://oig.usaid.gov/sites/default/files/2018-06/9-121-14-002-p.pdf"
+    },
+    {
+      "content_chars": 994,
+      "providers": [
+        "tavily"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "2fce6abb923b250558eb647d7705dcb9ad11aebabbd311fc8e2c6cc228ce2fb2",
+      "title": "Strategic Projects Evaluation Criteria | Reference SP2026/27-04",
+      "url": "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf"
+    },
+    {
+      "content_chars": 1831,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:worldbank.org project appraisal environmental social procurement financial management",
+      "sha256": "c76561988de85af1050b1a7bc2423845de26d2d175596a87d5652a25d8b7f694",
+      "title": "GOVERNANCE INFRASTRUCTURE ASSESSMENT FRAMEWORK DECEMBER 2020 \u00a9 2021",
+      "url": "https://thedocs.worldbank.org/en/doc/96550c14d62154355b6edc367d4d7f33-0080012021/original/Infrastructure-Governance-Assessment-Framework-December-2020.pdf"
+    },
+    {
+      "content_chars": 2787,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:worldbank.org project appraisal environmental social procurement financial management",
+      "sha256": "80cf221ad4c94d335ce33e4f58ec134efc42f9fa6bfef425237ebf943d0ceb71",
+      "title": "SUSTAINABLE PROCUREMENT PROCUREMENT GUIDANCE J U N E 2 0 2 4 Appraisal stage:",
+      "url": "https://thedocs.worldbank.org/en/doc/9f82fe0c81afa84dd6c7e7c858e93c8a-0290012024/original/WB-SUSTAINABLE-PROCUREMENT-16574-CH3.pdf"
+    },
+    {
+      "content_chars": 1442,
+      "providers": [
+        "linkup"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "a8747c50dbef37e6aafb782e2ef007c2dadc4637e0d30f2643668a0f0792f9bb",
+      "title": "Scoring matrix \u2013 Halstead Community Fund \u2013 Braintree District Council",
+      "url": "https://www.braintree.gov.uk/community-health-wellbeing/halstead-community-fund/5"
+    },
+    {
+      "content_chars": 7256,
+      "providers": [
+        "firecrawl"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "37654ab1ca732e92d64d922035d0157c3101218fd7e85f2c98b9faaa7a0a92d8",
+      "title": "GiveWell | Charity Reviews and Research",
+      "url": "https://www.givewell.org"
+    },
+    {
+      "content_chars": 481,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "ee81681832de6156e8a4ab5851b11f8cf37b2489b24566b7e2051d999938c367",
+      "title": "Our Criteria | GiveWell",
+      "url": "https://www.givewell.org/how-we-work/criteria"
+    },
+    {
+      "content_chars": 21106,
+      "providers": [
+        "firecrawl",
+        "tavily"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "dc3ebc149cc37d2c0485fe87058fb2602e84d93a2889af28910fc19250e2148f",
+      "title": "Cost-Effectiveness",
+      "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness"
+    },
+    {
+      "content_chars": 1325,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "a15cb30b84c13e8ce2952dd2537f0bb4016241a0235ad11edd421e896fb95330",
+      "title": "Cost-Effectiveness \u2013 August 2022 version | GiveWell",
+      "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/august-2022-version"
+    },
+    {
+      "content_chars": 2728,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "39b2930df34371d78d535cbe43c68c198c869063ea19fe04a61e6853e74a750c",
+      "title": "Process for Identifying Top Charities | GiveWell",
+      "url": "https://www.givewell.org/how-we-work/process"
+    },
+    {
+      "content_chars": 3015,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "a56c1e9a827c81df0cd8b796cd04cac73e74b459dd437f309c459c01a1c7107a",
+      "title": "Process for Identifying Top Charities - 2013 Version | GiveWell",
+      "url": "https://www.givewell.org/how-we-work/process/2013-version"
+    },
+    {
+      "content_chars": 3071,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:givewell.org cost effectiveness evidence charity evaluation",
+      "sha256": "e2ece4cd7b5b6e5992bf18aaddfede6adb811578524edbf1c7a6cfc0670e4ef4",
+      "title": "Process for Identifying Top Charities \u2014 October 2021 version | GiveWell",
+      "url": "https://www.givewell.org/how-we-work/process/October-2021-version"
+    },
+    {
+      "content_chars": 1548,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "b95a951c80619f755d8493bf0754a3aa13d85edfbcf8787391a29439c91abacd",
+      "title": "Better Futures Fund: Delivery partner competition guidance - GOV.UK",
+      "url": "https://www.gov.uk/government/publications/better-futures-fund-delivery-partner-round-1/better-futures-fund-delivery-partner-competition-guidance"
+    },
+    {
+      "content_chars": 3261,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "fbacc7c62de9f6480537d78a8eab81c7b2b9318892c28afcac6c30db8e3f47de",
+      "title": "Delivery Partner Round 2: competition guidance - GOV.UK",
+      "url": "https://www.gov.uk/government/publications/better-futures-fund-delivery-partner-round-2/delivery-partner-round-2-competition-guidance"
+    },
+    {
+      "content_chars": 1507,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "a1839cc20c713853986cd0842d45031dee8ecb1bfa78d4a8dfcb1e6f50540e75",
+      "title": "Chapter 2: Due diligence monitoring and end use of funds - GOV.UK",
+      "url": "https://www.gov.uk/government/publications/charities-due-diligence-monitoring-and-verifying-the-end-use-of-charitable-funds/chapter-2-due-diligence-monitoring-and-end-use-of-funds"
+    },
+    {
+      "content_chars": 19022,
+      "providers": [
+        "firecrawl",
+        "linkup"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "67549fc929d03dcf0f789a115c65a9b34549cdbcc2315d9b0025e04e955c5bac",
+      "title": "8: Performance and Monitoring (HTML)",
+      "url": "https://www.gov.uk/government/publications/government-functional-standard-govs-015-grants/8-performance-and-monitoring-html"
+    },
+    {
+      "content_chars": 1547,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "sha256": "f838ec15c87e69d09c104623adf3377e8bae36315e0c6ca9c3ae702c533912d6",
+      "title": "Uniformed Youth New Groups Fund Grant Competition Guidance - GOV.UK",
+      "url": "https://www.gov.uk/government/publications/uniformed-youth-new-groups-fund-grant-competition/uniformed-youth-new-groups-fund-grant-competition-guidance"
+    },
+    {
+      "content_chars": 24981,
+      "providers": [
+        "firecrawl"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "2e800a25d42b5ad0309dbdeb1ed5bee7249fbe950f9db13623000fcbafb18d87",
+      "title": "Score My Grant Proposal Against the Rubric: Reviewer Scales - GrantCue",
+      "url": "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score"
+    },
+    {
+      "content_chars": 7652,
+      "providers": [
+        "firecrawl"
+      ],
+      "query": "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "sha256": "e4bebb1548c79ede4e58b4581c19d39d9b25b8fdc0150c62b7a40921176c7cb4",
+      "title": "Policies: Investment",
+      "url": "https://www.greenclimate.fund/about/governance/policies-and-strategies/investment"
+    },
+    {
+      "content_chars": 11717,
+      "providers": [
+        "firecrawl",
+        "linkup",
+        "tavily"
+      ],
+      "query": "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "sha256": "bc65b18a164fda1ee580e542956083fe6253bc979a3fa9e1774447c5ac69060d",
+      "title": "Investment framework",
+      "url": "https://www.greenclimate.fund/access-funding/project-approval-process/investment-framework"
+    },
+    {
+      "content_chars": 3319,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "sha256": "38be3070aba4bbf1e80fae3a89b984b1b2356a79ac2c4d046492b1c098c3556c",
+      "title": "Investment framework | Green Climate Fund",
+      "url": "https://www.greenclimate.fund/ar/node/73635"
+    },
+    {
+      "content_chars": 376,
+      "providers": [
+        "tavily"
+      ],
+      "query": "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "sha256": "cb9cb19ef6e4c14db02a8d67ba884563738c72d5e3b335674173a9e6152ad1a5",
+      "title": "Interim evaluation report for FP137: Ghana Shea Landscape Emission Reductions Project | Green Climate Fund",
+      "url": "https://www.greenclimate.fund/document/interim-evaluation-report-fp137-ghana-shea-landscape-emission-reductions-project"
+    },
+    {
+      "content_chars": 3319,
+      "providers": [
+        "linkup"
+      ],
+      "query": "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "sha256": "38be3070aba4bbf1e80fae3a89b984b1b2356a79ac2c4d046492b1c098c3556c",
+      "title": "Investment framework | Green Climate Fund",
+      "url": "https://www.greenclimate.fund/project-cycle"
+    },
+    {
+      "content_chars": 1815,
+      "providers": [
+        "linkup"
+      ],
+      "query": "grantmaking due diligence evidence verification proposal scoring criteria",
+      "sha256": "43edbda8e6ed9405a936e606ec88806ef48a1ad9f8ffc62bd33ae3c513200245",
+      "title": "How to Score a Grant Proposal With a Weighted Rubric",
+      "url": "https://www.sopact.com/academy/how-to-score-a-grant-proposal"
+    }
+  ],
+  "extraction_records": [
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Agreed budgets tied to activity profiles and financial reconciliation processes"
+        ],
+        "evidence_practices": [
+          "Regular reporting from recipients supports verification of progress and outcomes"
+        ],
+        "institutional_contexts": [
+          "Government departments and arm's length bodies manage grants using Exchequer funds under formal standards"
+        ],
+        "monitoring_accountability": [
+          "Annual reviews and reporting to government accounts assign responsibility for performance"
+        ],
+        "notes": "Guidance follows a 'comply or explain' approach with flexibility for justified deviations",
+        "quantitative_measures": [
+          "KPIs, milestones, and financial performance against budget are tracked"
+        ],
+        "risk_uncertainty": [
+          "Ongoing monitoring identifies delivery risks and enables timely adjustments"
+        ],
+        "stakeholder_pressures": [
+          "Transparency requirements meet public and parliamentary expectations"
+        ],
+        "time_horizons": [
+          "Multi-year schemes require annual reviews and final evaluations"
+        ],
+        "verification_practices": [
+          "Independent audits and compliance checks ensure adherence to grant conditions"
+        ],
+        "vocabulary": [
+          "Performance measures, outcomes, monitoring, accountability, compliance, reporting, risk, value for money"
+        ]
+      },
+      "title": "8: Performance and Monitoring (HTML)",
+      "url": "https://www.gov.uk/government/publications/government-functional-standard-govs-015-grants/8-performance-and-monitoring-html"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Budget narratives are scored as part of the overall proposal, tied directly to requested support and resource capabilities."
+        ],
+        "evidence_practices": [
+          "Applicants must provide clear, location-specific evidence in narrative sections to support each criterion."
+        ],
+        "institutional_contexts": [
+          "Federal agencies and foundations use structured rubrics to evaluate grant applications based on predefined criteria."
+        ],
+        "monitoring_accountability": [
+          "Funders assign accountability through structured scoring, with reviewers responsible for consistent application of rubric standards."
+        ],
+        "notes": "Rubrics serve as both evaluation tools and planning guides, enabling applicants to self-assess before submission.",
+        "quantitative_measures": [
+          "Scoring rubrics use point allocations, weighted scales, or numerical ratings to quantify proposal quality."
+        ],
+        "risk_uncertainty": [
+          "Proposals must address potential risks and uncertainties in implementation plans to demonstrate preparedness."
+        ],
+        "stakeholder_pressures": [
+          "Funders prioritize outcomes and impact, shaping applicant focus on measurable results and relevance."
+        ],
+        "time_horizons": [
+          "Review processes follow fixed timelines, with scoring and funding decisions made within defined cycles."
+        ],
+        "verification_practices": [
+          "Reviewers cross-check proposal content against published criteria to confirm alignment with funder requirements."
+        ],
+        "vocabulary": [
+          "Impact, merit, broader impacts, capabilities, support requested, evaluation plan, needs assessment."
+        ]
+      },
+      "title": "Score My Grant Proposal Against the Rubric: Reviewer Scales - GrantCue",
+      "url": "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Includes both direct program and administrative expenses in cost models",
+          "Allocates funds based on life-year or income improvement per dollar spent"
+        ],
+        "evidence_practices": [
+          "Prioritizes high-quality, randomized controlled trials and meta-analyses",
+          "Incorporates expert judgment when empirical data is scarce"
+        ],
+        "institutional_contexts": [
+          "Nonprofit evaluation organization focused on maximizing impact per dollar",
+          "Independent research body assessing global health and development programs"
+        ],
+        "monitoring_accountability": [
+          "Tracks program performance over time with transparent reporting",
+          "Assigns responsibility through detailed grantee evaluations"
+        ],
+        "notes": "Emphasizes critical evaluation of cost claims, integrates multiple data sources, and maintains transparency in assumptions and limitations.",
+        "quantitative_measures": [
+          "Measures impact per dollar using life-years gained or income increases",
+          "Uses adjusted cost-per-outcome metrics beyond DALYs"
+        ],
+        "risk_uncertainty": [
+          "Adjusts estimates for external validity and implementation variability",
+          "Acknowledges limitations in data and models with explicit uncertainty ranges"
+        ],
+        "stakeholder_pressures": [
+          "Balances donor expectations with scientific rigor",
+          "Resists oversimplification of impact claims from advocacy groups"
+        ],
+        "time_horizons": [
+          "Evaluates short-term outcomes and long-term systemic effects",
+          "Considers delayed benefits like herd immunity and drug resistance"
+        ],
+        "verification_practices": [
+          "Cross-checks claims using rigorous data analysis and external studies",
+          "Validates program outcomes through real-world implementation tracking"
+        ],
+        "vocabulary": [
+          "Cost-effectiveness",
+          "life-year change",
+          "program implementation fidelity",
+          "external validity",
+          "impact per dollar",
+          "evidence strength",
+          "risk adjustment",
+          "budget transparency",
+          "outcome tracking",
+          "model uncertainty"
+        ]
+      },
+      "title": "Cost-Effectiveness",
+      "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Detailed, justified budgets are required with clear cost breakdowns and alignment to project needs"
+        ],
+        "evidence_practices": [
+          "Applicants must provide measurable outcomes and real-world data to support impact claims"
+        ],
+        "institutional_contexts": [
+          "Funders use standardized, data-driven systems to evaluate grants"
+        ],
+        "monitoring_accountability": [
+          "Projects must include transparent tracking mechanisms and regular reporting to ensure accountability"
+        ],
+        "notes": "Scoring systems emphasize alignment with strategic priorities, transparency, and measurable results across sectors",
+        "quantitative_measures": [
+          "Impact, outcomes, and performance are measured using specific metrics and benchmarks"
+        ],
+        "risk_uncertainty": [
+          "Funders assess project feasibility and readiness to manage implementation risks"
+        ],
+        "stakeholder_pressures": [
+          "DEI goals and community engagement are prioritized in evaluation criteria"
+        ],
+        "time_horizons": [
+          "Proposals must include realistic timelines and long-term sustainability plans"
+        ],
+        "verification_practices": [
+          "Reviewers validate claims using digital tools and AI to ensure consistency"
+        ],
+        "vocabulary": [
+          "Terms like 'feasibility,' 'scalability,' and 'compliance' are central to scoring rubrics"
+        ]
+      },
+      "title": "Grant Scoring Systems 2026: Key Criteria, Rubrics & Winning Strategies",
+      "url": "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Annual budget of $20 million for grant awards",
+          "Funding allocated through competitive selection process",
+          "Grants awarded under Section 214 of Foreign Assistance Act",
+          "Funding distributed to 35\u201345 institutions yearly",
+          "Budget managed without standardized financial controls"
+        ],
+        "evidence_practices": [
+          "Requires documented proof of final action on recommendations",
+          "Incorporates management comments in audit appendices",
+          "Tracks implementation through formal responses",
+          "Relies on system data and procedural documentation",
+          "Uses audit findings to validate program integrity"
+        ],
+        "institutional_contexts": [
+          "U.S. government foreign assistance program with unique congressional mandate",
+          "Operates outside standard USAID regulatory framework",
+          "Manages grants for educational and medical institutions abroad",
+          "Exempt from some USAID policies due to historical purpose",
+          "Part of Bureau for Democracy, Conflict and Humanitarian Assistance"
+        ],
+        "monitoring_accountability": [
+          "Lacks defined monitoring frequency and site visit criteria",
+          "No formal assignment of monitoring responsibilities",
+          "No clear accountability for grant performance",
+          "No system alerts for critical deadlines or actions",
+          "No standardized monitoring guidance for staff"
+        ],
+        "notes": "Audit assessed compliance with best practices due to lack of formal exemptions; findings highlight systemic weaknesses in governance, data integrity, and accountability despite program longevity and scale.",
+        "quantitative_measures": [
+          "Over $800 million disbursed to 200 institutions",
+          "35 to 45 grants awarded annually",
+          "19-year-old policy manual in use",
+          "System errors not regularly detected or corrected",
+          "Three recommendations remain open despite audit"
+        ],
+        "risk_uncertainty": [
+          "Outdated policies increase compliance and operational risk",
+          "Error-prone information system raises data reliability concerns",
+          "Undefined roles create accountability gaps",
+          "Absence of formal delegation increases oversight risk",
+          "Lack of structured monitoring exposes program to misuse"
+        ],
+        "stakeholder_pressures": [
+          "Congressional mandate to promote American ideals abroad",
+          "Need to balance mission with fiscal responsibility",
+          "Pressure to maintain program legitimacy despite exemptions",
+          "Expectation to deliver results with limited oversight",
+          "Balancing autonomy with accountability to federal standards"
+        ],
+        "time_horizons": [
+          "Long-term program with over 60 years of operation",
+          "Annual grant cycles with recurring funding rounds",
+          "Ongoing monitoring with no defined review timelines",
+          "Deferred implementation of audit recommendations",
+          "Historical program structure with evolving modern needs"
+        ],
+        "verification_practices": [
+          "Uses GAO and CIGIE best practices as evaluation benchmarks",
+          "Reviews management responses to audit findings",
+          "Validates data through periodic system checks",
+          "Assesses compliance with industry standards",
+          "Confirms corrective actions via documented evidence"
+        ],
+        "vocabulary": [
+          "Control environment",
+          "Agreement officer\u2019s technical representative",
+          "Grants information management system",
+          "Technical evaluation committee",
+          "Request for applications"
+        ]
+      },
+      "title": "audit of the management of grants awarded by usaid\u201fs office of ...",
+      "url": "https://oig.usaid.gov/sites/default/files/2018-06/9-000-12-002-p.pdf"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Grants and concessional loans with grant-equivalent accounting",
+          "Blended financing through intermediaries",
+          "Flexible co-financing without mandatory minimums",
+          "Revenue-generating loans only for financially viable projects"
+        ],
+        "evidence_practices": [
+          "Requirement for measurable emission reductions in mitigation projects",
+          "Documentation of expected loss reduction in adaptation contexts",
+          "Submission of beneficiary data disaggregated by vulnerability",
+          "Demonstration of co-benefits with quantified indicators"
+        ],
+        "institutional_contexts": [
+          "Global climate fund operating under multilateral governance",
+          "Accredited entities implement funding decisions",
+          "Country-driven approach guides project selection"
+        ],
+        "monitoring_accountability": [
+          "Performance tracked against portfolio targets and results areas",
+          "Regular reporting by accredited entities on outcomes",
+          "Public disclosure of funding allocations and results",
+          "Accountability embedded in country-driven project design"
+        ],
+        "notes": "Framework emphasizes transparency, accountability, and measurable impact through structured criteria and performance tracking.",
+        "quantitative_measures": [
+          "Tonnes of CO2 equivalent emission reductions",
+          "Reduction in lives lost and asset damage from climate events",
+          "Number of direct and indirect beneficiaries",
+          "Nominal increase in Private Sector Facility funding share"
+        ],
+        "risk_uncertainty": [
+          "Avoidance of crowding out public and private financing",
+          "Assessment of financial sustainability of loan-based projects",
+          "Evaluation of long-term replication constraints",
+          "Monitoring of climate risk exposure in project design"
+        ],
+        "stakeholder_pressures": [
+          "Pressure to balance adaptation and mitigation funding",
+          "Demand for increased private sector engagement",
+          "Expectation to support vulnerable developing countries",
+          "Need to attract co-investors without compromising integrity"
+        ],
+        "time_horizons": [
+          "Long-term focus on paradigm shift and sustainability",
+          "Targets set for 2024\u20132027 programming period",
+          "Emphasis on lasting impact beyond project lifespan",
+          "Monitoring of outcomes over multi-year implementation"
+        ],
+        "verification_practices": [
+          "Independent assessment of project proposals against defined criteria",
+          "Use of standardized impact indicators for validation",
+          "Third-party review of theory of change and scalability",
+          "Cross-checking co-benefit claims with baseline and target data"
+        ],
+        "vocabulary": [
+          "Paradigm shift",
+          "Grant-equivalent accounting",
+          "Concessional funding",
+          "Blended financing",
+          "Co-benefits",
+          "Theory of change",
+          "Replicability",
+          "Scalability",
+          "Sustainable development",
+          "Adaptation and mitigation balance"
+        ]
+      },
+      "title": "Investment framework",
+      "url": "https://www.greenclimate.fund/access-funding/project-approval-process/investment-framework"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Annual work plans and budgets with allocated funding sources and expenditure tracking"
+        ],
+        "evidence_practices": [
+          "Annual work plans and budgets require documented financing sources and environmental safeguards"
+        ],
+        "institutional_contexts": [
+          "Project Support Team within MFOMA oversees daily operations under World Bank oversight"
+        ],
+        "monitoring_accountability": [
+          "Annual reporting to the Association with no-objection requirement for approval"
+        ],
+        "notes": "World Bank ensures project integrity through structured operational manuals and annual accountability reviews",
+        "quantitative_measures": [
+          "Eligible activities and expenditures quantified in annual work plans"
+        ],
+        "risk_uncertainty": [
+          "Environmental and social risks managed via structured review and mitigation plans"
+        ],
+        "stakeholder_pressures": [
+          "World Bank mandates compliance with due diligence and operational standards"
+        ],
+        "time_horizons": [
+          "Annual planning cycles with fiscal year alignment"
+        ],
+        "verification_practices": [
+          "Independent audits and fiduciary reviews confirm compliance with financial and procedural standards"
+        ],
+        "vocabulary": [
+          "fiduciary, disbursement, anti-corruption, monitoring, evaluation, environmental and social measures"
+        ]
+      },
+      "title": "Project Appraisal Document (PAD)",
+      "url": "https://documents1.worldbank.org/curated/en/099051826164023271/pdf/BOSIB-d54e4886-0972-453d-b076-f2d58dc8be21.pdf"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Funding allocations tied to specific, measurable project phases"
+        ],
+        "evidence_practices": [
+          "Use targeted, credible data that directly supports key claims"
+        ],
+        "institutional_contexts": [
+          "Funding bodies establish clear goals and decision-making frameworks"
+        ],
+        "monitoring_accountability": [
+          "Assign clear roles and track deliverables against milestones"
+        ],
+        "notes": "Emphasis on logical coherence, evidence relevance, and fit between proposal and funder's priorities",
+        "quantitative_measures": [
+          "Track progress using outcome-based metrics and benchmarks"
+        ],
+        "risk_uncertainty": [
+          "Assess potential failures and plan mitigation strategies"
+        ],
+        "stakeholder_pressures": [
+          "Balance donor expectations with project feasibility and impact"
+        ],
+        "time_horizons": [
+          "Align project timelines with funding cycle durations"
+        ],
+        "verification_practices": [
+          "Institutions validate claims through documented evidence and source tracing"
+        ],
+        "vocabulary": [
+          "Use precise, consistent terminology aligned with institutional language"
+        ]
+      },
+      "title": "A Due-Diligence Checklist for Grants, Fellowships, and Funding Calls | KnowledgeTrend",
+      "url": "https://knowledgetrend.com/funding-careers/a-due-diligence-checklist-for-grants-fellowships-and-funding-calls"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Allocates funds only after confirming organizational readiness",
+          "Tailors Memoranda of Understanding based on due diligence outcomes",
+          "Uses grant conditions to enforce accountability and transparency",
+          "Monitors fund use through post-approval mechanisms",
+          "Embeds financial controls within grant agreements"
+        ],
+        "evidence_practices": [
+          "Reviews publicly available data and fund manager-provided information",
+          "Examines internal documentation during site visits",
+          "Interviews key personnel to assess knowledge and consistency",
+          "Compares self-reported data with observed practices",
+          "Documents findings through structured assessments and moderated reports"
+        ],
+        "institutional_contexts": [
+          "DFID oversees grant allocation with KPMG conducting independent pre-grant assessments",
+          "KPMG operates under DFID's direction, ensuring impartiality and accountability",
+          "GPAF requires due diligence before funding to safeguard public resources",
+          "CSOs must demonstrate legitimacy and capacity to manage grants responsibly",
+          "DFID retains final decision-making authority over grant approvals and disbursements"
+        ],
+        "monitoring_accountability": [
+          "Requires CSOs to demonstrate performance and impact transparently",
+          "Encourages adoption of IATI standards for aid transparency",
+          "Establishes formal reporting lines to DFID",
+          "Imposes accountability through structured review findings",
+          "Ensures findings are shared with applicants after formal communication to DFID"
+        ],
+        "notes": "KPMG's role is strictly advisory to DFID; CSOs are not direct clients. Findings are moderated before reporting. Confidentiality is maintained throughout. No liability to CSOs. All communications remain confidential unless authorized by DFID.",
+        "quantitative_measures": [
+          "Tracks performance and impact through measurable indicators",
+          "Uses IATI standards to quantify transparency and reporting",
+          "Measures capacity gaps via structured assessment frameworks",
+          "Evaluates risk levels using standardized criteria",
+          "Documents findings in structured, comparable formats"
+        ],
+        "risk_uncertainty": [
+          "Identifies risks of fund diversion from intended development goals",
+          "Assesses vulnerabilities in governance and financial management",
+          "Evaluates potential for mismanagement or misuse of public funds",
+          "Addresses capacity gaps that could undermine project success",
+          "Flags systemic weaknesses requiring mitigation before funding"
+        ],
+        "stakeholder_pressures": [
+          "Balances donor accountability with organizational autonomy",
+          "Responds to regulatory expectations from bodies like the Charity Commission",
+          "Manages expectations of CSOs seeking funding",
+          "Aligns with international transparency standards",
+          "Maintains trust in public spending through rigorous oversight"
+        ],
+        "time_horizons": [
+          "Focuses on long-term value for money in grant outcomes",
+          "Assesses current systems to anticipate future risks",
+          "Prioritizes early intervention before grant disbursement",
+          "Plans for ongoing monitoring post-funding",
+          "Considers sustainability of organizational capacity"
+        ],
+        "verification_practices": [
+          "Assesses organizational legitimacy and operational integrity before funding",
+          "Validates financial and governance systems through document review and interviews",
+          "Confirms alignment of grant use with poverty reduction objectives",
+          "Uses background research and site visits to cross-check applicant claims",
+          "Verifies capacity to manage funds and deliver intended outcomes"
+        ],
+        "vocabulary": [
+          "due diligence",
+          "grant legitimacy",
+          "organizational capacity",
+          "financial management",
+          "risk mitigation",
+          "transparency",
+          "accountability",
+          "performance",
+          "public money",
+          "compliance",
+          "governance",
+          "impact"
+        ]
+      },
+      "title": "Pre-grant due diligence guidance",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7ce65ee5274a2c9a484cd1/Pre-grant-due-diligence-guidance.pdf"
+    },
+    {
+      "error": null,
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "parsed": {
+        "budget_instruments": [
+          "Procurement budgets structured around sustainability criteria",
+          "Funding tied to compliance with E&S risk management",
+          "Budget allocations reflect project complexity and oversight needs",
+          "Value for money principle guides procurement spending",
+          "Transparency and fairness embedded in budget design"
+        ],
+        "evidence_practices": [
+          "Documentation of ESA and mitigation plans required at appraisal",
+          "Commitment plans (ESCP) submitted and reviewed",
+          "Project Appraisal Document summarizes due diligence findings",
+          "Evidence of institutional capacity included in assessments",
+          "Ongoing monitoring data collected for evaluation"
+        ],
+        "institutional_contexts": [
+          "World Bank oversees project implementation through Borrower and agency coordination",
+          "Borrower responsible for E&S assessments and mitigation planning",
+          "Bank evaluates institutional capacity for project management",
+          "Procurement oversight tailored to project complexity and borrower experience",
+          "Institutions must align with Bank's Core Procurement Principles"
+        ],
+        "monitoring_accountability": [
+          "Regular reporting and evaluation systems mandated",
+          "Accountability assigned to Borrower and implementing agencies",
+          "Bank monitors compliance with E&S commitments",
+          "Performance tracked through monitoring and evaluation frameworks",
+          "Progress reported in Project Appraisal Document"
+        ],
+        "notes": "Focus on institutional verification, budget structuring, accountability, risk handling, and outcome measurement through systematic assessment and documentation.",
+        "quantitative_measures": [
+          "Performance tracked through monitoring and evaluation metrics",
+          "Progress reported in Appraisal Document and A-ESRS",
+          "Compliance rates measured against ESS requirements",
+          "Risk levels quantified for oversight planning",
+          "Budget adherence and procurement efficiency tracked"
+        ],
+        "risk_uncertainty": [
+          "E&S risks assessed and managed across project lifecycle",
+          "Uncertainty addressed through adaptive mitigation planning",
+          "Risk levels influence oversight intensity",
+          "Capacity gaps may increase risk exposure",
+          "Dynamic risk monitoring ensures timely response"
+        ],
+        "stakeholder_pressures": [
+          "Public authorities must respond to broader societal impacts",
+          "Environmental and social concerns drive procurement decisions",
+          "Wider societal benefits influence project design",
+          "Stakeholder engagement required in E&S assessments",
+          "Transparency demands accountability to diverse groups"
+        ],
+        "time_horizons": [
+          "E&S management spans entire project lifecycle",
+          "Mitigation plans cover short- and long-term impacts",
+          "Bank expects timely implementation within acceptable timeframe",
+          "Monitoring extends beyond project completion",
+          "Sustainability goals emphasize long-term outcomes"
+        ],
+        "verification_practices": [
+          "Bank validates E&S risk management systems through due diligence",
+          "Borrower must demonstrate capability in financial and procurement systems",
+          "Agreements on project management arrangements are formally assessed",
+          "ESF compliance verified via Appraisal Document and A-ESRS",
+          "Bank confirms alignment with Environmental and Social Standards"
+        ],
+        "vocabulary": [
+          "Environmental and Social Framework (ESF)",
+          "Environmental and Social Standards (ESSs)",
+          "Environmental and Social Assessment (ESA)",
+          "Environmental and Social Commitment Plan (ESCP)",
+          "Value for money",
+          "Fit for purpose",
+          "Transparency",
+          "Fairness",
+          "Integrity",
+          "Efficiency"
+        ]
+      },
+      "title": "SUSTAINABLE PROCUREMENT PROCUREMENT GUIDANCE J U N E 2 0 2 4 Appraisal stage:",
+      "url": "https://thedocs.worldbank.org/en/doc/9f82fe0c81afa84dd6c7e7c858e93c8a-0290012024/original/WB-SUSTAINABLE-PROCUREMENT-16574-CH3.pdf"
+    }
+  ],
+  "feature_inventory": {
+    "dimensions": {
+      "budget_instruments": {
+        "documents": 19,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf",
+          "https://bridgeresearchconsulting.com/blog/post/proposal-evaluation-criteria-explained"
+        ],
+        "matched_terms": [
+          "budget",
+          "disbursement",
+          "matching",
+          "milestone",
+          "payment",
+          "procurement",
+          "tranche"
+        ],
+        "prevalence": 0.4634
+      },
+      "evidence_and_impact": {
+        "documents": 37,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://evalora.me/blog/grant-proposal-evaluation",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf"
+        ],
+        "matched_terms": [
+          "cost-effectiveness",
+          "counterfactual",
+          "evaluation",
+          "evidence",
+          "impact",
+          "outcome",
+          "theory of change"
+        ],
+        "prevalence": 0.9024
+      },
+      "governance_stakeholders": {
+        "documents": 25,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://www.sopact.com/academy/how-to-score-a-grant-proposal",
+          "https://www.braintree.gov.uk/community-health-wellbeing/halstead-community-fund/5"
+        ],
+        "matched_terms": [
+          "beneficiary",
+          "board",
+          "committee",
+          "community",
+          "donor",
+          "grantee",
+          "stakeholder",
+          "trustee"
+        ],
+        "prevalence": 0.6098
+      },
+      "legal_fiduciary": {
+        "documents": 16,
+        "example_urls": [
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf",
+          "https://www.sopact.com/academy/how-to-score-a-grant-proposal",
+          "https://assets.publishing.service.gov.uk/media/5a7ce65ee5274a2c9a484cd1/Pre-grant-due-diligence-guidance.pdf"
+        ],
+        "matched_terms": [
+          "conflict of interest",
+          "fiduciary",
+          "legal",
+          "policy",
+          "regulation"
+        ],
+        "prevalence": 0.3902
+      },
+      "monitoring_reporting": {
+        "documents": 34,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://evalora.me/blog/grant-proposal-evaluation",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf"
+        ],
+        "matched_terms": [
+          "audit",
+          "evaluation",
+          "indicator",
+          "kpi",
+          "milestone",
+          "monitoring",
+          "reporting",
+          "site visit"
+        ],
+        "prevalence": 0.8293
+      },
+      "pressure_politics": {
+        "documents": 7,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://bridgeresearchconsulting.com/blog/post/proposal-evaluation-criteria-explained",
+          "https://assets.publishing.service.gov.uk/media/5a7ce65ee5274a2c9a484cd1/Pre-grant-due-diligence-guidance.pdf"
+        ],
+        "matched_terms": [
+          "competitive",
+          "deadline",
+          "political",
+          "urgent"
+        ],
+        "prevalence": 0.1707
+      },
+      "quantification": {
+        "documents": 34,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://evalora.me/blog/grant-proposal-evaluation",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf"
+        ],
+        "matched_terms": [
+          "amount",
+          "baseline",
+          "budget",
+          "cost per",
+          "cost-effectiveness",
+          "rate",
+          "target"
+        ],
+        "prevalence": 0.8293
+      },
+      "risk_uncertainty": {
+        "documents": 25,
+        "example_urls": [
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf",
+          "https://www.sopact.com/academy/how-to-score-a-grant-proposal",
+          "https://knowledgetrend.com/funding-careers/a-due-diligence-checklist-for-grants-fellowships-and-funding-calls",
+          "https://assets.publishing.service.gov.uk/media/5a7ce65ee5274a2c9a484cd1/Pre-grant-due-diligence-guidance.pdf"
+        ],
+        "matched_terms": [
+          "assumption",
+          "fraud",
+          "mitigation",
+          "risk",
+          "safeguard",
+          "uncertainty"
+        ],
+        "prevalence": 0.6098
+      },
+      "time_horizon": {
+        "documents": 21,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf",
+          "https://assets.publishing.service.gov.uk/media/5a7ce65ee5274a2c9a484cd1/Pre-grant-due-diligence-guidance.pdf"
+        ],
+        "matched_terms": [
+          "cycle",
+          "exit",
+          "long-term",
+          "multi-year",
+          "sustainability",
+          "year"
+        ],
+        "prevalence": 0.5122
+      },
+      "verification_and_compliance": {
+        "documents": 26,
+        "example_urls": [
+          "https://grants.com/grant-scoring-systems-2026-key-criteria-rubrics-winning-strategies",
+          "https://www.grantcue.com/blog/grant-scoring-rubric-how-reviewers-score",
+          "https://evalora.me/blog/grant-proposal-evaluation",
+          "https://servicessetawebsite.blob.core.windows.net/wordpresslivesite/2026/10/Strategic-Evaluation-Criteria.pdf"
+        ],
+        "matched_terms": [
+          "audit",
+          "compliance",
+          "due diligence",
+          "eligibility",
+          "governance",
+          "verification",
+          "verify"
+        ],
+        "prevalence": 0.6341
+      }
+    },
+    "documents": 41,
+    "duplicate_url_documents": 4,
+    "provider_documents": {
+      "firecrawl": 10,
+      "linkup": 15,
+      "tavily": 16
+    }
+  },
+  "metadata": {
+    "comparison_calls": 6,
+    "extraction_calls": 10,
+    "extractor_model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "judges": [
+      "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "MiniMaxAI/MiniMax-M3"
+    ],
+    "limits": {
+      "firecrawl_results_per_query": 2,
+      "linkup_results_per_query": 3,
+      "tavily_results_per_query": 3
+    },
+    "queries": [
+      "grantmaking due diligence evidence verification proposal scoring criteria",
+      "site:gov.uk grant funding due diligence monitoring evaluation criteria",
+      "site:usaid.gov grants compliance verification monitoring evaluation",
+      "site:worldbank.org project appraisal environmental social procurement financial management",
+      "site:greenclimate.fund funding proposal investment criteria impact potential paradigm shift",
+      "site:givewell.org cost effectiveness evidence charity evaluation"
+    ],
+    "raw_cache": "/tmp/halo-web-realism-raw.json"
+  },
+  "nebius_feature_inventory": {
+    "budget_instruments": [
+      "agreed budgets tied to activity profiles and financial reconciliation processes",
+      "budget narratives are scored as part of the overall proposal, tied directly to requested support and resource capabilities.",
+      "includes both direct program and administrative expenses in cost models",
+      "allocates funds based on life-year or income improvement per dollar spent",
+      "detailed, justified budgets are required with clear cost breakdowns and alignment to project needs",
+      "annual budget of $20 million for grant awards",
+      "funding allocated through competitive selection process",
+      "grants awarded under section 214 of foreign assistance act",
+      "funding distributed to 35\u201345 institutions yearly",
+      "budget managed without standardized financial controls"
+    ],
+    "evidence_practices": [
+      "regular reporting from recipients supports verification of progress and outcomes",
+      "applicants must provide clear, location-specific evidence in narrative sections to support each criterion.",
+      "prioritizes high-quality, randomized controlled trials and meta-analyses",
+      "incorporates expert judgment when empirical data is scarce",
+      "applicants must provide measurable outcomes and real-world data to support impact claims",
+      "requires documented proof of final action on recommendations",
+      "incorporates management comments in audit appendices",
+      "tracks implementation through formal responses",
+      "relies on system data and procedural documentation",
+      "uses audit findings to validate program integrity"
+    ],
+    "institutional_contexts": [
+      "government departments and arm's length bodies manage grants using exchequer funds under formal standards",
+      "federal agencies and foundations use structured rubrics to evaluate grant applications based on predefined criteria.",
+      "nonprofit evaluation organization focused on maximizing impact per dollar",
+      "independent research body assessing global health and development programs",
+      "funders use standardized, data-driven systems to evaluate grants",
+      "u.s. government foreign assistance program with unique congressional mandate",
+      "operates outside standard usaid regulatory framework",
+      "manages grants for educational and medical institutions abroad",
+      "exempt from some usaid policies due to historical purpose",
+      "part of bureau for democracy, conflict and humanitarian assistance"
+    ],
+    "monitoring_accountability": [
+      "annual reviews and reporting to government accounts assign responsibility for performance",
+      "funders assign accountability through structured scoring, with reviewers responsible for consistent application of rubric standards.",
+      "tracks program performance over time with transparent reporting",
+      "assigns responsibility through detailed grantee evaluations",
+      "projects must include transparent tracking mechanisms and regular reporting to ensure accountability",
+      "lacks defined monitoring frequency and site visit criteria",
+      "no formal assignment of monitoring responsibilities",
+      "no clear accountability for grant performance",
+      "no system alerts for critical deadlines or actions",
+      "no standardized monitoring guidance for staff"
+    ],
+    "quantitative_measures": [
+      "kpis, milestones, and financial performance against budget are tracked",
+      "scoring rubrics use point allocations, weighted scales, or numerical ratings to quantify proposal quality.",
+      "measures impact per dollar using life-years gained or income increases",
+      "uses adjusted cost-per-outcome metrics beyond dalys",
+      "impact, outcomes, and performance are measured using specific metrics and benchmarks",
+      "over $800 million disbursed to 200 institutions",
+      "35 to 45 grants awarded annually",
+      "19-year-old policy manual in use",
+      "system errors not regularly detected or corrected",
+      "three recommendations remain open despite audit"
+    ],
+    "risk_uncertainty": [
+      "ongoing monitoring identifies delivery risks and enables timely adjustments",
+      "proposals must address potential risks and uncertainties in implementation plans to demonstrate preparedness.",
+      "adjusts estimates for external validity and implementation variability",
+      "acknowledges limitations in data and models with explicit uncertainty ranges",
+      "funders assess project feasibility and readiness to manage implementation risks",
+      "outdated policies increase compliance and operational risk",
+      "error-prone information system raises data reliability concerns",
+      "undefined roles create accountability gaps",
+      "absence of formal delegation increases oversight risk",
+      "lack of structured monitoring exposes program to misuse"
+    ],
+    "stakeholder_pressures": [
+      "transparency requirements meet public and parliamentary expectations",
+      "funders prioritize outcomes and impact, shaping applicant focus on measurable results and relevance.",
+      "balances donor expectations with scientific rigor",
+      "resists oversimplification of impact claims from advocacy groups",
+      "dei goals and community engagement are prioritized in evaluation criteria",
+      "congressional mandate to promote american ideals abroad",
+      "need to balance mission with fiscal responsibility",
+      "pressure to maintain program legitimacy despite exemptions",
+      "expectation to deliver results with limited oversight",
+      "balancing autonomy with accountability to federal standards"
+    ],
+    "time_horizons": [
+      "multi-year schemes require annual reviews and final evaluations",
+      "review processes follow fixed timelines, with scoring and funding decisions made within defined cycles.",
+      "evaluates short-term outcomes and long-term systemic effects",
+      "considers delayed benefits like herd immunity and drug resistance",
+      "proposals must include realistic timelines and long-term sustainability plans",
+      "long-term program with over 60 years of operation",
+      "annual grant cycles with recurring funding rounds",
+      "ongoing monitoring with no defined review timelines",
+      "deferred implementation of audit recommendations",
+      "historical program structure with evolving modern needs"
+    ],
+    "verification_practices": [
+      "independent audits and compliance checks ensure adherence to grant conditions",
+      "reviewers cross-check proposal content against published criteria to confirm alignment with funder requirements.",
+      "cross-checks claims using rigorous data analysis and external studies",
+      "validates program outcomes through real-world implementation tracking",
+      "reviewers validate claims using digital tools and ai to ensure consistency",
+      "uses gao and cigie best practices as evaluation benchmarks",
+      "reviews management responses to audit findings",
+      "validates data through periodic system checks",
+      "assesses compliance with industry standards",
+      "confirms corrective actions via documented evidence"
+    ],
+    "vocabulary": [
+      "transparency",
+      "performance measures, outcomes, monitoring, accountability, compliance, reporting, risk, value for money",
+      "impact, merit, broader impacts, capabilities, support requested, evaluation plan, needs assessment.",
+      "cost-effectiveness",
+      "life-year change",
+      "program implementation fidelity",
+      "external validity",
+      "impact per dollar",
+      "evidence strength",
+      "risk adjustment"
+    ]
+  },
+  "provider_usage": {
+    "api_calls": {},
+    "errors": {},
+    "firecrawl_credits": 0,
+    "reused_raw_cache": true
+  },
+  "token_usage": {
+    "comparison": [
+      {
+        "completion_tokens": 798,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5360,
+        "prompt_tokens": 5360,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 5248,
+          "multimodal_tokens": null
+        },
+        "total_tokens": 6158
+      },
+      {
+        "completion_tokens": 647,
+        "completion_tokens_details": null,
+        "prompt_tokens": 5744,
+        "prompt_tokens_details": null,
+        "total_tokens": 6391
+      },
+      {
+        "completion_tokens": 956,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5360,
+        "prompt_tokens": 5360,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 5248,
+          "multimodal_tokens": null
+        },
+        "total_tokens": 6316
+      },
+      {
+        "completion_tokens": 559,
+        "completion_tokens_details": null,
+        "prompt_tokens": 5958,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 64
+        },
+        "total_tokens": 6517
+      },
+      {
+        "completion_tokens": 571,
+        "completion_tokens_details": null,
+        "prompt_tokens": 5743,
+        "prompt_tokens_details": null,
+        "total_tokens": 6314
+      },
+      {
+        "completion_tokens": 811,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5562,
+        "prompt_tokens": 5562,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 5504,
+          "multimodal_tokens": null
+        },
+        "total_tokens": 6373
+      }
+    ],
+    "extraction": [
+      {
+        "completion_tokens": 193,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1592,
+        "prompt_tokens_details": null,
+        "total_tokens": 1785
+      },
+      {
+        "completion_tokens": 255,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1997,
+        "prompt_tokens_details": null,
+        "total_tokens": 2252
+      },
+      {
+        "completion_tokens": 310,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1722,
+        "prompt_tokens_details": null,
+        "total_tokens": 2032
+      },
+      {
+        "completion_tokens": 219,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1734,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 32
+        },
+        "total_tokens": 1953
+      },
+      {
+        "completion_tokens": 672,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1572,
+        "prompt_tokens_details": null,
+        "total_tokens": 2244
+      },
+      {
+        "completion_tokens": 439,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1466,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 32
+        },
+        "total_tokens": 1905
+      },
+      {
+        "completion_tokens": 197,
+        "completion_tokens_details": null,
+        "prompt_tokens": 649,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 32
+        },
+        "total_tokens": 846
+      },
+      {
+        "completion_tokens": 177,
+        "completion_tokens_details": null,
+        "prompt_tokens": 547,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 32
+        },
+        "total_tokens": 724
+      },
+      {
+        "completion_tokens": 599,
+        "completion_tokens_details": null,
+        "prompt_tokens": 1572,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 32
+        },
+        "total_tokens": 2171
+      },
+      {
+        "completion_tokens": 535,
+        "completion_tokens_details": null,
+        "prompt_tokens": 794,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 32
+        },
+        "total_tokens": 1329
+      }
+    ]
+  }
+}

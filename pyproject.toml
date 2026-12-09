@@ -186,6 +186,16 @@ ignore = [
 "docker/nccl_pin.py" = ["T20"]
 # Build-time patch and check scripts for the SGLang image: the build log is where they report.
 "docker/sglang/patches/*.py" = ["T20"]
+# Competition track CLIs (ft-hf, more_allocation): validators, data builders and offline scorers whose
+# printed lines are their machine-checked interface.
+"lessmore/validate_*.py" = ["T20"]
+"lessmore/synthesize_sft.py" = ["T20"]
+"lessmore/build_targeted_mixture.py" = ["T20"]
+"lessmore/judge_panel.py" = ["T20"]
+"lessmore/realworld_grounding.py" = ["T20"]
+"lessmore/results/final-eval-grpo/whitecircle-full/*.py" = ["T20"]
+# Competition eval driver: the printed metrics summary is its machine-checked interface.
+"evaluate.py" = ["T20"]
 
 [tool.ruff.lint.isort]
 # Pin import grouping (I001) so it is deterministic regardless of stray directories at the repo root:

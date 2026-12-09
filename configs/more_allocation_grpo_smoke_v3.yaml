@@ -1,0 +1,83 @@
+# Minimal environmental-GRPO smoke config: tiny batches, few turns, no eval.
+# The trainer defaults to localhost:8000; on HF Jobs pass the network-group URL instead:
+#   --rollout_server_url http://<network-group-prefix>vllm:8000
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+# --- Environment ---
+environment_type: more_allocation
+max_turns: 7
+rewards:
+  - source: environment
+    weight: 1.0
+environment_kwargs: {}
+
+# --- Ray Workers ---
+rollout_actor_budget: 4
+max_concurrent_rollouts: 4
+
+# --- Rollout Server ---
+rollout_server_url: "http://localhost:8000"
+rollout_connection_timeout: 180.0
+request_timeout: 180.0
+episode_timeout: 600.0
+sync_weights_every_n_steps: 1
+
+# --- Rollout Generation ---
+rollout_temperature: 1.0
+rollout_max_tokens: 768
+rollout_max_episode_tokens: 1800
+train_on_sampled_tokens: true
+
+# --- Dataset ---
+dataset:
+- lessmore/data/grpo_prompts_smoke.jsonl
+prompt_field: prompt
+answer_field: answer
+context_fields: []
+
+# --- Sequence Lengths ---
+max_prompt_length: null
+
+# --- GRPO ---
+num_generations: 4
+beta: 0.0
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 1.0
+max_steps: 2
+learning_rate: 5.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 0
+
+# --- Optimization ---
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: /tmp/more-allocation-grpo-smoke-v3
+eval_strategy: "no"
+save_strategy: "no"
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+log_completions: true
+save_completions: true
+num_completions_to_print: 2
+
+# --- PEFT ---
+use_peft: true
+lora_r: 8
+lora_alpha: 16
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+lora_task_type: CAUSAL_LM

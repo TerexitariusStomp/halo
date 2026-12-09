@@ -7,6 +7,7 @@ from collections.abc import Mapping
 # A local path ending in one of these is a data file read by that ``datasets`` builder, not a saved dataset.
 DATA_FILE_BUILDERS = {
     ".jsonl": "json",
+    ".jsonl.gz": "json",
     ".json": "json",
     ".parquet": "parquet",
     ".arrow": "arrow",

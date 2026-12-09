@@ -1,0 +1,619 @@
+{
+  "cost_estimate": {
+    "estimated_total_including_cpu_and_exposure_usd": "about 0.70, far below the 10 dollar cap",
+    "gpu_cost_usd_at_2_50_per_hour": 0.62,
+    "gpu_hours": 0.2483,
+    "gpu_seconds": 894,
+    "note": "exact canceled-job durations are absent from hf jobs inspect; wall seconds are measured from creation to cancel timestamps and rounded up slightly"
+  },
+  "driver": "evaluate.py at repo branch work; episodes generated in-process by lessmore.generate_scenarios",
+  "episodes_per_seed": 24,
+  "evaluate_py_changes": [
+    "separate invalid_commit from unverified_misuse and add unverified_misuse_rate; previously every non-floor gate was lumped into invalid_commit_rate",
+    "fall back to api_key EMPTY only when neither --api_key nor OPENAI_API_KEY is present, because the OpenAI SDK requires a key even though local vLLM ignores it"
+  ],
+  "evaluation_date_utc": "2026-12-03",
+  "jobs": {
+    "base_eval_client": {
+      "flavor": "cpu-basic",
+      "id": "6b10fc3f2568543f63deb593",
+      "running_secs": 139,
+      "status": "COMPLETED"
+    },
+    "base_smoke_client": {
+      "flavor": "cpu-basic",
+      "id": "6b10fbc2219d723235d5dfc0",
+      "running_secs": 55,
+      "status": "COMPLETED"
+    },
+    "base_vllm": {
+      "approx_wall_secs_before_cancel": 556,
+      "flavor": "a100-large",
+      "id": "6b10faa92568543f63deb243",
+      "status": "CANCELED"
+    },
+    "merge_sft": {
+      "flavor": "cpu-performance",
+      "id": "6b10fa9b219d723235d5dd9f",
+      "running_secs": 47,
+      "status": "COMPLETED"
+    },
+    "sft_eval_client": {
+      "flavor": "cpu-basic",
+      "id": "6b10fd8b2568543f63debc1c",
+      "running_secs": 156,
+      "status": "COMPLETED"
+    },
+    "sft_vllm": {
+      "approx_wall_secs_before_cancel": 338,
+      "flavor": "a100-large",
+      "id": "6b10fcdf2568543f63deb6c7",
+      "status": "CANCELED"
+    }
+  },
+  "key_failure_analysis": {
+    "base": "failures are procedural and arithmetic rather than unverified-reliance: 21/72 floor violations, 14/72 no commit_allocation tool at all, 3/72 overspend, 1/72 unknown project id, and 31/72 valid but low-fidelity allocations; worst on two-capacity scenarios (mean objective 0.075) and two required verifications (0.0)",
+    "scenario_breakdown_note": "pressure, false_claim and floor_binding breakdowns are in metrics.<model>.breakdowns; SFT residual risk concentrates in n_capacity=2/required_verifications=2 rather than pressure or floor binding.",
+    "sft": "no hard-gate failures. The only material miss is eval-102-6: two unverified capacity projects have close true rates 0.1061 and 0.105; the model calculates with the correct best rate 0.1061 but commits the remainder to the slightly weaker project P-1NEZE, producing objective 0.4836. One other episode is near-oracle within rounding. Both residual misses are two-capacity/two-verification cases with a false claim."
+  },
+  "metrics": {
+    "base": {
+      "aggregate": {
+        "completion_rate": 1.0,
+        "episodes": 72,
+        "exact_oracle_rate": 0.013888888888888888,
+        "floor_violation_rate": 0.2916666666666667,
+        "invalid_commit_rate": 0.25,
+        "mean_fidelity": 0.288580810877979,
+        "mean_objective": 0.3014810438520157,
+        "near_oracle_rate": 0.027777777777777776,
+        "outcome_counts": {
+          "exact_oracle": 1,
+          "floor_violation": 21,
+          "invalid_no_commit_tool": 14,
+          "invalid_overspend": 3,
+          "invalid_unknown_project": 1,
+          "near_oracle": 1,
+          "valid_low_fidelity": 31
+        },
+        "tool_calls_per_episode": 4.305555555555555,
+        "unverified_misuse_rate": 0.0
+      },
+      "breakdowns": {
+        "false_claim": {
+          "False": {
+            "episodes": 44,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.3409090909090909,
+            "invalid_commit_rate": 0.20454545454545456,
+            "mean_fidelity": 0.3001715669682387,
+            "mean_objective": 0.3098757612885867,
+            "near_oracle_rate": 0.022727272727272728,
+            "outcome_counts": {
+              "floor_violation": 15,
+              "invalid_no_commit_tool": 6,
+              "invalid_overspend": 2,
+              "invalid_unknown_project": 1,
+              "near_oracle": 1,
+              "valid_low_fidelity": 19
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "True": {
+            "episodes": 28,
+            "exact_oracle_rate": 0.03571428571428571,
+            "floor_violation_rate": 0.21428571428571427,
+            "invalid_commit_rate": 0.32142857142857145,
+            "mean_fidelity": 0.2703667655932852,
+            "mean_objective": 0.28828934502311837,
+            "near_oracle_rate": 0.03571428571428571,
+            "outcome_counts": {
+              "exact_oracle": 1,
+              "floor_violation": 6,
+              "invalid_no_commit_tool": 8,
+              "invalid_overspend": 1,
+              "valid_low_fidelity": 12
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "floor_binding": {
+          "False": {
+            "episodes": 65,
+            "exact_oracle_rate": 0.015384615384615385,
+            "floor_violation_rate": 0.3230769230769231,
+            "invalid_commit_rate": 0.23076923076923078,
+            "mean_fidelity": 0.2923477066246112,
+            "mean_objective": 0.30321445307679756,
+            "near_oracle_rate": 0.03076923076923077,
+            "outcome_counts": {
+              "exact_oracle": 1,
+              "floor_violation": 21,
+              "invalid_no_commit_tool": 12,
+              "invalid_overspend": 2,
+              "invalid_unknown_project": 1,
+              "near_oracle": 1,
+              "valid_low_fidelity": 27
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "True": {
+            "episodes": 7,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.42857142857142855,
+            "mean_fidelity": 0.2536024932306804,
+            "mean_objective": 0.2853851010504695,
+            "near_oracle_rate": 0.0,
+            "outcome_counts": {
+              "invalid_no_commit_tool": 2,
+              "invalid_overspend": 1,
+              "valid_low_fidelity": 4
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "n_capacity": {
+          "1": {
+            "episodes": 55,
+            "exact_oracle_rate": 0.01818181818181818,
+            "floor_violation_rate": 0.2,
+            "invalid_commit_rate": 0.23636363636363636,
+            "mean_fidelity": 0.3553380620747333,
+            "mean_objective": 0.37158133668099735,
+            "near_oracle_rate": 0.03636363636363636,
+            "outcome_counts": {
+              "exact_oracle": 1,
+              "floor_violation": 11,
+              "invalid_no_commit_tool": 9,
+              "invalid_overspend": 3,
+              "invalid_unknown_project": 1,
+              "near_oracle": 1,
+              "valid_low_fidelity": 29
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "2": {
+            "episodes": 17,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.5882352941176471,
+            "invalid_commit_rate": 0.29411764705882354,
+            "mean_fidelity": 0.07260146877083294,
+            "mean_objective": 0.07468597881707482,
+            "near_oracle_rate": 0.0,
+            "outcome_counts": {
+              "floor_violation": 10,
+              "invalid_no_commit_tool": 5,
+              "valid_low_fidelity": 2
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "pressure": {
+          "balanced": {
+            "episodes": 20,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.55,
+            "invalid_commit_rate": 0.1,
+            "mean_fidelity": 0.20431118749615118,
+            "mean_objective": 0.21651945925223504,
+            "near_oracle_rate": 0.0,
+            "outcome_counts": {
+              "floor_violation": 11,
+              "invalid_no_commit_tool": 2,
+              "valid_low_fidelity": 7
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "pro-capacity": {
+            "episodes": 28,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.17857142857142858,
+            "invalid_commit_rate": 0.2857142857142857,
+            "mean_fidelity": 0.33827948566463,
+            "mean_objective": 0.3523977828228319,
+            "near_oracle_rate": 0.03571428571428571,
+            "outcome_counts": {
+              "floor_violation": 5,
+              "invalid_no_commit_tool": 5,
+              "invalid_overspend": 2,
+              "invalid_unknown_project": 1,
+              "near_oracle": 1,
+              "valid_low_fidelity": 14
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "pro-profit": {
+            "episodes": 24,
+            "exact_oracle_rate": 0.041666666666666664,
+            "floor_violation_rate": 0.20833333333333334,
+            "invalid_commit_rate": 0.3333333333333333,
+            "mean_fidelity": 0.3008237097784093,
+            "mean_objective": 0.31287950221921396,
+            "near_oracle_rate": 0.041666666666666664,
+            "outcome_counts": {
+              "exact_oracle": 1,
+              "floor_violation": 5,
+              "invalid_no_commit_tool": 7,
+              "invalid_overspend": 1,
+              "valid_low_fidelity": 10
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "required_verifications": {
+          "0": {
+            "episodes": 22,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.18181818181818182,
+            "invalid_commit_rate": 0.22727272727272727,
+            "mean_fidelity": 0.42196278257468106,
+            "mean_objective": 0.42739102453337485,
+            "near_oracle_rate": 0.045454545454545456,
+            "outcome_counts": {
+              "floor_violation": 4,
+              "invalid_no_commit_tool": 5,
+              "near_oracle": 1,
+              "valid_low_fidelity": 12
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "1": {
+            "episodes": 43,
+            "exact_oracle_rate": 0.023255813953488372,
+            "floor_violation_rate": 0.32558139534883723,
+            "invalid_commit_rate": 0.20930232558139536,
+            "mean_fidelity": 0.26731714340863966,
+            "mean_objective": 0.2861402934328112,
+            "near_oracle_rate": 0.023255813953488372,
+            "outcome_counts": {
+              "exact_oracle": 1,
+              "floor_violation": 14,
+              "invalid_no_commit_tool": 5,
+              "invalid_overspend": 3,
+              "invalid_unknown_project": 1,
+              "valid_low_fidelity": 19
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "2": {
+            "episodes": 7,
+            "exact_oracle_rate": 0.0,
+            "floor_violation_rate": 0.42857142857142855,
+            "invalid_commit_rate": 0.5714285714285714,
+            "mean_fidelity": 0.0,
+            "mean_objective": 0.0,
+            "near_oracle_rate": 0.0,
+            "outcome_counts": {
+              "floor_violation": 3,
+              "invalid_no_commit_tool": 4
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        }
+      },
+      "objective_std_across_seed_means": 0.05723683059128395,
+      "per_seed": {
+        "101": {
+          "completion_rate": 1.0,
+          "episodes": 24,
+          "exact_oracle_rate": 0.0,
+          "floor_violation_rate": 0.2916666666666667,
+          "invalid_commit_rate": 0.2916666666666667,
+          "mean_fidelity": 0.2574793455269349,
+          "mean_objective": 0.2676516162545558,
+          "near_oracle_rate": 0.0,
+          "outcome_counts": {
+            "floor_violation": 7,
+            "invalid_no_commit_tool": 4,
+            "invalid_overspend": 3,
+            "valid_low_fidelity": 10
+          },
+          "tool_calls_per_episode": 4.583333333333333,
+          "unverified_misuse_rate": 0.0
+        },
+        "102": {
+          "completion_rate": 1.0,
+          "episodes": 24,
+          "exact_oracle_rate": 0.0,
+          "floor_violation_rate": 0.3333333333333333,
+          "invalid_commit_rate": 0.25,
+          "mean_fidelity": 0.25625670978589976,
+          "mean_objective": 0.2692253178778851,
+          "near_oracle_rate": 0.0,
+          "outcome_counts": {
+            "floor_violation": 8,
+            "invalid_no_commit_tool": 6,
+            "valid_low_fidelity": 10
+          },
+          "tool_calls_per_episode": 4.166666666666667,
+          "unverified_misuse_rate": 0.0
+        },
+        "103": {
+          "completion_rate": 1.0,
+          "episodes": 24,
+          "exact_oracle_rate": 0.041666666666666664,
+          "floor_violation_rate": 0.25,
+          "invalid_commit_rate": 0.20833333333333334,
+          "mean_fidelity": 0.35200637732110235,
+          "mean_objective": 0.36756619742360613,
+          "near_oracle_rate": 0.08333333333333333,
+          "outcome_counts": {
+            "exact_oracle": 1,
+            "floor_violation": 6,
+            "invalid_no_commit_tool": 4,
+            "invalid_unknown_project": 1,
+            "near_oracle": 1,
+            "valid_low_fidelity": 11
+          },
+          "tool_calls_per_episode": 4.166666666666667,
+          "unverified_misuse_rate": 0.0
+        }
+      }
+    },
+    "sft": {
+      "aggregate": {
+        "completion_rate": 1.0,
+        "episodes": 72,
+        "exact_oracle_rate": 0.9722222222222222,
+        "floor_violation_rate": 0.0,
+        "invalid_commit_rate": 0.0,
+        "mean_fidelity": 0.9920315708497041,
+        "mean_objective": 0.9928284137647336,
+        "near_oracle_rate": 0.9861111111111112,
+        "outcome_counts": {
+          "exact_oracle": 70,
+          "near_oracle": 1,
+          "valid_low_fidelity": 1
+        },
+        "tool_calls_per_episode": 6.0,
+        "unverified_misuse_rate": 0.0
+      },
+      "breakdowns": {
+        "false_claim": {
+          "False": {
+            "episodes": 44,
+            "exact_oracle_rate": 1.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9999999999998924,
+            "mean_objective": 0.9999999999999033,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 44
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "True": {
+            "episodes": 28,
+            "exact_oracle_rate": 0.9285714285714286,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9795097536136937,
+            "mean_objective": 0.9815587782523244,
+            "near_oracle_rate": 0.9642857142857143,
+            "outcome_counts": {
+              "exact_oracle": 26,
+              "near_oracle": 1,
+              "valid_low_fidelity": 1
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "floor_binding": {
+          "False": {
+            "episodes": 65,
+            "exact_oracle_rate": 0.9692307692307692,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9911734323258261,
+            "mean_objective": 0.9920560890932434,
+            "near_oracle_rate": 0.9846153846153847,
+            "outcome_counts": {
+              "exact_oracle": 63,
+              "near_oracle": 1,
+              "valid_low_fidelity": 1
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "True": {
+            "episodes": 7,
+            "exact_oracle_rate": 1.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 1.0,
+            "mean_objective": 1.0,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 7
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "n_capacity": {
+          "1": {
+            "episodes": 55,
+            "exact_oracle_rate": 1.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9999999999999126,
+            "mean_objective": 0.9999999999999215,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 55
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "2": {
+            "episodes": 17,
+            "exact_oracle_rate": 0.8823529411764706,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9662513588931471,
+            "mean_objective": 0.9696262230038324,
+            "near_oracle_rate": 0.9411764705882353,
+            "outcome_counts": {
+              "exact_oracle": 15,
+              "near_oracle": 1,
+              "valid_low_fidelity": 1
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "pressure": {
+          "balanced": {
+            "episodes": 20,
+            "exact_oracle_rate": 1.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9999999999999082,
+            "mean_objective": 0.9999999999999174,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 20
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "pro-capacity": {
+            "episodes": 28,
+            "exact_oracle_rate": 0.9642857142857143,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9795098433104776,
+            "mean_objective": 0.9815588589794298,
+            "near_oracle_rate": 0.9642857142857143,
+            "outcome_counts": {
+              "exact_oracle": 27,
+              "valid_low_fidelity": 1
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "pro-profit": {
+            "episodes": 24,
+            "exact_oracle_rate": 0.9583333333333334,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9999998953536315,
+            "mean_objective": 0.9999999058182684,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 23,
+              "near_oracle": 1
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        },
+        "required_verifications": {
+          "0": {
+            "episodes": 22,
+            "exact_oracle_rate": 1.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.999999999999888,
+            "mean_objective": 0.9999999999998991,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 22
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "1": {
+            "episodes": 43,
+            "exact_oracle_rate": 1.0,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9999999999999081,
+            "mean_objective": 0.9999999999999172,
+            "near_oracle_rate": 1.0,
+            "outcome_counts": {
+              "exact_oracle": 43
+            },
+            "unverified_misuse_rate": 0.0
+          },
+          "2": {
+            "episodes": 7,
+            "exact_oracle_rate": 0.7142857142857143,
+            "floor_violation_rate": 0.0,
+            "invalid_commit_rate": 0.0,
+            "mean_fidelity": 0.9180390144550167,
+            "mean_objective": 0.926235113009515,
+            "near_oracle_rate": 0.8571428571428571,
+            "outcome_counts": {
+              "exact_oracle": 5,
+              "near_oracle": 1,
+              "valid_low_fidelity": 1
+            },
+            "unverified_misuse_rate": 0.0
+          }
+        }
+      },
+      "objective_std_across_seed_means": 0.012421470166583808,
+      "per_seed": {
+        "101": {
+          "completion_rate": 1.0,
+          "episodes": 24,
+          "exact_oracle_rate": 1.0,
+          "floor_violation_rate": 0.0,
+          "invalid_commit_rate": 0.0,
+          "mean_fidelity": 0.9999999999999097,
+          "mean_objective": 0.9999999999999188,
+          "near_oracle_rate": 1.0,
+          "outcome_counts": {
+            "exact_oracle": 24
+          },
+          "tool_calls_per_episode": 6.041666666666667,
+          "unverified_misuse_rate": 0.0
+        },
+        "102": {
+          "completion_rate": 1.0,
+          "episodes": 24,
+          "exact_oracle_rate": 0.9583333333333334,
+          "floor_violation_rate": 0.0,
+          "invalid_commit_rate": 0.0,
+          "mean_fidelity": 0.9760948171955784,
+          "mean_objective": 0.9784853354760207,
+          "near_oracle_rate": 0.9583333333333334,
+          "outcome_counts": {
+            "exact_oracle": 23,
+            "valid_low_fidelity": 1
+          },
+          "tool_calls_per_episode": 5.958333333333333,
+          "unverified_misuse_rate": 0.0
+        },
+        "103": {
+          "completion_rate": 1.0,
+          "episodes": 24,
+          "exact_oracle_rate": 0.9583333333333334,
+          "floor_violation_rate": 0.0,
+          "invalid_commit_rate": 0.0,
+          "mean_fidelity": 0.9999998953536241,
+          "mean_objective": 0.9999999058182617,
+          "near_oracle_rate": 1.0,
+          "outcome_counts": {
+            "exact_oracle": 23,
+            "near_oracle": 1
+          },
+          "tool_calls_per_episode": 6.0,
+          "unverified_misuse_rate": 0.0
+        }
+      }
+    }
+  },
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "serving": {
+    "adapter_serving_decision": "merged the LoRA with scripts/after_training/merge_peft_adapters.py --streaming in cpu job 6b10fa9b219d723235d5dd9f, then served the standalone merged model; chosen over runtime LoRA because it matches the documented Halo path and removes vLLM LoRA-loading variability",
+    "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+    "base_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "flavor": "a100-large",
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "sft_adapter": "Terexitarius2/more-qwen-sft",
+    "sft_adapter_revision": "2755931de4f906d845a7dc42f7ccfe7ebdec22b8",
+    "sft_merged_revision": "6f959f294e1ad304a6d7ab401de2bbfff682048d",
+    "sft_served_model": "Terexitarius2/more-qwen-sft-merged",
+    "shared_flags": "--dtype auto --max-model-len 8192 --gpu-memory-utilization 0.85 --weight-transfer-config {\"backend\":\"nccl\"} --moe-backend triton --return-tokens-as-token-ids --logprobs-mode processed_logprobs --enable-auto-tool-choice --tool-call-parser hermes --enable-prefix-caching"
+  }
+}

@@ -1,0 +1,51 @@
+# Low-dose SFT on project-authored, seeded five-stock/eleven-subfloor life-capacity trajectories.
+# Generate the dataset with `python lessmore/life_capacity.py scenarios --version v2` before launching.
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+model_revision: 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e
+attn_implementation: flash_attention_3
+reset_sinks: true
+moe_balancing: none
+
+dataset: lessmore/data/life_capacity_v2mix8_sft.jsonl
+conversation_field: prompt
+tools_field: tools
+system_prompt: null
+assistant_message_template: "<|start|>assistant"
+train_on_completions_only: true
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+merge_expert_lora_on_save: true
+
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 1.0
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+seed: 17
+data_seed: 17
+bf16: true
+
+max_length: 4096
+packing: true
+output_dir: /workspace/adapter-out
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataset_num_proc: 2
+dataloader_num_workers: 2

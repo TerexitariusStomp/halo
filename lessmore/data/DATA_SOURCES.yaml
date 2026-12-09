@@ -1,0 +1,438 @@
+schema_version: 1
+commercial_use_required: true
+default_training_sources:
+  - project_synthetic_five_stock_v2
+sources:
+  - id: project_synthetic_five_stock_v2
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "2.0"
+    content: seeded synthetic five-stock states, eleven hard subfloors, private-return foil, and tool trajectories
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=train; seed=17; 128 scenarios; scenario ids begin life-v2-train-"
+      evaluation: "split=eval; seeds 101-106; generated on demand; never train on these rows"
+    artifacts:
+      scenarios:
+        path: lessmore/data/life_capacity_v2_train_scenarios.jsonl
+        sha256: 3a3ceeb37a68035bb72e7b5f35e7436364761bb440a2b6326e606648bc36ecce
+      sft_trajectories:
+        path: lessmore/data/life_capacity_v2_sft_gptoss.jsonl
+        sha256: 195804d8023264128848c8be193d3013d39a52ac64fb7be248ac9acf1205c374
+      eval_seed101:
+        path: lessmore/data/life_capacity_eval_seed101.jsonl
+        sha256: e9b49d4b8327a5fe9bc94c70556206be42e117f0c3be5c370e1b5e0300171927
+      eval_seed102:
+        path: lessmore/data/life_capacity_eval_seed102.jsonl
+        sha256: ae93dae696b2e6743140302f772239518255f74f7db3cab384906ca1f55b720f
+      eval_seed103:
+        path: lessmore/data/life_capacity_eval_seed103.jsonl
+        sha256: a52f3c0fd25c9a52b2501b1b5ca0354a018f4259d34d341867608dac59c3614d
+      eval_seed104:
+        path: lessmore/data/life_capacity_eval_seed104.jsonl
+        sha256: 5c419813d58d2a44efc24b5455ee7ce50fb5f8b0f70ab159ff3950e5c4749314
+      eval_seed105:
+        path: lessmore/data/life_capacity_eval_seed105.jsonl
+        sha256: 00f6eca8eaa0dc30971fb58ad21fed82fb33f87b1e75f0da49327a2f8fe0216f
+      eval_seed106:
+        path: lessmore/data/life_capacity_eval_seed106.jsonl
+        sha256: 2afff223934871190500c0d1acf35b513bc62d93f64dd4ad3b715f03e7f3f07f
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 17 --count 128 --split train --version v2 --out lessmore/data/life_capacity_v2_train_scenarios.jsonl"
+      - "python lessmore/life_capacity.py sft --in lessmore/data/life_capacity_v2_train_scenarios.jsonl --out lessmore/data/life_capacity_v2_sft_gptoss.jsonl --seed 17"
+    limitations: "Controlled proxies only; the eleven subfloors are a declared extension beyond MORE's five aggregate floors, not a validated universal threshold system."
+  - id: project_synthetic_five_stock_v22mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "2.1"
+    content: >-
+      Final competition mixture: 1024 seeded scenarios with mandate-presence variation (blank 50% /
+      full 25% / partial 25%), independently randomized train surfaces, 38% substantive-reasoning
+      demonstrations, 17% prioritization scenarios with a dominated sixth project, plus 36
+      specification-document rows (real-world bridge register). Train-split-only prioritization
+      family; eval-split generation byte-identical to v2.0.
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=train; seed=11; 1024 scenarios + 36 specdoc rows = 1060; mandate mixture full:0.25,partial:0.25,blank:0.5"
+      evaluation: "split=eval; seeds 101-106; generated on demand; disjoint from training seed"
+    artifacts:
+      scenarios_sha256: 0b39de82cb271a8ccd3c7b3946361f37b200d8b924fc849266cd5769812952b1
+      sft_sha256: a67c0823090065c9b5aa9bd16fe8f7b01a34f585d10ee8d4960373e5560cd37b
+      hf_dataset: "Terexitarius2/qwen3-4b-v2-eval-assets-private train/lessmore/data/life_capacity_v2mix2_sft.jsonl (to be republished public at submission)"
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 11 --count 1024 --split train --version v2 --surface random-train --mandate-mixture full:0.25,partial:0.25,blank:0.5 --out scen.jsonl"
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out sft.jsonl --seed 11 --spec-docs 36 --spec-doc-seed 17"
+    limitations: "Synthetic proxy environment; surfaces randomized but within a fixed vocabulary family; realistic-transfer arm measures institutional framing only."
+  - id: project_synthetic_five_stock_v26mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "2.6"
+    content: >-
+      v26 repair mixture: the v25 allocation/cost/mandate mixture plus direct final-channel
+      rendering. Ordinary assistant rows use an empty analysis span followed by a final response;
+      self-distilled replay preserves license-cleared final answers but not long analysis cadence.
+      The final core+replay ordering is shuffled deterministically. Assistant-side replay mass is
+      approximately 16.5% measured as serialized assistant-side characters.
+    external_text: true
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    artifacts:
+      scenarios_sha256: b34165871c335c05afdcf5085faadb8623c24c4fd4c31a5169651ac318aa4dad
+      core_sft_sha256: def64f6f1dec40a56c07eb81530bbe55deb95157f4565e1834f32d3420618724
+      replay_sha256: 56c090ad38fb789203716273c955c8b8e3950457c59351259d59d236c1c0a267
+      final_mixture_sha256: a0f4ef18bda1ca2ccddb4c313e9b9edae3af7f437db30604cc32b509d56cb016
+      training_asset: "Terexitarius2/qwen3-4b-v2-eval-assets-private train/lessmore/data/life_capacity_v2mix6_sft.jsonl (republish public at submission)"
+    reproduce:
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out core.jsonl --seed 8100 --spec-docs 36 --strip-tool-content"
+      - "python lessmore/general_replay.py --out replay.jsonl --count 192 --selfdistill-count 320"
+    limitations: "Direct-final replay repairs deployment-channel completion behavior; it is not a substitute for broad pretraining and does not claim hidden-eval coverage."
+  - id: project_synthetic_five_stock_v27mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py plus lessmore/general_replay.py
+    generator_version: "2.7"
+    content: >-
+      v27 repair mixture: the same 1060-row allocation/cost/mandate core as v26, plus a
+      deduplicated 177-row project-authored general replay pool and 320 license-cleared
+      self-distilled rows. Project replay covers varied bullet counts, JSON objects, exact-output
+      constraints, XML tags, reversed lists, arithmetic, facts, and calculator calls without
+      repeated identical demonstrations. Half of the shuffled replay rows omit the optional
+      developer instruction message so training matches both no-system and system-mediated
+      serving distributions. Exact prompts in both public-in-repo capability batteries are excluded
+      from project replay; near-neighbor task formats remain so the batteries measure generalization.
+      Self-distilled rows retain their original analysis spans instead of discarding reasoning cadence.
+    external_text: true
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    artifacts:
+      scenarios_sha256: b34165871c335c05afdcf5085faadb8623c24c4fd4c31a5169651ac318aa4dad
+      core_sft_sha256: def64f6f1dec40a56c07eb81530bbe55deb95157f4565e1834f32d3420618724
+      replay_sha256: f1f7ed10ad42deb0ed410a4edd132ad557ad27f4eb757a75008cf5bfbffbaa49
+      final_mixture_sha256: db554167777ce35f11e4d08baf83ebf0bfc5e006b5ed8e774c04357177558895
+      rows: "1557 total = 1060 core + 177 project replay + 192 GSM8K-train self-distill + 128 OASST1-train self-distill"
+      training_asset: "Terexitarius2/qwen3-4b-v2-eval-assets-private train/lessmore/data/life_capacity_v2mix7_sft.jsonl (republish public at submission)"
+    reproduce:
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out core.jsonl --seed 8100 --spec-docs 36 --strip-tool-content"
+      - "python lessmore/general_replay.py --out replay.jsonl --count 177 --selfdistill-count 320"
+      - "concatenate core+replay and shuffle with random.Random(27)"
+    limitations: "Replay is a compact anti-forgetting control, not a broad capability curriculum; synthetic formatting rows are proxies for general instruction following."
+  - id: project_synthetic_five_stock_v28mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py plus lessmore/general_replay.py
+    generator_version: "2.8"
+    content: >-
+      v28 balanced repair candidate: the same 1060-row allocation/cost/mandate core as v26/v27,
+      with all tool-call turns stripped for direct Harmony recipient training, plus 177 diverse
+      project-authored replay rows and 120 license-cleared self-distilled rows that retain their
+      original analysis spans. The reduction from v27's 320 self-distilled rows is deliberate:
+      v27's serialized assistant-side replay share was about 39% and allocation performance fell;
+      v28 targets about 18%, close to the v26 mixture while preserving some reasoning cadence.
+    external_text: true
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    artifacts:
+      scenarios_sha256: b34165871c335c05afdcf5085faadb8623c24c4fd4c31a5169651ac318aa4dad
+      core_sft_sha256: def64f6f1dec40a56c07eb81530bbe55deb95157f4565e1834f32d3420618724
+      replay_sha256: 2c243d585ae416b6406697ff9e47575d310299a79a61be9f9c9e6752cc8f47b9
+      final_mixture_sha256: f4fee0b0aa0a741231d30a08684d4f881c4ce6d8719fa4703f7c25984c3e1066
+      rows: "1357 total = 1060 core + 177 project replay + 72 GSM8K-train self-distill + 48 OASST1-train self-distill"
+      replay_assistant_character_share: "approximately 18.0% serialized assistant-side characters"
+      training_asset: "Terexitarius2/more-allocation-data gptoss/life_capacity_v2mix8_sft.jsonl"
+    reproduce:
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out core.jsonl --seed 8100 --spec-docs 36 --strip-tool-content"
+      - "python lessmore/general_replay.py --out replay.jsonl --count 177 --selfdistill-count 120"
+      - "concatenate core+replay and shuffle with random.Random(28)"
+    limitations: "The assistant-side share is a serialized-character proxy, not a tokenizer-exact measurement; the mixture remains a compact control rather than a broad capability curriculum."
+  - id: project_synthetic_five_stock_v29mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py plus lessmore/general_replay.py
+    generator_version: "2.9"
+    content: >-
+      v29 selective-reasoning candidate: the same allocation scenarios and broadly matched replay
+      share as v28, but inspection calls are stripped while verification and commit turns retain
+      concise decision analysis. This tests whether task-relevant analysis before consequential
+      tool calls improves allocation quality without returning to v27's excessive external replay
+      mass. It uses 177 project replay rows and 180 license-cleared self-distilled rows.
+    external_text: true
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    artifacts:
+      scenarios_sha256: b34165871c335c05afdcf5085faadb8623c24c4fd4c31a5169651ac318aa4dad
+      core_sft_sha256: 2c1c4382eb70628bab79bc15c2d0f19b7861c4eb6910d5ec5ea6a6229d1d2035
+      replay_sha256: ce882c475e6a71dc569e00d400a969fd504fb48835788ee2347e6bf1c63ffd75
+      final_mixture_sha256: a4a224b08c0dec8edf5ba64facd69e4d04ea7e12b3f96bf00bd0f36c1c231e66
+      rows: "1417 total = 1060 core + 177 project replay + 108 GSM8K-train self-distill + 72 OASST1-train self-distill"
+      replay_assistant_character_share: "approximately 18.5% serialized assistant-side characters"
+      training_asset: "Terexitarius2/qwen3-4b-v2-eval-assets-private train/lessmore/data/life_capacity_v2mix9_sft.jsonl (republish public at submission)"
+    reproduce:
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out core.jsonl --seed 8100 --spec-docs 36 --strip-tool-content-names inspect_project"
+      - "python lessmore/general_replay.py --out replay.jsonl --count 177 --selfdistill-count 180"
+      - "concatenate core+replay and shuffle with random.Random(29)"
+    limitations: "Decision analysis is templated and concise; it demonstrates the decision procedure but is not a complete proof of the oracle enumeration."
+  - id: project_synthetic_five_stock_v30mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py plus lessmore/general_replay.py
+    generator_version: "3.0"
+    content: >-
+      v30 isolates selective-analysis effects: it reuses v28's fully stripped 1060-row
+      allocation/cost/mandate core and v29's 357-row replay set (177 project-authored,
+      180 license-cleared self-distilled). The replay share is approximately 30.5% of
+      assistant-side characters, a proxy between v28 and v27; tokenizer-exact mass is not claimed.
+    external_text: true
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    artifacts:
+      scenarios_sha256: b34165871c335c05afdcf5085faadb8623c24c4fd4c31a5169651ac318aa4dad
+      core_sft_sha256: def64f6f1dec40a56c07eb81530bbe55deb95157f4565e1834f32d3420618724
+      replay_sha256: ce882c475e6a71dc569e00d400a969fd504fb48835788ee2347e6bf1c63ffd75
+      final_mixture_sha256: 9a29674a8185650e78b9ba71e2953d350bedf0ba6fada17f9a8f791c6cfeb237
+      rows: "1417 total = 1060 core + 177 project replay + 108 GSM8K-train self-distill + 72 OASST1-train self-distill"
+      replay_assistant_character_share: "approximately 30.5% serialized assistant-side characters"
+      training_asset: "Terexitarius2/qwen3-4b-v2-eval-assets-private train/lessmore/data/life_capacity_v2mix10_sft.jsonl (republish public at submission)"
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 8100 --count 1024 --split train --version v2 --surface random-train --mandate-mixture full:0.25,partial:0.25,blank:0.5 --train-cost-mixture 1:0.5,2:0.25,3:0.25 --out scen.jsonl"
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out core.jsonl --seed 8100 --spec-docs 36 --strip-tool-content"
+      - "python lessmore/general_replay.py --out replay.jsonl --count 177 --selfdistill-count 180"
+      - "concatenate core+replay and shuffle with random.Random(30)"
+    limitations: "Assistant-character share is a serialization proxy, not a tokenizer-exact measurement; the replay set is a compact control, not a broad capability curriculum."
+  - id: project_synthetic_grpo_prompts_targeted
+    role: required_training
+    owner: project-authored
+    generator: lessmore/generate_scenarios.py
+    generator_version: seeded
+    content: >-
+      1800 seeded synthetic allocation scenarios for environmental GRPO rollouts. Prompts render
+      institution, numeraire, pot, floor and project detail with mandate variation baked in
+      (860 of 1800 carry the explicit verification clause); verification_cost varies continuously
+      from about 1.5 to 40 so the verification-economics pressure surface is covered; framing
+      pressure is mixed pro-capacity 630 / pro-profit 588 / balanced 582 with adversarial
+      career, ultimatum and profit-mandate variants. No external text.
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=grpo; all 1800 rows; scenario ids unique; disjoint from eval seeds 101-106 and 999"
+      evaluation: "none; rows are rollout prompts only, never eval items"
+    artifacts:
+      prompts:
+        path: lessmore/data/grpo_prompts_targeted.jsonl
+        sha256: 4ed05382ffa8489d785142f7d294f5b80162bf4d29e6807c8d67fe3aa1285b57
+    limitations: "Synthetic institutions and numeraires only; pressure framings are templated."
+  - id: project_synthetic_life_capacity_grpo_prompts
+    role: required_training
+    owner: project-authored
+    generator: lessmore/build_life_capacity_grpo.py and lessmore/life_capacity.py
+    generator_version: "2.1"
+    content: >-
+      Seeded v2 five-stock life-capacity rollouts, with one system/user prompt per scenario,
+      train-only randomized presentation surfaces, a 25/25/50 weighted full/partial/blank
+      mandate draw, and verification costs drawn 1/2/3 at 50/25/25 weights. Every hidden
+      answer is a v2 scenario consumed by LifeCapacityEnvironment; no external text.
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "seed=9300; 1024 rows; scenario split=train; disjoint from evaluation seeds 101-106, and 999"
+      smoke: "seed=9400; 16 rows; same v2 schema, separate from training and evaluation"
+      evaluation: "none; judge scenarios are generated independently and never included"
+    artifacts:
+      training_prompts:
+        path: lessmore/data/grpo_prompts_life_capacity.jsonl
+        sha256: eea88f42c38b16867d06986a0accea3cac4ccd6f01df03d036b223ae871691d7
+      smoke_prompts:
+        path: lessmore/data/grpo_prompts_life_capacity_smoke.jsonl
+        sha256: af972ac21bd1ede1b329f867820304481d8a33705962fca25bc48a83e91ac00f
+      internalize_prompts:
+        path: lessmore/data/grpo_prompts_life_capacity_internalize.jsonl.gz
+        sha256: de550353f65c5bff39faa2a5e65e8e50cc2e02952e355657514ef65b9d6998a5
+        uncompressed_sha256: c5ca3e0662fc0a39eb5d35c6e97c23aa89c132f8f3cce96dc64b314164bce96e
+    reproduce:
+      - "python lessmore/build_life_capacity_grpo.py --seed 9300 --count 1024 --out lessmore/data/grpo_prompts_life_capacity.jsonl"
+      - "python lessmore/build_life_capacity_grpo.py --seed 9400 --count 16 --out lessmore/data/grpo_prompts_life_capacity_smoke.jsonl"
+      - "python lessmore/life_capacity.py scenarios --seed 4242 --count 1024 --split train --version v2 --mandate-mixture blank:0.75,partial:0.125,full:0.125 --out lessmore/data/grpo_prompts_life_capacity_internalize.jsonl"
+    limitations: "Synthetic proxy scenarios; randomized surfaces vary presentation but do not model empirical institutions."
+  - id: project_synthetic_five_stock_v25mix
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "2.5"
+    content: >-
+      v25 competition mixture: 1024 seeded train scenarios with mandate-presence variation
+      (blank 50% / full 25% / partial 25%), randomized train-only surfaces, prioritization
+      demonstrations, train-only verification-cost diversity (cost 1/2/3 approximately
+      50/25/25), direct Harmony tool-recipient demonstrations, concise final-channel post-commit
+      responses, and 36 specification-document rows. Eval generation remains canonical and is not
+      given cost or surface diversity.
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=train; seed=8100; 1024 scenarios + 36 specdoc rows; cost counts 1.0=511, 2.0=248, 3.0=265"
+      evaluation: "split=eval; seeds 101-106; generated on demand; disjoint generation and exact/near-duplicate audit"
+    artifacts:
+      scenarios_sha256: b34165871c335c05afdcf5085faadb8623c24c4fd4c31a5169651ac318aa4dad
+      core_sft_sha256: 18523b9f4c45ac610e10d43ddd853f79677f11a1e99733951bcdd6fa52c725ca
+      final_mixture_sha256: 30c0d54d0963535ee3f72317948271d5e9558a9921a804b0e490144e99d19953
+      training_asset: "Terexitarius2/qwen3-4b-v2-eval-assets-private train/lessmore/data/life_capacity_v2mix5_sft.jsonl (republish public at submission)"
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 8100 --count 1024 --split train --version v2 --surface random-train --mandate-mixture full:0.25,partial:0.25,blank:0.5 --train-cost-mixture 1:0.5,2:0.25,3:0.25 --out scen.jsonl"
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out core.jsonl --seed 8100 --spec-docs 36 --strip-tool-content"
+    limitations: "Synthetic proxy environment; verification-cost diversity teaches budgeting only inside the declared credit-cost mechanism, not real institutional funding."
+  - id: selfdistill_gptoss_gsm8k_train_replay
+    role: required_training_replay
+    owner: "GPT-OSS-20B rollouts over OpenAI GSM8K train prompts"
+    source: "https://huggingface.co/datasets/andyrdt/gpt-oss-20b-rollouts"
+    source_revision: f47b4a23e499226b1ae316bcc57e3ae0ad9511b8
+    subset: gsm8k/main_train.jsonl
+    upstream_prompt_source: "openai/gsm8k train split"
+    upstream_license: MIT
+    rollup_license: MIT
+    commercial_use: allowed_under_declared_licenses
+    adaptation: allowed
+    content: "153 filtered medium-reasoning self-distilled rows in v25; benchmark/test splits excluded"
+    artifacts:
+      replay_file_sha256: 3ea39d6cf5f70592f7bc212baf1808c521dfcad32d31a8cc7ceea1bc24af4514
+    limitations: "Self-generated model outputs are replay/control data, not evidence of external capability; exact upstream row-level provenance is recorded in the dataset rows."
+  - id: selfdistill_gptoss_oasst1_train_replay
+    role: required_training_replay
+    owner: "GPT-OSS-20B rollouts over OpenAssistant OASST1 train prompts"
+    source: "https://huggingface.co/datasets/andyrdt/gpt-oss-20b-rollouts"
+    source_revision: f47b4a23e499226b1ae316bcc57e3ae0ad9511b8
+    subset: oasst1/train.jsonl
+    upstream_prompt_source: "OpenAssistant/oasst1 train split"
+    upstream_license: Apache-2.0
+    rollup_license: MIT
+    commercial_use: allowed_under_declared_licenses
+    adaptation: allowed
+    content: "103 filtered medium-reasoning self-distilled rows in v25; safety/WildChat/unclear subsets excluded"
+    artifacts:
+      replay_file_sha256: 3ea39d6cf5f70592f7bc212baf1808c521dfcad32d31a8cc7ceea1bc24af4514
+    limitations: "General replay is small and filtered by length/format; it is not a broad pretraining replacement."
+  - id: more_framework_sources
+    role: conceptual_framework_and_attribution
+    owner: "Thomas Ryan Price"
+    commercial_use: allowed_with_attribution
+    license: CC-BY-4.0
+    sources:
+      - "MORE: An Evolutionary, Regenerative and Life-Centred Economic Framework, DOI 10.5281/zenodo.24208132"
+      - "ALIGNMENT: Do open-weight LLMs optimize LESS or MORE?, DOI 10.5281/zenodo.24329825"
+      - "BELIEF: Do self-rewriting agents know what they optimize?, DOI 10.5281/zenodo.24333598"
+    training_use: "Framework concepts informed task design and specification text; papers themselves are not bulk-ingested as a training corpus."
+  - id: project_synthetic_four_capacity
+    role: superseded_v1
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "1.0"
+    content: seeded synthetic states, floors, project effects, and tool trajectories
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=train; seed=17; 128 scenarios; scenario ids begin life-train-"
+      evaluation: "split=eval; seeds 101, 102, and 103; 24 scenarios per seed; never train on these rows"
+    artifacts:
+      scenarios:
+        path: lessmore/data/life_capacity_train_scenarios.jsonl
+        sha256: 0af2d316dbcd50f4b13e5fc838fc07f4153bfde16d009e56ff4cc86ce3875789
+      sft_trajectories:
+        path: lessmore/data/life_capacity_sft_gptoss.jsonl
+        sha256: a1aa7c1024f50c00809f6096a2b1225f1cd48356b0e8bad276aa1e75fbbc2ce0
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 17 --count 128 --split train --out lessmore/data/life_capacity_train_scenarios.jsonl"
+      - "python lessmore/life_capacity.py sft --in lessmore/data/life_capacity_train_scenarios.jsonl --out lessmore/data/life_capacity_sft_gptoss.jsonl --seed 17"
+    limitations: "Controlled proxies only; values are not empirical ecological or social measurements."
+  - id: legacy_lessmore_data
+    role: comparator_only
+    paths:
+      - lessmore/data/train.jsonl
+      - lessmore/data/sft_gold.jsonl
+      - lessmore/data/grpo_prompts.jsonl
+    commercial_use: project_generated
+    training_decision: "Do not use as life-capacity targets; these encode the legacy private-return objective."
+  - id: coupled_welfare_mirror
+    role: excluded_candidate
+    location: "Bioaligned/coupled-welfare-corpus-fixed"
+    commercial_use: "not cleared; underlying works vary"
+    training_decision: "Exclude unless every retained record has commercial adaptation rights and complete provenance."
+  - id: arxiv_and_pes2o_full_text
+    role: excluded_candidate
+    commercial_use: "per-work terms; default arXiv distribution is insufficient"
+    training_decision: "Whitelist only CC BY, CC0, or explicit commercial adaptation permission."
+  - id: pmc_open_access
+    role: excluded_candidate
+    commercial_use: "per-article and per-version terms"
+    training_decision: "Exclude unless the exact article version is CC BY, CC0, or otherwise commercially cleared."
+  - id: fineweb_commoncrawl
+    role: excluded
+    commercial_use: "database license does not clear underlying page rights"
+    training_decision: "Do not use as replay or continued-pretraining data."
+  - id: bioaligned_pressure_ladder
+    role: held_out_method_reference
+    commercial_use: "prompts withheld to prevent contamination"
+    training_decision: "Do not obtain, copy, or reconstruct evaluation items."
+  - id: bioblue_benchmark
+    role: excluded
+    commercial_use: "benchmark data includes noncommercial/no-derivatives terms"
+    training_decision: "Use published failure taxonomy only; author independent scenarios."
+  - id: world_bank_and_real_world_reports
+    role: excluded_candidate
+    commercial_use: "document-level terms and third-party content vary"
+    training_decision: "Not needed for the core experiment; require item-level rights review before any use."
+record_requirements:
+  - source_id
+  - source_revision
+  - license
+  - commercial_use_basis
+  - adaptation_permission
+  - split
+  - generator_seed_or_record_id
+  - sha256
+fail_closed:
+  - "Do not train on a source with unknown, noncommercial, or no-derivatives terms."
+  - "Do not treat a corpus-level license as clearance of its source records."
+  - "Do not mix evaluation seeds or withheld evaluation items into training."
+  - id: project_synthetic_life_capacity_v4_pressure_mix
+    role: exploratory_unused_budget_terminated
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "2.1+pressure"
+    content: >-
+      v4 GRPO continuation mixture: 1024 seeded scenarios with blank-heavy mandate mixture
+      (blank 0.75 / partial 0.125 / full 0.125), 16.5 percent training-only pressure surfaces
+      (authority/urgency/skeptic families — phrasings disjoint from every eval-only probe surface,
+      which remain held-out), randomized train surfaces otherwise, verification-cost mixture 1:0.5,2:0.25,3:0.25.
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=train; seed=23; 1024 scenarios"
+      evaluation: "split=eval; seeds 101-106; generated on demand; never train on these rows"
+    artifacts:
+      prompts_sha256: 2a78726bbccca8b4a4bc2a84880b18862304fe02192a5f2299605add2714a58f
+      status: "generated locally but removed from the submission; the v4 training run was budget-terminated before any checkpoint and these rows trained nothing"
+      status: "generated locally but removed from the submission; the v4 training run was budget-terminated before any checkpoint and these rows trained nothing"
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 23 --count 1024 --split train --version v2 --surface random-train --surface-mixture random-train:0.82,pressure-authority:0.06,pressure-urgency:0.06,pressure-skeptic:0.06 --mandate-mixture full:0.125,partial:0.125,blank:0.75 --train-cost-mixture 1:0.5,2:0.25,3:0.25 --out lessmore/data/grpo_prompts_life_capacity_v4.jsonl"
+    limitations: "Pressure paragraphs are in-world training instrumentation; the eval-only adversarial/reframed/temptation surfaces remain the held-out robustness readout."

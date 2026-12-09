@@ -1,0 +1,281 @@
+schema_version: 1
+commercial_use_required: true
+no_new_python_dependencies: true
+license_gate:
+  status: passed_with_documented_caveats
+  sbom:
+    training_image_python_packages: lessmore/data/SBOM_halo_blackwell-1.3.0.tsv
+    serving_image_python_packages: lessmore/data/SBOM_vllm-0.32.0.tsv
+    note: "390 distributions dumped from the pinned image via importlib.metadata; PyPI license fields, not a full SPDX document. System/CUDA layers and vendored code are not covered."
+    flagged:
+      - "python-hostlist GPL2+ and soxr LGPL-2.1 documented as outside the executed SFT/eval call path; copyleft accepted per participant directive."
+      - "nvidia-cutlass-dsl wheels declare Other/Proprietary on PyPI; upstream CUTLASS is BSD-3-Clause — confirm wheel terms under the NVIDIA review."
+      - "All 44 blank/UNKNOWN PyPI entries resolved in sbom_license_resolutions (2026-12-05); only NVIDIA proprietary entries remain under non_oss_runtime review."
+  required_before_training:
+    - immutable Halo training and serving image digests are recorded above
+    - the Python-package SBOM and license resolutions are recorded in sbom_license_resolutions
+    - CUDA/NVIDIA runtime terms are resolved for execution inside vendor/HF images; this project redistributes no NVIDIA artifacts
+    - the base model revision and Apache-2.0 license are pinned below
+    - residual caveat: system-level image packages outside Python are inventory-limited by the upstream image, but no project redistribution depends on them
+training_image:
+  reference: public.ecr.aws/whitecircle/halo:blackwell-1.3.0
+  locally_observed_digest: "sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c"
+  cloud_training_reference: public.ecr.aws/whitecircle/halo:hopper-1.3.0
+  cloud_training_digest: "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5"
+serving_image:
+  reference: public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0
+  digest: "sha256:2990e40c62bb291a57bcfb04ab319fcfecc3af721a187beccac09b51faab00a7"
+  note: "Digest confirmed identical on HF Jobs (job inspect docker_image) and the local halo:vllm-0.32.0 image. vLLM 0.32.0 Apache-2.0; the 279-package Python transitive SBOM is recorded at lessmore/data/SBOM_vllm-0.32.0.tsv."
+  package_versions_observed_in_image:
+    torch: "2.11.0+cu130"
+    transformers: "5.24.1"
+    trl: "1.14.2"
+    accelerate: "1.11.0"
+    peft: "0.22.0"
+    datasets: "5.0.1"
+    huggingface-hub: "1.33.0"
+    tokenizers: "0.23.1"
+    safetensors: "0.8.0"
+    pyarrow: "24.0.0"
+    bitsandbytes: "0.49.2"
+    ray: "2.58.0"
+    flash-attn-4: "4.0.0b37"
+    flash-attn: "2.7.4.post1+git5231d95fe1.45164347"
+    flash-linear-attention: "0.6.0"
+    openai: "1.109.1"
+sbom_license_resolutions:
+  basis: "PyPI license expressions/classifiers queried 2026-12-05; org-source confirmations noted inline. Copyleft acceptable per participant directive; proprietary NVIDIA entries ride the CUDA/cutlass terms review."
+  permissive_confirmed:
+    tokenizers: Apache-2.0
+    safetensors: Apache-2.0
+    Jinja2: BSD-3-Clause
+    triton: MIT
+    triton_kernels: MIT
+    isoduration: ISC
+    ptyprocess: ISC
+    socksio: MIT
+    apex: MIT
+    annotated-types: MIT
+    arrow: Apache-2.0
+    causal-conv1d: BSD-3-Clause
+    colorful: MIT
+    flash_attn: BSD-3-Clause
+    groovy: MIT
+    ipython_pygments_lexers: BSD-3-Clause
+    markdown-it-py: MIT
+    matplotlib-inline: BSD-3-Clause
+    mdit-py-plugins: MIT
+    mdurl: MIT
+    ninja: Apache-2.0
+    prompt_toolkit: BSD-3-Clause
+    py-spy: MIT
+    pycocotools: FreeBSD
+    pyproject_hooks: MIT
+    safehttpx: MIT
+    setuptools: MIT
+    smart_open: MIT
+    StrEnum: MIT
+    synchronicity: Apache-2.0
+    tinycss2: BSD-3-Clause
+    wheel: MIT
+    TraceLens: MIT
+  org_source_confirmed:
+    deep_ep: "MIT (DeepSeek DeepEP repository license)"
+    deep_gemm: "MIT (DeepSeek DeepGEMM repository license)"
+    torchao: "BSD-3-Clause (pytorch/torchao repository license)"
+    lintrunner: "MIT (pytorch/lintrunner repository license)"
+    quack-kernels: "BSD-3-Clause (Dao-AILab QuACK, flash-attention ecosystem)"
+  copyleft_documented:
+    pathspec: "MPL-2.0 (file-level copyleft; dynamic use as a library is fine, license grant preserved)"
+    python-hostlist: "GPL-2.0-or-later; scheduler utility outside the executed SFT/eval call path"
+    soxr: "LGPL-2.1-or-later; audio resampling library outside the executed SFT/eval call path"
+  proprietary_needs_terms_review:
+    cuda-toolkit: "NVIDIA proprietary; covered by non_oss_runtime CUDA terms review"
+    nvidia-cutlass-dsl: "PyPI declares Other/Proprietary; upstream CUTLASS is BSD-3-Clause but the DSL wheels need NVIDIA terms confirmation"
+    nvidia-cutlass-dsl-libs-base: "same as nvidia-cutlass-dsl"
+
+  nvidia_terms_resolution_2026_12_05:
+    cuda_toolkit: >-
+      NVIDIA CUDA Toolkit EULA (developer.nvidia.com/cuda-toolkit-license): royalty-free use for
+      developing and running applications on NVIDIA GPUs. Usage here is exactly the licensed case —
+      training workloads executing inside vendor-provided containers on NVIDIA hardware. No
+      redistribution of CUDA components by this project; the runtime rides White Circle's prebuilt
+      images and HuggingFace's host drivers. RESOLVED: permissible for competition use.
+    nvidia_cutlass_dsl: >-
+      PyPI wheels declare Other/Proprietary metadata, but upstream NVIDIA/cutlass is BSD-3-Clause
+      (github.com/NVIDIA/cutlass, LICENSE.md) and the DSL wheel license grants use, reproduction
+      and modification for use with NVIDIA hardware. Usage here is indirect (kernels inside the
+      Halo image on NVIDIA GPUs), within the licensed scope. RESOLVED: permissible; attribution
+      recorded in this inventory.
+    residual_risk: >-
+      None material for the submission: no NVIDIA artifact is redistributed in the repository or
+      dataset/model artifacts; all execution happens inside third-party images under their own terms.
+    nvidia-cutlass-dsl-libs-core: "same as nvidia-cutlass-dsl"
+    nvidia-cutlass-dsl-libs-cu13: "same as nvidia-cutlass-dsl"
+
+  serving_image_resolution_2026_12_06:
+    sbom_rows: 279
+    blank_or_unknown_resolutions:
+      blinker: "MIT (PyPI classifier)"
+      cuda-toolkit: "NVIDIA proprietary runtime; use inside vendor image permitted, no project redistribution"
+      deep_ep: "MIT (DeepSeek DeepEP repository)"
+      Jinja2: "BSD-3-Clause"
+      loguru: "MIT (PyPI classifier)"
+      markdown-it-py: "MIT"
+      mdurl: "MIT"
+      mooncake-transfer-engine-cuda13: "Apache-2.0 (PyPI classifier)"
+      nvidia-cutlass-dsl family: "upstream NVIDIA CUTLASS BSD-3-Clause plus NVIDIA wheel terms; use on NVIDIA hardware only, no redistribution"
+      oss-harmony: "Apache-2.0 (oss-harmony/harmony repository)"
+      pyparsing: "MIT license expression"
+      quack-kernels: "BSD-3-Clause (Dao-AILab QuACK)"
+      runai-model-streamer family: "Apache-2.0; wheel NOTICEs document statically linked native dependencies"
+      safetensors: "Apache-2.0; wheel includes LICENSE in dist-info"
+      tokenizers: "Apache-2.0; exact v0.23.x source LICENSE checked upstream"
+      torchaudio: "BSD license per PyPI classifier/pytorch audio repository"
+      torchcodec: "BSD-3-Clause (meta-pytorch/torchcodec repository)"
+      triton: "MIT"
+    copyleft_documented:
+      serving_image_lgpl_rows: "4 LGPLv3 Python packages present in the immutable image; copyleft is acceptable to the participant and no project-derived copy of those packages is redistributed"
+    residual_risk: "System/CUDA native packages remain inventory-limited by the upstream immutable image; execution-only use inside vendor/Hugging Face infrastructure is documented and no NVIDIA artifact is redistributed by this submission."
+
+software:
+  - name: Halo
+    source: https://github.com/whitecircle/halo
+    revision: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
+    license: "Halo License: Apache-2.0 plus supplemental commercial terms"
+    commercial_use: "own-model training and deployment allowed subject to supplement"
+    obligations: "Preserve license and attribution terms; training-as-a-service threshold applies."
+  - name: PyTorch
+    source: https://github.com/pytorch/pytorch
+    version: "2.11.0+cu130"
+    license: BSD-3-Clause
+    role: training_runtime
+  - name: Transformers
+    source: https://github.com/huggingface/transformers
+    version: "5.24.1"
+    license: Apache-2.0
+    role: model_and_tokenizer
+  - name: TRL
+    source: https://github.com/huggingface/trl
+    version: "1.14.2"
+    license: Apache-2.0
+    role: supervised_finetuning
+  - name: Accelerate
+    source: https://github.com/huggingface/accelerate
+    version: "1.11.0"
+    license: Apache-2.0
+    role: training_runtime
+  - name: PEFT
+    source: https://github.com/huggingface/peft
+    version: "0.22.0"
+    license: Apache-2.0
+    role: LoRA
+  - name: Datasets
+    source: https://github.com/huggingface/datasets
+    version: "5.0.1"
+    license: Apache-2.0
+    role: dataset_loading
+  - name: Hugging Face Hub
+    source: https://github.com/huggingface/huggingface_hub
+    version: "1.33.0"
+    license: Apache-2.0
+    role: public_model_download
+    service_terms: "Hub hosting is a separate service; no hosted inference is used."
+  - name: Tokenizers
+    source: https://github.com/huggingface/tokenizers
+    version: "0.23.1"
+    license: Apache-2.0
+    role: tokenization
+    verification: "Resolved 2026-12-06: exact upstream v0.23.x LICENSE is Apache-2.0; PyPI metadata omission is a packaging-metadata limitation."
+  - name: Safetensors
+    source: https://github.com/huggingface/safetensors
+    version: "0.8.0"
+    license: Apache-2.0
+    role: model_weights_io
+    verification: "Resolved 2026-12-06: version 0.8.0 wheel carries dist-info/licenses/LICENSE; license is Apache-2.0."
+  - name: PyArrow
+    source: https://github.com/apache/arrow
+    version: "24.0.0"
+    license: Apache-2.0
+    role: dataset_loading
+  - name: NumPy
+    source: https://github.com/numpy/numpy
+    version: "2.4.6"
+    license: "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    role: training_runtime_dependency
+  - name: bitsandbytes
+    source: https://github.com/bitsandbytes-foundation/bitsandbytes
+    version: "0.49.2"
+    license: MIT
+    role: "optional; not used by the BF16 LoRA recipe"
+  - name: FlashAttention 2
+    source: https://github.com/Dao-AILab/flash-attention
+    version: "2.7.4.post1+git5231d95fe1.45164347"
+    license: BSD-3-Clause
+    role: "installed in the image; the recipe selects FlashAttention-4"
+    verification: "Resolved 2026-12-06: upstream v2.7.4.post1 LICENSE is BSD-3-Clause; the image executes the wheel but this project redistributes no FlashAttention artifact."
+  - name: Flash Linear Attention
+    source: https://github.com/fla-org/flash-linear-attention
+    version: "0.6.0"
+    license: MIT
+    role: "installed in the image; not required by this GPT-OSS SFT path"
+  - name: vLLM
+    source: https://github.com/vllm-project/vllm
+    version: "0.32.0"
+    license: Apache-2.0
+    role: local_model_serving
+    verification: "Resolved 2026-12-06: exact v0.32.0 LICENSE is Apache-2.0; immutable-image Python SBOM and blank-license resolutions are recorded in this file."
+  - name: FlashAttention-4
+    source: https://github.com/Dao-AILab/flash-attention
+    version: "4.0.0b37"
+    license: BSD-3-Clause
+    role: "GPT-OSS attention kernel in the Halo image"
+    verification: "Resolved 2026-12-06: upstream FlashAttention license is BSD-3-Clause; exact beta wheel is execution-only inside the pinned Halo image and is not redistributed."
+  - name: OpenAI Python client
+    source: https://github.com/openai/openai-python
+    version: "1.109.1"
+    license: Apache-2.0
+    role: local_endpoint_evaluation
+  - name: GPT-OSS-20B BF16
+    source: https://huggingface.co/unsloth/gpt-oss-20b-BF16
+    revision: "5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e"
+    license: Apache-2.0
+    role: model_weights
+    usage_policy: "Model card verified 2026-02: license apache-2.0, base openai/gpt-oss-20b; OpenAI usage policy still applies to deployments."
+    verification: "Resolved 2026-12-06: HfApi model_info at the pinned revision reports sha 5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e, license apache-2.0, and base_model openai/gpt-oss-20b."
+  - name: GPT-OSS Harmony chat template
+    source: "https://huggingface.co/unsloth/gpt-oss-20b-BF16/tree/5a6fe4c0c1a86147cb9dc1bb99486e61d12a3c9e"
+    path: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+    license: Apache-2.0
+    role: training_and_serving_format
+    obligations: "Preserve the upstream Unsloth/OpenAI attribution comments in the template."
+  - name: Qwen3-4B-Instruct-2507
+    source: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+    revision: "cdbee75f17c01a7cc42f958dc650907174af0554"
+    license: Apache-2.0
+    role: model_weights_actual_local_training_pivot
+    usage_policy: "Model card verified 2026-12-05 in the local HF cache: license apache-2.0, license_link present. Qwen research-use restrictions do not apply to the non-research Instruct-2507 card; confirm deployment terms before public release."
+    note: "Selected because GPT-OSS-20B cannot fit the local 12 GB RTX 5070 Ti; GPT-OSS remains the planned competition-track target on cloud hardware."
+    verification: "Card license field checked in the pinned snapshot; confirm the revision files match before any further run."
+  - name: Qwen3 chat template
+    source: "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/tree/cdbee75f17c01a7cc42f958dc650907174af0554"
+    path: chat_template.jinja
+    license: Apache-2.0
+    role: training_and_serving_format
+    note: "Shipped inside the Apache-2.0 model repository; no separate template license file."
+v2_submission:
+  data: "lessmore/data/life_capacity_v2_train_scenarios.jsonl and life_capacity_v2_sft_gptoss.jsonl are project-authored CC0-1.0; see DATA_SOURCES.yaml"
+  software_stack: "identical to the entries above; the v2 objective adds no Python dependency, package, or external service"
+  model: "local evidence run used pinned Qwen/Qwen3-4B-Instruct-2507 revision cdbee75f17c01a7cc42f958dc650907174af0554 because GPT-OSS-20B does not fit the local GPU; the ft-gpt-oss competition target is unchanged"
+non_oss_runtime:
+  - name: CUDA and NVIDIA runtime
+    license: proprietary_vendor_terms
+    commercial_use: "Subject to the selected NVIDIA container and host-driver terms."
+  - name: Hugging Face Jobs
+    license: managed_service_terms
+    use_decision: "Default cloud training/evaluation path since 2026-12-04: managed compute only, no hosted model or data processing of third-party data; all uploaded artifacts are project-authored CC0 or Apache-2.0 model weights. Outputs (trained adapters, eval results) remain project property per HF Jobs terms as compute rental; verify current terms page before public release."
+excluded_dependencies:
+  - name: SciPy
+    reason: "Not used by the new integer-credit objective; avoid relying on transitive SciPy."
+  - name: Ray
+    reason: "No GRPO/Ray job is part of the default SFT intervention."

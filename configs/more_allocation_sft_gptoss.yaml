@@ -1,0 +1,69 @@
+# SFT warm start for the more_allocation environment on GPT-OSS 20B.
+# LoRA on attention plus routed-expert projections, matching the GRPO adapter shape.
+# Target platform: one B200 (FA4 carries the live attention sinks). On Hopper, override with
+# --attn_implementation=eager --packing=false; FA2 does not carry live GPT-OSS sinks.
+# Launch from the checkout root: halo launch sft configs/more_allocation_sft_gptoss.yaml
+
+# --- Model ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: flash_attention_4
+reset_sinks: false
+moe_balancing: none
+
+# --- Dataset ---
+# Regenerate with:
+#   python3 lessmore/synthesize_sft.py --in lessmore/data/train.jsonl \
+#     --out lessmore/data/sft_gold_gptoss.jsonl --seed 17 --one-call-per-turn
+# GPT-OSS harmony renders one tool call per assistant turn, so parallel calls are serialized.
+dataset: lessmore/data/sft_gold_gptoss.jsonl
+conversation_field: prompt
+tools_field: tools
+system_prompt: null
+assistant_message_template: "<|start|>assistant"
+train_on_completions_only: true
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+merge_expert_lora_on_save: true
+
+# --- Training ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+num_train_epochs: 3.0
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 5
+seed: 17
+data_seed: 17
+bf16: true
+
+# --- Sequence length & packing ---
+max_length: 4096
+packing: true
+
+# --- Output ---
+output_dir: /outputs/more-gptoss-sft
+overwrite_output_dir: true
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data loading ---
+dataset_num_proc: 2
+dataloader_num_workers: 2

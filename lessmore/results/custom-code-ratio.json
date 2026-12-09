@@ -1,0 +1,17 @@
+{
+  "method": "participant added+deleted lines in source-ish extensions since base_commit divided by current tracked-working-tree source lines, excluding .git and .venv",
+  "extensions": [
+    ".py",
+    ".sh",
+    ".yaml",
+    ".yml",
+    ".jinja",
+    ".toml"
+  ],
+  "total_source_lines": 570073,
+  "participant_churn_lines": 9062,
+  "ratio": 0.015896209783659285,
+  "percent": 1.5896209783659285,
+  "threshold_percent": 5.0,
+  "passes": true
+}

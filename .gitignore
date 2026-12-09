@@ -114,3 +114,12 @@ keys/
 
 # Halo Competition: raw agent sessions stay out of git; the manifest says where the redacted archive goes
 /trajectories/
+
+# Halo Competition: large generated datasets are published as Hugging Face artifacts, not git objects
+lessmore/data/selfdistill-cache/
+lessmore/data/life_capacity_v2mix*_scenarios.jsonl
+lessmore/data/life_capacity_v2mix*_core_sft.jsonl
+lessmore/data/life_capacity_v2mix*_sft.jsonl
+
+lessmore/data/life_capacity_v2_sft_512.jsonl
+lessmore/data/life_capacity_v2_sft_1024.jsonl

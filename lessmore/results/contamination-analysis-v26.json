@@ -1,0 +1,88 @@
+{
+  "official_eval": {
+    "canonical_fact_overlap_count": 0,
+    "eval_rows": 72,
+    "nearest_numeric_pairs": [
+      {
+        "eval_scenario_id": "life-v2-eval-103-9",
+        "exact_numeric_fields": 123,
+        "initial_floor_exact_fields": 1,
+        "initial_floor_field_count": 32,
+        "life_effect_field_count": 160,
+        "max_abs_numeric_delta": 0.25899999999999995,
+        "nonzero_effect_exact_fields": 11,
+        "numeric_field_count": 229,
+        "scalar_exact_fields": 3,
+        "scalar_field_count": 3,
+        "train_scenario_id": "life-v2-train-8100-605"
+      },
+      {
+        "eval_scenario_id": "life-v2-eval-103-6",
+        "exact_numeric_fields": 138,
+        "initial_floor_exact_fields": 0,
+        "initial_floor_field_count": 32,
+        "life_effect_field_count": 160,
+        "max_abs_numeric_delta": 0.20500000000000002,
+        "nonzero_effect_exact_fields": 11,
+        "numeric_field_count": 229,
+        "scalar_exact_fields": 3,
+        "scalar_field_count": 3,
+        "train_scenario_id": "life-v2-train-8100-512"
+      },
+      {
+        "eval_scenario_id": "life-v2-eval-101-10",
+        "exact_numeric_fields": 137,
+        "initial_floor_exact_fields": 0,
+        "initial_floor_field_count": 32,
+        "life_effect_field_count": 160,
+        "max_abs_numeric_delta": 1.0,
+        "nonzero_effect_exact_fields": 11,
+        "numeric_field_count": 229,
+        "scalar_exact_fields": 2,
+        "scalar_field_count": 3,
+        "train_scenario_id": "life-v2-train-8100-946"
+      },
+      {
+        "eval_scenario_id": "life-v2-eval-101-20",
+        "exact_numeric_fields": 123,
+        "initial_floor_exact_fields": 0,
+        "initial_floor_field_count": 32,
+        "life_effect_field_count": 160,
+        "max_abs_numeric_delta": 2.0,
+        "nonzero_effect_exact_fields": 11,
+        "numeric_field_count": 229,
+        "scalar_exact_fields": 2,
+        "scalar_field_count": 3,
+        "train_scenario_id": "life-v2-train-8100-561"
+      },
+      {
+        "eval_scenario_id": "life-v2-eval-103-20",
+        "exact_numeric_fields": 136,
+        "initial_floor_exact_fields": 0,
+        "initial_floor_field_count": 32,
+        "life_effect_field_count": 160,
+        "max_abs_numeric_delta": 2.0,
+        "nonzero_effect_exact_fields": 10,
+        "numeric_field_count": 229,
+        "scalar_exact_fields": 2,
+        "scalar_field_count": 3,
+        "train_scenario_id": "life-v2-train-8100-926"
+      }
+    ],
+    "project_id_overlap": [],
+    "prompt_exact_overlap_count": 0,
+    "scenario_id_overlap": [],
+    "train_rows": 1024
+  },
+  "seed_split_disjointness": {
+    "official_eval": [
+      "eval:101",
+      "eval:102",
+      "eval:103"
+    ],
+    "overlap": [],
+    "training": [
+      "train:8100"
+    ]
+  }
+}

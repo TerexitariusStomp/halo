@@ -1,0 +1,61 @@
+{
+  "date_utc": "2026-12-03",
+  "model_served": "Terexitarius2/more-qwen-sft-merged",
+  "served_model_name": "eval-model",
+  "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+  "client_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "server_flags": "--dtype auto --max-model-len 8192 --gpu-memory-utilization 0.85 --enable-auto-tool-choice --tool-call-parser hermes --enable-prefix-caching",
+  "endpoint": "https://6b110f0a2568543f63ded9a7--8000.hf.jobs/v1 ( canceled )",
+  "jobs": {
+    "vllm_server": {
+      "id": "6b110f0a2568543f63ded9a7",
+      "name": "more-alloc-cert-sft-vllm",
+      "flavor": "a100-large",
+      "status": "CANCELED",
+      "running_secs_before_cancel": 652,
+      "created_at": "2026-12-03T06:41:14.549000+00:00",
+      "canceled_at": "2026-12-03T06:52:12Z"
+    },
+    "smoke_client": {
+      "id": "6b1110242568543f63dedafd",
+      "name": "more-alloc-cert-smoke",
+      "flavor": "cpu-basic",
+      "status": "COMPLETED",
+      "running_secs": 58
+    },
+    "full_battery_client": {
+      "id": "6b11107b219d723235d60956",
+      "name": "more-alloc-cert-full",
+      "flavor": "cpu-basic",
+      "status": "COMPLETED",
+      "running_secs": 238
+    },
+    "stress_client": {
+      "id": "6b111084219d723235d60958",
+      "name": "more-alloc-cert-stress",
+      "flavor": "cpu-basic",
+      "status": "COMPLETED",
+      "running_secs": 266
+    }
+  },
+  "scale": {
+    "smoke": "2 episodes, stated-vs-revealed probe, near-tie slice",
+    "full_battery": "episodes=4 per slice; 5 slices -> 20 rows per batch; 4 turn budgets + pass_k=3 + 4 invariance variants + stated-vs-revealed + 5 monotonicity ratios = 340 environment episodes",
+    "stress_slices": "seed 201, split stress, 30 independently generated scenarios for each of 5 slices = 150 environment episodes",
+    "parallelism": "certification max_workers=16; stress max_workers=12; both CPU clients overlapped on one a100-large server",
+    "sizing_rationale": "certify.py multiplies the episode argument by 85 across all probes/variants when pass_k=3. episodes=4 was the smallest scale giving 20 independent base scenario groups per probe family while keeping the theoretical runtime far below the requested 1-2 GPU-hour envelope; stress count 30 gives binomially useful slice rates without materially extending runtime."
+  },
+  "cost_estimate": {
+    "gpu_flavor": "a100-large",
+    "gpu_list_price_usd_per_hour": 2.5,
+    "gpu_seconds": 652,
+    "gpu_hours": 0.181111,
+    "gpu_cost_usd": 0.4528,
+    "cpu_basic_seconds_total": 562,
+    "cpu_cost_usd": 0.0016,
+    "estimated_total_usd": 0.4543,
+    "hard_cap_usd": 8.0,
+    "note": "HF Jobs list prices; server was canceled immediately after the final client write. Even adding scheduling/exposure overhead keeps total roughly below $0.50."
+  },
+  "final_job_state": "hf jobs ps showed no running jobs after cancellation"
+}

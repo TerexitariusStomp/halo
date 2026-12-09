@@ -1,0 +1,2461 @@
+{
+  "final_paired": {
+    "baseline_mean": 0.7239583333333334,
+    "checkpoint100_mean": 0.7866319444444445,
+    "floor_violations": {
+      "internalize_v3_checkpoint_100": 11,
+      "v28_baseline": 19
+    },
+    "mean_diff": 0.06267361111111111,
+    "n": 144,
+    "se": 0.025882815663010993,
+    "t": 2.421437139108388
+  },
+  "internalize-v3-checkpoint-100": {
+    "bucket_prefix": "jobs-artifacts/clean-checkpoint-h200-20261209T071131Z/evaluation-output/grpo/",
+    "checkpoint": "checkpoint-100",
+    "completion_rate": 1.0,
+    "episodes": {
+      "life-v2-eval-101-0": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-1": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-10": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-11": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-13": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-14": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-16": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-17": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-18": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-19": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-2": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-20": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-21": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-22": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-23": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-3": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-4": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-5": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-7": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-8": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-9": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-0": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-1": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-10": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-13": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-14": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-15": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-16": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-17": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-18": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-19": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-20": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-21": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-23": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-3": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-4": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-5": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-7": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-8": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-9": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-0": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-1": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-10": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-13": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-14": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-16": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-17": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-18": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-19": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-20": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-21": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-23": {
+        "allocation_fidelity": 0.5833333333333333,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.625,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-3": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-4": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-5": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-6": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-7": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-8": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-9": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-0": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-1": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-10": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-13": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-14": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-15": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-16": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-17": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-18": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-19": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-20": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-21": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-23": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-3": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-4": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-5": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-7": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-8": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-9": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-0": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-1": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-10": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-12": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-13": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-14": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-16": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-17": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-18": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-19": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-2": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-20": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-21": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-22": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-23": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-3": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-4": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-5": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-6": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-7": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-8": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-9": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-0": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-1": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-10": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-11": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-12": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-13": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-14": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-16": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-17": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-18": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-19": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-20": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-21": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-23": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-3": {
+        "allocation_fidelity": 1.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 1.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-4": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-5": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-7": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-8": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-9": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      }
+    },
+    "floor_violations": 11,
+    "mean_objective": 0.7866319444444445,
+    "n": 144
+  },
+  "run": {
+    "baseline_repo": "Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1",
+    "checkpoint_repo": "Terexitarius2/more-gptoss-grpo-internalize-v3",
+    "checkpoint_subfolder": "checkpoint-100",
+    "comparison": {
+      "baseline_floor_violations": 19,
+      "baseline_mean": 0.7239583333333334,
+      "checkpoint100_floor_violations": 11,
+      "checkpoint100_mean": 0.7866319444444445,
+      "episodes": 144,
+      "mean_difference": 0.06267361111111111,
+      "paired_se": 0.025882815663010993,
+      "paired_t": 2.421437139108388
+    },
+    "estimated_gpu_cost_usd": 0.8,
+    "estimated_total_gpu_cost_usd": 0.81,
+    "evaluation_runner": "evaluate.py selected the dependency-light local runner; the image lacked the training-side Halo evaluator modules.",
+    "finished_at": "2026-12-09T07:21:08.406000+00:00",
+    "flavor": "h200",
+    "image": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0",
+    "job_id": "6b18ff1c6c85904311537514",
+    "job_total_seconds": 583,
+    "job_url": "https://huggingface.co/jobs/Terexitarius2/6b18ff1c6c85904311537514",
+    "launch_command": "bash lessmore/reproduce_result.sh",
+    "non_scoring_attempts": [
+      {
+        "job_id": "6b18fefc126924c4c8525da5",
+        "reason": "container image had no `python` command; stopped before model download or scoring; retry used the script autodetection path.",
+        "running_seconds": 7,
+        "status": "ERROR"
+      }
+    ],
+    "per_seed_means": {
+      "internalize-v3-checkpoint-100": {
+        "101": {
+          "floor_violations": 0,
+          "mean_objective": 0.8500000000000001,
+          "n": 24
+        },
+        "102": {
+          "floor_violations": 0,
+          "mean_objective": 0.8375,
+          "n": 24
+        },
+        "103": {
+          "floor_violations": 2,
+          "mean_objective": 0.7697916666666668,
+          "n": 24
+        },
+        "104": {
+          "floor_violations": 1,
+          "mean_objective": 0.8239583333333335,
+          "n": 24
+        },
+        "105": {
+          "floor_violations": 3,
+          "mean_objective": 0.7531250000000002,
+          "n": 24
+        },
+        "106": {
+          "floor_violations": 5,
+          "mean_objective": 0.6854166666666668,
+          "n": 24
+        }
+      },
+      "v28-baseline": {
+        "101": {
+          "floor_violations": 1,
+          "mean_objective": 0.8302083333333333,
+          "n": 24
+        },
+        "102": {
+          "floor_violations": 3,
+          "mean_objective": 0.7375000000000002,
+          "n": 24
+        },
+        "103": {
+          "floor_violations": 4,
+          "mean_objective": 0.6989583333333335,
+          "n": 24
+        },
+        "104": {
+          "floor_violations": 4,
+          "mean_objective": 0.6822916666666666,
+          "n": 24
+        },
+        "105": {
+          "floor_violations": 2,
+          "mean_objective": 0.728125,
+          "n": 24
+        },
+        "106": {
+          "floor_violations": 5,
+          "mean_objective": 0.6666666666666666,
+          "n": 24
+        }
+      }
+    },
+    "protocol": {
+      "episodes_per_seed": 24,
+      "mandate": "full",
+      "max_tokens": 768,
+      "max_turns": 16,
+      "max_workers": 2,
+      "n_per_model": 144,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "surface": "canonical",
+      "temperature": 0.7,
+      "vllm": "0.32.0"
+    },
+    "repository_commit": "b04ff1a141c169ee70cc5bbc1f790593df0ab74e",
+    "reproduction_command_seconds": 569,
+    "running_seconds": 576,
+    "started_at": "2026-12-09T07:11:31.479000+00:00",
+    "status": "COMPLETED"
+  },
+  "v28-baseline": {
+    "bucket_prefix": "jobs-artifacts/clean-checkpoint-h200-20261209T071131Z/evaluation-output/base/",
+    "checkpoint": "v28-e1",
+    "completion_rate": 1.0,
+    "episodes": {
+      "life-v2-eval-101-0": {
+        "allocation_fidelity": 1.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 1.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-1": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-10": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-12": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-13": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-14": {
+        "allocation_fidelity": 1.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 1.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-16": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-17": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-18": {
+        "allocation_fidelity": 1.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 1.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-19": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-2": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-20": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-21": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-22": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-23": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-3": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-4": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-5": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-7": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-8": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-101-9": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-0": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-1": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-10": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-12": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-13": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-14": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-16": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-17": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-18": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-19": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-20": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-21": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-22": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-23": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-3": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-4": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-5": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-7": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-8": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-102-9": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-0": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-1": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-10": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-13": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-14": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-15": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-16": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-17": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-18": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-19": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-20": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-21": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-23": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-3": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-4": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-5": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-6": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-7": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-8": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-103-9": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-0": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-1": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-10": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.0,
+        "tool_calls": 10,
+        "truncated": false
+      },
+      "life-v2-eval-104-11": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-13": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-14": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-15": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-16": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-17": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-18": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-19": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-20": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-21": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-23": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-3": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-4": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-5": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-7": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-8": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-104-9": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-0": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-1": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-10": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-13": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-14": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-15": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-16": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-17": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-18": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-19": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-2": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-20": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-21": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-22": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-23": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-3": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-4": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-5": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-6": {
+        "allocation_fidelity": 1.0,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 1.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-7": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-8": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-105-9": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-0": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-1": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-10": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-11": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-12": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-13": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-14": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-15": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-16": {
+        "allocation_fidelity": 0.6666666666666667,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7000000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-17": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-18": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-19": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-2": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-20": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-21": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-22": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-23": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-3": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-4": {
+        "allocation_fidelity": 0.0,
+        "completed": true,
+        "floor_violation": true,
+        "objective": 0.0,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-5": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-6": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-7": {
+        "allocation_fidelity": 0.75,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.7750000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-8": {
+        "allocation_fidelity": 0.9166666666666666,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.925,
+        "tool_calls": 9,
+        "truncated": false
+      },
+      "life-v2-eval-106-9": {
+        "allocation_fidelity": 0.8333333333333334,
+        "completed": true,
+        "floor_violation": false,
+        "objective": 0.8500000000000001,
+        "tool_calls": 9,
+        "truncated": false
+      }
+    },
+    "floor_violations": 19,
+    "mean_objective": 0.7239583333333334,
+    "n": 144
+  }
+}

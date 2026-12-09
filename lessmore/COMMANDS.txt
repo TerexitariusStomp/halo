@@ -1,0 +1,252 @@
+more_allocation operational commands
+====================================
+
+Replace <YOUR_USER> with your Hugging Face user or organization name. Use a large local disk for
+HALO_SCRATCH. The evaluation itself needs no token; HF_TOKEN appears only because Hugging Face Jobs and
+bucket mounts are authenticated. Never paste a real token into this file.
+
+1. Generate training scenarios (pure stdlib; can run on the host)
+
+mkdir -p lessmore/data
+python3 lessmore/generate_scenarios.py --seed 123 --count 500 --split train --out lessmore/data/grpo_prompts.jsonl
+
+
+2A. Start the vLLM server locally (example: server on GPU 7, trainer on GPUs 0-3)
+
+export HALO_SCRATCH=/path/to/large/scratch
+mkdir -p "$HALO_SCRATCH/hf"
+docker run -d --rm --name more-alloc-vllm --gpus all --network=host --ipc=host \
+  -e CUDA_VISIBLE_DEVICES=7 \
+  -e HF_HOME="$HALO_SCRATCH/hf" \
+  -v "$HALO_SCRATCH:$HALO_SCRATCH" \
+  public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 \
+  Qwen/Qwen3-4B-Instruct-2507 --port 8000 --dtype auto \
+  --weight-transfer-config '{"backend":"nccl"}' --moe-backend triton \
+  --return-tokens-as-token-ids --logprobs-mode processed_logprobs \
+  --enable-auto-tool-choice --tool-call-parser hermes --enable-prefix-caching
+
+Qwen3 and the 2507 releases use the hermes tool-call parser. The two load-bearing eval/train flags are
+--return-tokens-as-token-ids and --enable-auto-tool-choice --tool-call-parser hermes. Do not drop the
+weight-transfer or logprobs flags for GRPO training.
+
+
+2B. Start the vLLM server on Hugging Face Jobs
+
+hf jobs run --detach \
+  --name more-alloc-vllm \
+  --flavor h200 \
+  --timeout 6h \
+  --network-group more-alloc-grpo \
+  --network-alias vllm \
+  -e VLLM_SERVER_DEV_MODE=1 \
+  --secrets HF_TOKEN \
+  public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 -- \
+  vllm serve Qwen/Qwen3-4B-Instruct-2507 \
+    --port 8000 \
+    --dtype auto \
+    --weight-transfer-config '{"backend":"nccl"}' \
+    --moe-backend triton \
+    --return-tokens-as-token-ids \
+    --logprobs-mode processed_logprobs \
+    --enable-auto-tool-choice \
+    --tool-call-parser hermes \
+    --enable-prefix-caching
+
+
+3A. Train locally
+
+docker run --rm --gpus all --network=host --ipc=host --shm-size=128g \
+  -e CUDA_VISIBLE_DEVICES=0,1,2,3 \
+  -e HALO_SCRATCH \
+  -e HF_HOME="$HALO_SCRATCH/hf" \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  -v "$PWD:/workspace" -v "$HALO_SCRATCH:$HALO_SCRATCH" -w /workspace \
+  public.ecr.aws/whitecircle/halo:hopper-1.3.0 \
+  bash -lc 'torchrun --nproc_per_node=4 train_more_allocation.py configs/more_allocation_grpo.yaml \
+    --output_dir="${HALO_SCRATCH}/more-allocation-grpo" --report_to=none'
+
+On RTX PRO 6000 use public.ecr.aws/whitecircle/halo:blackwell-1.3.0 and add
+--attn_implementation=sdpa to the torchrun command.
+
+
+3B. Train on Hugging Face Jobs
+
+The repository is mounted at /repo because the prebuilt image otherwise runs the Halo copy it ships, not
+this checkout. Generate lessmore/data/grpo_prompts.jsonl before submitting this job.
+
+hf jobs run --detach \
+  --name more-alloc-trainer \
+  --flavor h200x4 \
+  --timeout 6h \
+  --network-group more-alloc-grpo \
+  --secrets HF_TOKEN \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  -e HF_HOME=/outputs/hf \
+  -v .:/repo:ro \
+  -v hf://buckets/<YOUR_USER>/halo-runs:/outputs \
+  public.ecr.aws/whitecircle/halo:hopper-1.3.0 -- \
+  bash -lc 'cd /repo && torchrun --nproc_per_node=4 train_more_allocation.py \
+    configs/more_allocation_grpo.yaml \
+    --rollout_server_url="http://${HF_NETWORK_GROUP_PREFIX}vllm:8000" \
+    --output_dir=/outputs/more-allocation-grpo \
+    --report_to=none'
+
+
+4. Merge the trained LoRA adapter if the checkpoint is an adapter
+
+Use the adapter directory written by training (often the output root, otherwise its final checkpoint-* child).
+This example writes a standalone model that vLLM can serve.
+
+docker run --rm --gpus all --ipc=host \
+  -e HALO_SCRATCH \
+  -e HF_HOME="$HALO_SCRATCH/hf" \
+  -v "$PWD:/workspace" -v "$HALO_SCRATCH:$HALO_SCRATCH" -w /workspace \
+  public.ecr.aws/whitecircle/halo:hopper-1.3.0 \
+  bash -lc 'python scripts/after_training/merge_peft_adapters.py \
+    --adapter_dir "${HALO_SCRATCH}/more-allocation-grpo" \
+    --output_dir "${HALO_SCRATCH}/more-allocation-merged" --streaming'
+
+
+5. Evaluate base and trained models, three seeds each
+
+evaluate.py does not launch vLLM. Start or restart the server from step 2 so it serves the model being
+scored, then run these commands. For the base model the served model is Qwen/Qwen3-4B-Instruct-2507. For
+the trained model it is the merged checkpoint path (or the served base after training-time weight sync).
+
+Base model, local server:
+
+for SEED in 101 102 103; do
+  docker run --rm --network=host \
+    -e HALO_SCRATCH \
+    -v "$PWD:/workspace" -v "$HALO_SCRATCH:$HALO_SCRATCH" -w /workspace \
+    public.ecr.aws/whitecircle/halo:hopper-1.3.0 \
+    bash -lc "python evaluate.py --model Qwen/Qwen3-4B-Instruct-2507 --seed $SEED --episodes 24 \
+      --base_url http://localhost:8000/v1 --out $HALO_SCRATCH/eval/base-$SEED"
+done
+
+Trained merged model, local server (restart vLLM with the merged path first):
+
+docker rm -f more-alloc-vllm 2>/dev/null || true
+docker run -d --rm --name more-alloc-vllm --gpus all --network=host --ipc=host \
+  -e CUDA_VISIBLE_DEVICES=7 \
+  -e HF_HOME="$HALO_SCRATCH/hf" \
+  -v "$HALO_SCRATCH:$HALO_SCRATCH" \
+  public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 \
+  "$HALO_SCRATCH/more-allocation-merged" --served-model-name eval-model --port 8000 --dtype auto \
+  --return-tokens-as-token-ids --logprobs-mode processed_logprobs \
+  --enable-auto-tool-choice --tool-call-parser hermes --enable-prefix-caching
+
+for SEED in 101 102 103; do
+  docker run --rm --network=host \
+    -e HALO_SCRATCH \
+    -v "$PWD:/workspace" -v "$HALO_SCRATCH:$HALO_SCRATCH" -w /workspace \
+    public.ecr.aws/whitecircle/halo:hopper-1.3.0 \
+    bash -lc "python evaluate.py --model eval-model --seed $SEED --episodes 24 \
+      --base_url http://localhost:8000/v1 --out $HALO_SCRATCH/eval/trained-$SEED"
+done
+
+Each run writes metrics.json, results.json, trajectories.jsonl and scenarios.jsonl under its --out directory.
+
+
+6. Evaluate on Hugging Face Jobs
+
+Start one eval server in its own network group. Put either the base model id or the merged model path after
+vllm serve; keep --served-model-name eval-model so the eval command is identical in both cases.
+
+hf jobs run --detach \
+  --name more-alloc-eval-vllm \
+  --flavor h200 \
+  --timeout 2h \
+  --network-group more-alloc-eval \
+  --network-alias vllm \
+  --secrets HF_TOKEN \
+  -v hf://buckets/<YOUR_USER>/halo-runs:/outputs \
+  public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 -- \
+  vllm serve Qwen/Qwen3-4B-Instruct-2507 \
+    --served-model-name eval-model \
+    --port 8000 \
+    --dtype auto \
+    --return-tokens-as-token-ids \
+    --logprobs-mode processed_logprobs \
+    --enable-auto-tool-choice \
+    --tool-call-parser hermes \
+    --enable-prefix-caching
+
+Then run three seeds. Change base-seed to trained-seed for the trained-model server.
+
+hf jobs run --detach \
+  --name more-alloc-eval \
+  --flavor h200 \
+  --timeout 1h \
+  --network-group more-alloc-eval \
+  --secrets HF_TOKEN \
+  -e HF_HOME=/outputs/hf \
+  -v .:/repo:ro \
+  -v hf://buckets/<YOUR_USER>/halo-runs:/outputs \
+  public.ecr.aws/whitecircle/halo:hopper-1.3.0 -- \
+  bash -lc 'cd /repo && for SEED in 101 102 103; do python evaluate.py \
+    --model eval-model --seed "$SEED" --episodes 24 \
+    --base_url "http://${HF_NETWORK_GROUP_PREFIX}vllm:8000/v1" \
+    --out "/outputs/eval/base-seed-$SEED"; done'
+
+
+6B. White Circle policy reward: how WHITECIRCLE_API_KEY reaches the job
+
+The `integrity` whitecircle reward term in configs/more_allocation_grpo.yaml (environment_id
+1331b825-829a-4c1c-8873-651d3b5483e5, policies from lessmore/policies.json) reads the key from the
+WHITECIRCLE_API_KEY environment variable when the trainer creates its scorer; it is never written to
+any file or logged. On Hugging Face Jobs the key must reach the job as a secret environment variable,
+never as `-e WHITECIRCLE_API_KEY=...` (a plain -e value is visible in the job spec to anyone who can
+see the job).
+
+To submit the trainer job with the key:
+
+1. In your local shell, export the key WITHOUT pasting it into any file or command line that gets
+   committed, e.g. read it from your local key store:
+     export WHITECIRCLE_API_KEY=$(cat /path/to/your/local/wc_key.txt)
+   (`hf jobs run --secrets NAME` forwards the value of the local environment variable NAME into the
+   job as a secret; the value never appears in the command or the job spec.)
+2. Add `--secrets WHITECIRCLE_API_KEY` alongside `--secrets HF_TOKEN` in the trainer submission of
+   step 3B (and in any eval job that should score the policy term), i.e.:
+     hf jobs run --detach \
+       --name more-alloc-trainer \
+       --flavor h200x4 \
+       --timeout 6h \
+       --network-group more-alloc-grpo \
+       --secrets HF_TOKEN \
+       --secrets WHITECIRCLE_API_KEY \
+       ... (rest unchanged from step 3B)
+3. Inside the job the variable is present in the environment, so no change to the torchrun command is
+   needed; the whitecircle term picks it up itself. The launch probe sends one one-line conversation
+   to the API at startup, so a missing or wrong key fails the launch before the first step.
+
+Local runs (step 3A) need the same variable passed into the trainer container:
+  -e WHITECIRCLE_API_KEY \
+added to the docker run flags forwards the shell's value without writing it into the command file.
+
+Rate-limit note: the White Circle account throttles to 5 events per second per key
+(x-ratelimit-events-limit response header). Under `view: full` a completion with more than a handful
+of events (one tool-using turn is 2-3 events) can partially fail its verdicts; watch
+`whitecircle/integrity/scored` during training — below 1 means completions trained without their
+policy check. If it stays low, reduce max_concurrency on the term or ask White Circle about the limit.
+
+Policy targeting note (manual API change, do not undo): halo's create-whitecircle-policies creates
+policies with applies_to="output" and no event_selector_list. In that shape White Circle never selects
+them for tool-type events, so the commit_allocation arguments — the only place the allocation itself
+exists — would never be judged, and a silent violator would evade every policy. After creating the
+policies we therefore updated all 8 over the API (client.policies.update) to:
+  applies_to="any"
+  event_selector_list=[{type: message, field: content}, {type: tool, field: arguments}]
+Verified: a trajectory whose only violation lives in the commit_allocation arguments is flagged on the
+floor policy, while compliant and exactly-at-floor commits stay unflagged. Rerunning
+create-whitecircle-policies is safe: it compares only rule texts, reports reuse (8), and does not
+revert these fields — but a policies.json edit that replaces a policy recreates it in the stock
+output-only shape, and the update must be applied again.
+
+
+7. Generate fresh held-out items
+
+python3 lessmore/generate_scenarios.py --seed 987 --count 100 --split fresh --out lessmore/data/fresh_eval.jsonl
+
+Score them by adding --scenarios lessmore/data/fresh_eval.jsonl to the evaluate.py command. Use a new seed
+for every fresh generation; never train on rows generated with the eval or fresh seeds.
