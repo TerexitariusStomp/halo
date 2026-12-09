@@ -1,0 +1,20 @@
+full environment registration unavailable (ray missing); dependency-light path remains available
+full Halo eval unavailable in this image (trl missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 103,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.9999999999998965,
+  "floor_violation_rate": 0.0,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 1.0,
+  "near_oracle_allocation_rate": 1.0,
+  "tool_calls_per_episode": 6.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.9999999999998851
+}

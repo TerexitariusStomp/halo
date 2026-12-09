@@ -1,0 +1,524 @@
+TIMING phase=reproduce-start unix=1796800292
+=== downloading checkpoint-100 weights (subfolder of Terexitarius2/more-gptoss-grpo-internalize-v3) ===
+
+
+Downloading bytes:           |  0.00B
+
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B
+
+Fetching 24 files:   0%|          | 0/24 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+
+Reconstructing (incomplete total...):   0%|          |  0.00B /   172B
+
+Reconstructing (incomplete total...):   0%|          |   172B / 9.43GB
+
+Reconstructing (incomplete total...):   0%|          |   172B / 19.0GB
+
+Reconstructing (incomplete total...):   0%|          |   172B / 23.8GB
+
+Reconstructing (incomplete total...):   0%|          |   172B / 23.8GB
+
+Reconstructing (incomplete total...):   0%|          |   172B / 23.8GB
+
+Reconstructing (incomplete total...):   0%|          |   172B / 23.8GB
+
+Reconstructing (incomplete total...):   0%|          | 1.84kB / 28.6GB
+
+Reconstructing (incomplete total...):   0%|          | 1.84kB / 28.6GB
+
+Reconstructing (incomplete total...):   0%|          | 18.9kB / 33.3GB
+
+Reconstructing (incomplete total...):   0%|          | 18.9kB / 33.3GB
+
+Reconstructing (incomplete total...):   0%|          | 18.9kB / 38.1GB
+
+Downloading bytes:           | 86.3kB
+
+Reconstructing (incomplete total...):   0%|          | 16.0MB / 38.1GB
+
+Downloading bytes:           |  126MB, 68.6kB/s
+
+Downloading bytes:           |  364MB, 67.0MB/s
+
+Reconstructing (incomplete total...):   1%|          |  268MB / 38.1GB, 8.16MB/s
+
+Downloading bytes: ▏         |  674MB,  140MB/s
+
+Reconstructing (incomplete total...):   2%|▏         |  805MB / 38.1GB, 85.7MB/s
+
+Downloading bytes: ▎         | 1.08GB,  205MB/s
+
+Downloading bytes: ▎         | 1.08GB,  318MB/s
+
+Downloading bytes: ▍         | 1.48GB,  318MB/s
+
+Reconstructing (incomplete total...):   4%|▍         | 1.54GB / 38.1GB,  197MB/s
+
+Downloading bytes: ▌         | 2.07GB,  345MB/s
+
+Reconstructing (incomplete total...):   5%|▌         | 1.95GB / 38.1GB,  320MB/s
+
+Downloading bytes: ▋         | 2.72GB,  422MB/s
+
+Reconstructing (incomplete total...):   7%|▋         | 2.50GB / 38.1GB,  346MB/s
+
+Downloading bytes: ▉         | 3.42GB,  493MB/s
+
+Downloading bytes: ▉         | 3.42GB,  586MB/s
+
+Reconstructing (incomplete total...):  10%|▉         | 3.68GB / 38.1GB,  403MB/s
+
+Downloading bytes: █         | 4.01GB,  586MB/s
+
+Reconstructing (incomplete total...):  12%|█▏        | 4.45GB / 38.1GB,  589MB/s
+
+Downloading bytes: █▏        | 4.66GB,  556MB/s
+
+Reconstructing (incomplete total...):  13%|█▎        | 5.14GB / 38.1GB,  617MB/s
+
+Downloading bytes: █▍        | 5.26GB,  581MB/s
+
+Reconstructing (incomplete total...):  16%|█▌        | 6.10GB / 38.1GB,  638MB/s
+
+Downloading bytes: █▌        | 6.04GB,  555MB/s
+
+Downloading bytes: █▌        | 6.04GB,  654MB/s
+
+Reconstructing (incomplete total...):  20%|█▉        | 7.44GB / 38.1GB,  672MB/s
+
+Downloading bytes: █▊        | 6.73GB,  654MB/s
+
+Downloading bytes: ██        | 7.74GB,  666MB/s
+
+Reconstructing (incomplete total...):  23%|██▎       | 8.66GB / 38.1GB,  774MB/s
+
+Reconstructing (incomplete total...):  26%|██▌       | 9.85GB / 38.1GB,  842MB/s
+
+Downloading bytes: ██▍       | 9.25GB,  763MB/s
+
+Downloading bytes: ██▊       | 10.7GB,  981MB/s
+
+Reconstructing (incomplete total...):  30%|███       | 11.5GB / 38.1GB,  932MB/s
+
+Fetching 24 files:  21%|██        | 5/24 [00:18<01:09,  3.66s/it]
+
+Reconstructing (incomplete total...):  29%|██▉       | 12.3GB / 41.8GB, 1.08GB/s
+
+Downloading bytes: ██▉       | 12.3GB, 1.12GB/s
+
+Reconstructing (incomplete total...):  32%|███▏      | 13.2GB / 41.8GB, 1.08GB/s
+
+Downloading bytes: ███▎      | 13.9GB, 1.26GB/s
+
+Reconstructing (incomplete total...):  36%|███▌      | 14.9GB / 41.8GB, 1.26GB/s
+
+Fetching 24 files:  25%|██▌       | 6/24 [00:20<00:59,  3.32s/it]
+
+Downloading bytes: ███▊      | 15.8GB, 1.36GB/s
+
+Reconstructing (incomplete total...):  40%|███▉      | 16.7GB / 41.8GB, 1.39GB/s
+
+Reconstructing (incomplete total...):  40%|███▉      | 16.7GB / 41.8GB, 1.39GB/s
+
+Reconstructing (incomplete total...):  40%|████      | 16.8GB / 41.8GB, 1.39GB/s
+
+Reconstructing (incomplete total...):  45%|████▍     | 18.7GB / 41.8GB, 1.52GB/s
+
+Downloading bytes: ████▏     | 17.4GB, 1.51GB/s
+
+Fetching 24 files:  33%|███▎      | 8/24 [00:22<00:38,  2.41s/it]
+
+Reconstructing (incomplete total...):  47%|████▋     | 19.6GB / 41.8GB, 1.63GB/s
+
+Reconstructing (incomplete total...):  47%|████▋     | 19.9GB / 41.8GB, 1.63GB/s
+
+Reconstructing (incomplete total...):  48%|████▊     | 20.2GB / 41.8GB, 1.63GB/s
+
+Reconstructing (incomplete total...):  47%|████▋     | 20.2GB / 43.3GB, 1.63GB/s
+
+Downloading bytes: ████▍     | 19.3GB, 1.41GB/s
+
+Reconstructing (incomplete total...):  48%|████▊     | 21.0GB / 43.3GB, 1.63GB/s
+
+Downloading bytes: ████▉     | 21.2GB, 1.53GB/s
+
+Reconstructing (incomplete total...):  54%|█████▍    | 23.3GB / 43.3GB, 1.71GB/s
+
+Fetching 24 files:  50%|█████     | 12/24 [00:24<00:17,  1.43s/it]
+
+Reconstructing (incomplete total...):  56%|█████▌    | 24.3GB / 43.3GB, 1.73GB/s
+
+Reconstructing (incomplete total...):  56%|█████▌    | 24.3GB / 43.3GB, 1.73GB/s
+
+Reconstructing (incomplete total...):  59%|█████▉    | 25.7GB / 43.3GB, 1.73GB/s
+
+Downloading bytes: █████▎    | 22.9GB, 1.63GB/s
+
+Downloading bytes: █████▋    | 24.4GB, 1.36GB/s
+
+Fetching 24 files:  58%|█████▊    | 14/24 [00:27<00:14,  1.47s/it]
+
+Reconstructing (incomplete total...):  62%|██████▏   | 27.0GB / 43.3GB, 1.75GB/s
+
+Reconstructing (incomplete total...):  64%|██████▎   | 27.6GB / 43.3GB, 1.75GB/s
+
+Downloading bytes: ██████    | 26.1GB, 1.30GB/s
+
+Downloading bytes: ██████    | 26.1GB, 1.46GB/s
+
+Downloading bytes: ██████▍   | 27.7GB, 1.46GB/s
+
+Reconstructing (incomplete total...):  70%|██████▉   | 30.2GB / 43.3GB, 1.31GB/s
+
+Reconstructing (incomplete total...):  71%|███████   | 30.7GB / 43.3GB, 1.57GB/s
+
+Fetching 24 files:  67%|██████▋   | 16/24 [00:29<00:10,  1.35s/it]
+
+Reconstructing (incomplete total...):  73%|███████▎  | 31.5GB / 43.3GB, 1.57GB/s
+
+Downloading bytes: ██████▊   | 29.4GB, 1.48GB/s
+
+Reconstructing (incomplete total...):  75%|███████▌  | 32.7GB / 43.3GB, 1.57GB/s
+
+Downloading bytes: ███████▎  | 31.7GB, 1.54GB/s
+
+Reconstructing (incomplete total...):  80%|███████▉  | 34.5GB / 43.3GB, 1.66GB/s
+
+Fetching 24 files:  75%|███████▌  | 18/24 [00:32<00:07,  1.29s/it]
+
+Downloading bytes: ███████▋  | 33.5GB, 1.75GB/s
+
+Reconstructing (incomplete total...):  85%|████████▍ | 36.8GB / 43.3GB, 1.69GB/s
+
+Fetching 24 files:  79%|███████▉  | 19/24 [00:33<00:06,  1.32s/it]
+
+Reconstructing (incomplete total...):  90%|█████████ | 39.0GB / 43.3GB, 1.85GB/s
+
+Downloading bytes: ████████▏ | 35.2GB, 1.62GB/s
+
+Fetching 24 files:  83%|████████▎ | 20/24 [00:35<00:06,  1.52s/it]
+
+Reconstructing (incomplete total...):  95%|█████████▌| 41.3GB / 43.3GB, 1.88GB/s
+
+Downloading bytes: ████████▍ | 36.8GB, 1.47GB/s
+
+Fetching 24 files:  92%|█████████▏| 22/24 [00:38<00:02,  1.39s/it]
+
+Reconstructing (incomplete total...):  99%|█████████▉| 42.9GB / 43.3GB, 1.33GB/s
+
+Fetching 24 files: 100%|██████████| 24/24 [00:39<00:00,  1.11s/it]
+Fetching 24 files: 100%|██████████| 24/24 [00:39<00:00,  1.64s/it]
+
+
+Downloading bytes: ██████████| 37.9GB, 1.05GB/s
+
+Download complete: ██████████| 37.9GB, 1.05GB/s
+
+Reconstruction complete: 100%|██████████| 43.3GB / 43.3GB, 1.12GB/s
+
+Download complete: ██████████| 37.9GB, 1.05GB/s
+
+Reconstruction complete: 100%|██████████| 43.3GB / 43.3GB, 1.12GB/s  checkpoint-100 materialized at /tmp/more-ckpt100
+
+Download complete: ██████████| 37.9GB, 1.05GB/s
+
+Reconstruction complete: 100%|██████████| 43.3GB / 43.3GB, 1.12GB/s
+=== base model: Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 ===
+TIMING phase=model-start model=Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 seeds=101,102,103,104,105,106 episodes_per_seed=24 unix=1796800344
+waiting for vLLM to serve Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 (log: /tmp/more-allocation-eval/base/vllm.log)
+TIMING phase=server-ready model=Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 elapsed_seconds=135 unix=1796800479
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 101,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.8302083333333333,
+  "floor_violation_rate": 0.041666666666666664,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.125,
+  "near_oracle_allocation_rate": 0.125,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.8159722222222222
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 102,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7375000000000002,
+  "floor_violation_rate": 0.125,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7222222222222222
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 103,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.6989583333333335,
+  "floor_violation_rate": 0.16666666666666666,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.6840277777777778
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 104,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.6822916666666666,
+  "floor_violation_rate": 0.16666666666666666,
+  "invalid_commit_rate": 0.041666666666666664,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.041666666666666,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.6701388888888888
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 105,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.728125,
+  "floor_violation_rate": 0.08333333333333333,
+  "invalid_commit_rate": 0.041666666666666664,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.041666666666666664,
+  "near_oracle_allocation_rate": 0.041666666666666664,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7118055555555555
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 106,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.6666666666666666,
+  "floor_violation_rate": 0.20833333333333334,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.6527777777777778
+}
+TIMING phase=eval-complete model=Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 eval_seconds=143 total_seconds=278 unix=1796800622
+{
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "episodes": 144,
+  "mean_objective_per_seed": [
+    0.8302083333333333,
+    0.7375000000000002,
+    0.6989583333333335,
+    0.6822916666666666,
+    0.728125,
+    0.6666666666666666
+  ],
+  "mean_objective": 0.7239583333333334,
+  "exact_oracle_allocation_rate": 0.027777777777777776
+}
+=== trained model: checkpoint-100 of the internalize-v3 continuation (Terexitarius2/more-gptoss-grpo-internalize-v3) ===
+TIMING phase=model-start model=/tmp/more-ckpt100 seeds=101,102,103,104,105,106 episodes_per_seed=24 unix=1796800623
+waiting for vLLM to serve /tmp/more-ckpt100 (log: /tmp/more-allocation-eval/grpo/vllm.log)
+TIMING phase=server-ready model=/tmp/more-ckpt100 elapsed_seconds=95 unix=1796800718
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 101,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.8500000000000001,
+  "floor_violation_rate": 0.0,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.8333333333333334
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 102,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.8375,
+  "floor_violation_rate": 0.0,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.8194444444444445
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 103,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7697916666666668,
+  "floor_violation_rate": 0.08333333333333333,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7534722222222222
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 104,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.8239583333333335,
+  "floor_violation_rate": 0.041666666666666664,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.8090277777777778
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 105,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7531250000000002,
+  "floor_violation_rate": 0.125,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7395833333333334
+}
+full environment registration unavailable (halo missing); dependency-light path remains available
+full Halo eval unavailable in this image (scripts missing); using dependency-light runner
+{
+  "model": "eval-model",
+  "seed": 106,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.6854166666666668,
+  "floor_violation_rate": 0.20833333333333334,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.041666666666666664,
+  "near_oracle_allocation_rate": 0.041666666666666664,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.6736111111111112
+}
+TIMING phase=eval-complete model=/tmp/more-ckpt100 eval_seconds=142 total_seconds=237 unix=1796800860
+{
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "episodes": 144,
+  "mean_objective_per_seed": [
+    0.8500000000000001,
+    0.8375,
+    0.7697916666666668,
+    0.8239583333333335,
+    0.7531250000000002,
+    0.6854166666666668
+  ],
+  "mean_objective": 0.7866319444444446,
+  "exact_oracle_allocation_rate": 0.006944444444444444
+}
+=== paired summary: measured metrics ===
+v28-baseline: mean_objective=0.723958 floor_violations=19/144 per-seed=[0.8302, 0.7375, 0.699, 0.6823, 0.7281, 0.6667]
+checkpoint-100: mean_objective=0.786632 floor_violations=11/144 per-seed=[0.85, 0.8375, 0.7698, 0.824, 0.7531, 0.6854]
+checkpoint-100 vs v28-baseline: n=144 mean_diff=+0.062674 se=0.025883 t=2.421
+Reference artifact: lessmore/results/final_battery_n144.json
+TIMING phase=reproduce-complete total_seconds=569 unix=1796800861

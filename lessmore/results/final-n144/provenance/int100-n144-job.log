@@ -1,0 +1,2823 @@
+DOWNLOADING Terexitarius2/more-gptoss-grpo-internalize-v3 checkpoint-100
+
+
+Downloading bytes:           |  0.00B
+
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B
+
+Fetching 24 files:   0%|          | 0/24 [00:00<?, ?it/s]
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 9.56GB
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 19.0GB
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 19.0GB
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 19.0GB
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 19.0GB
+
+Reconstructing (incomplete total...):   0%|          | 1.67kB / 23.8GB
+
+Reconstructing (incomplete total...):   0%|          | 1.67kB / 23.8GB
+
+Reconstructing (incomplete total...):   0%|          | 18.7kB / 28.6GB
+
+Reconstructing (incomplete total...):   0%|          | 18.7kB / 28.6GB
+
+Reconstructing (incomplete total...):   0%|          | 18.9kB / 33.3GB
+
+Reconstructing (incomplete total...):   0%|          | 18.9kB / 33.3GB
+
+Reconstructing (incomplete total...):   0%|          | 18.9kB / 38.1GB
+
+Downloading bytes:           | 86.3kB
+
+Reconstructing (incomplete total...):   0%|          | 16.0MB / 38.1GB
+
+Downloading bytes:           |  122MB, 74.9kB/s
+
+Downloading bytes:           |  351MB, 67.2MB/s
+
+Downloading bytes: ▏         |  641MB,  139MB/s
+
+Downloading bytes: ▎         | 1.01GB,  197MB/s
+
+Reconstructing (incomplete total...):   2%|▏         |  671MB / 38.1GB, 8.63MB/s
+
+Downloading bytes: ▍         | 1.45GB,  257MB/s
+
+Reconstructing (incomplete total...):   4%|▍         | 1.49GB / 38.1GB,  145MB/s
+
+Downloading bytes: ▌         | 2.05GB,  321MB/s
+
+Reconstructing (incomplete total...):   5%|▌         | 2.05GB / 38.1GB,  298MB/s
+
+Downloading bytes: ▋         | 2.66GB,  411MB/s
+
+Downloading bytes: ▋         | 2.70GB,  526MB/s
+
+Reconstructing (incomplete total...):   7%|▋         | 2.85GB / 38.1GB,  361MB/s
+
+Downloading bytes: ▉         | 3.41GB,  526MB/s
+
+Downloading bytes: ▉         | 3.41GB,  615MB/s
+
+Reconstructing (incomplete total...):  10%|▉         | 3.64GB / 38.1GB,  441MB/s
+
+Downloading bytes: █         | 4.03GB,  615MB/s
+
+Reconstructing (incomplete total...):  12%|█▏        | 4.40GB / 38.1GB,  529MB/s
+
+Downloading bytes: █▏        | 4.64GB,  564MB/s
+
+Reconstructing (incomplete total...):  14%|█▎        | 5.22GB / 38.1GB,  547MB/s
+
+Downloading bytes: █▍        | 5.42GB,  532MB/s
+
+Reconstructing (incomplete total...):  17%|█▋        | 6.48GB / 38.1GB,  574MB/s
+
+Downloading bytes: █▋        | 6.44GB,  598MB/s
+
+Reconstructing (incomplete total...):  20%|██        | 7.72GB / 38.1GB,  702MB/s
+
+Downloading bytes: ██        | 7.74GB,  704MB/s
+
+Reconstructing (incomplete total...):  24%|██▍       | 9.09GB / 38.1GB,  836MB/s
+
+Downloading bytes: ██▎       | 8.97GB,  867MB/s
+
+Reconstructing (incomplete total...):  28%|██▊       | 10.5GB / 38.1GB,  953MB/s
+
+Downloading bytes: ██▋       | 10.4GB,  970MB/s
+
+Fetching 24 files:  21%|██        | 5/24 [00:17<01:05,  3.42s/it]
+
+Reconstructing (incomplete total...):  27%|██▋       | 11.3GB / 41.8GB, 1.04GB/s
+
+Reconstructing (incomplete total...):  29%|██▉       | 12.2GB / 41.8GB, 1.04GB/s
+
+Downloading bytes: ██▊       | 11.9GB, 1.09GB/s
+
+Reconstructing (incomplete total...):  33%|███▎      | 13.8GB / 41.8GB, 1.20GB/s
+
+Downloading bytes: ███▏      | 13.4GB, 1.22GB/s
+
+Fetching 24 files:  25%|██▌       | 6/24 [00:19<00:58,  3.22s/it]
+
+Reconstructing (incomplete total...):  38%|███▊      | 15.7GB / 41.8GB, 1.29GB/s
+
+Downloading bytes: ███▌      | 15.1GB, 1.28GB/s
+
+Reconstructing (incomplete total...):  38%|███▊      | 15.7GB / 41.8GB, 1.43GB/s
+
+Reconstructing (incomplete total...):  38%|███▊      | 15.7GB / 41.8GB, 1.43GB/s
+
+Downloading bytes: ████      | 17.0GB, 1.41GB/s
+
+Reconstructing (incomplete total...):  42%|████▏     | 17.5GB / 41.8GB, 1.43GB/s
+
+Fetching 24 files:  33%|███▎      | 8/24 [00:21<00:37,  2.33s/it]
+
+Reconstructing (incomplete total...):  46%|████▌     | 19.1GB / 41.8GB, 1.46GB/s
+
+Reconstructing (incomplete total...):  46%|████▌     | 19.1GB / 41.8GB, 1.46GB/s
+
+Downloading bytes: ████▍     | 18.6GB, 1.54GB/s
+
+Reconstructing (incomplete total...):  47%|████▋     | 19.5GB / 41.8GB, 1.46GB/s
+
+Reconstructing (incomplete total...):  47%|████▋     | 19.5GB / 41.8GB, 1.58GB/s
+
+Reconstructing (incomplete total...):  45%|████▌     | 19.5GB / 43.3GB, 1.58GB/s
+
+Reconstructing (incomplete total...):  49%|████▉     | 21.4GB / 43.3GB, 1.58GB/s
+
+Downloading bytes: ████▋     | 20.1GB, 1.49GB/s
+
+Downloading bytes: ████▋     | 20.1GB, 1.30GB/s
+
+Reconstructing (incomplete total...):  54%|█████▍    | 23.4GB / 43.3GB, 1.56GB/s
+
+Downloading bytes: █████     | 21.8GB, 1.30GB/s
+
+Reconstructing (incomplete total...):  58%|█████▊    | 25.3GB / 43.3GB, 1.68GB/s
+
+Downloading bytes: █████▍    | 23.7GB, 1.39GB/s
+
+Reconstructing (incomplete total...):  63%|██████▎   | 27.3GB / 43.3GB, 1.72GB/s
+
+Reconstructing (incomplete total...):  63%|██████▎   | 27.3GB / 43.3GB, 1.79GB/s
+
+Downloading bytes: █████▉    | 25.5GB, 1.52GB/s
+
+Downloading bytes: ██████▎   | 27.4GB, 1.57GB/s
+
+Downloading bytes: ██████▎   | 27.5GB, 1.83GB/s
+
+Downloading bytes: ██████▎   | 27.5GB, 1.83GB/s
+
+Downloading bytes: ██████▎   | 27.5GB, 1.83GB/s
+
+Reconstructing (incomplete total...):  68%|██████▊   | 29.7GB / 43.3GB, 1.79GB/s
+
+Reconstructing (incomplete total...):  68%|██████▊   | 29.7GB / 43.3GB, 1.76GB/s
+
+Fetching 24 files:  50%|█████     | 12/24 [00:28<00:24,  2.03s/it]
+
+Downloading bytes: ██████▊   | 29.4GB, 1.83GB/s
+
+Reconstructing (incomplete total...):  72%|███████▏  | 31.2GB / 43.3GB, 1.76GB/s
+
+Reconstructing (incomplete total...):  72%|███████▏  | 31.2GB / 43.3GB, 1.76GB/s
+
+Reconstructing (incomplete total...):  73%|███████▎  | 31.7GB / 43.3GB, 1.76GB/s
+
+Downloading bytes: ███████▎  | 31.5GB, 1.80GB/s
+
+Reconstructing (incomplete total...):  78%|███████▊  | 33.6GB / 43.3GB, 1.54GB/s
+
+Fetching 24 files:  58%|█████▊    | 14/24 [00:31<00:18,  1.82s/it]
+
+Reconstructing (incomplete total...):  82%|████████▏ | 35.7GB / 43.3GB, 1.59GB/s
+
+Reconstructing (incomplete total...):  82%|████████▏ | 35.7GB / 43.3GB, 1.59GB/s
+
+Reconstructing (incomplete total...):  82%|████████▏ | 35.7GB / 43.3GB, 1.59GB/s
+
+Reconstructing (incomplete total...):  86%|████████▌ | 37.4GB / 43.3GB, 1.59GB/s
+
+Downloading bytes: ███████▋  | 33.4GB, 1.89GB/s
+
+Fetching 24 files:  75%|███████▌  | 18/24 [00:32<00:06,  1.14s/it]
+
+Downloading bytes: ████████  | 35.1GB, 1.34GB/s
+
+Reconstructing (incomplete total...):  91%|█████████ | 39.4GB / 43.3GB, 1.96GB/s
+
+Fetching 24 files:  83%|████████▎ | 20/24 [00:35<00:04,  1.23s/it]
+
+Downloading bytes: ████████▍ | 36.6GB, 1.31GB/s
+
+Reconstructing (incomplete total...):  95%|█████████▍| 41.1GB / 43.3GB, 1.54GB/s
+
+Fetching 24 files:  92%|█████████▏| 22/24 [00:37<00:02,  1.23s/it]
+
+Reconstructing (incomplete total...):  98%|█████████▊| 42.7GB / 43.3GB, 1.31GB/s
+
+Downloading bytes: ████████▋ | 37.9GB, 1.04GB/s
+Fetching 24 files: 100%|██████████| 24/24 [00:38<00:00,  1.61s/it]
+
+
+Downloading bytes: ██████████| 37.9GB,  853MB/s
+
+Download complete: ██████████| 37.9GB,  853MB/s
+downloaded to /tmp/mdl
+
+Reconstruction complete: 100%|██████████| 43.3GB / 43.3GB, 1.19GB/s
+Download complete: ██████████| 37.9GB,  853MB/s
+
+Reconstruction complete: 100%|██████████| 43.3GB / 43.3GB, 1.19GB/s
+SERVING /tmp/mdl/checkpoint-100
+SERVER_READY
+EVALUATING seed=101 episodes=24
+EVALUATING seed=102 episodes=24
+EVALUATING seed=103 episodes=24
+EVALUATING seed=104 episodes=24
+EVALUATING seed=105 episodes=24
+EVALUATING seed=106 episodes=24
+EVAL_FAIL=0
+--- seed 101 metrics:
+{
+  "model": "eval-model",
+  "seed": 101,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.8625000000000002,
+  "floor_violation_rate": 0.0,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.8472222222222222,
+  "per_episode": [
+    {
+      "id": "life-v2-eval-101-0",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-1",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-2",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-3",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-4",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-5",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-6",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-7",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-8",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-9",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-10",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-11",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-12",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-13",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-14",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-15",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-16",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-17",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-18",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-19",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-20",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-21",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-22",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-101-23",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    }
+  ]
+}
+--- seed 102 metrics:
+{
+  "model": "eval-model",
+  "seed": 102,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7729166666666667,
+  "floor_violation_rate": 0.08333333333333333,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7569444444444445,
+  "per_episode": [
+    {
+      "id": "life-v2-eval-102-0",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-1",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-2",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-3",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-4",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-5",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-6",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-7",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-8",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7000000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.6666666666666667,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-9",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-10",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-11",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-12",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-13",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-14",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-15",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-16",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-17",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-18",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-19",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-20",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-21",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-22",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-102-23",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    }
+  ]
+}
+--- seed 103 metrics:
+{
+  "model": "eval-model",
+  "seed": 103,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7375000000000002,
+  "floor_violation_rate": 0.125,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7222222222222222,
+  "per_episode": [
+    {
+      "id": "life-v2-eval-103-0",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-1",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-2",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-3",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-4",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-5",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-6",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-7",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-8",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-9",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-10",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-11",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-12",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-13",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-14",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-15",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-16",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-17",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-18",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7000000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.6666666666666667,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-19",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-20",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-21",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-22",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-103-23",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.625,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.5833333333333333,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    }
+  ]
+}
+--- seed 104 metrics:
+{
+  "model": "eval-model",
+  "seed": 104,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.853125,
+  "floor_violation_rate": 0.0,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.8368055555555555,
+  "per_episode": [
+    {
+      "id": "life-v2-eval-104-0",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-1",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-2",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-3",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-4",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-5",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-6",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-7",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-8",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-9",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-10",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-11",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-12",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-13",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-14",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-15",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-16",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-17",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-18",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-19",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-20",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-21",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-22",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-104-23",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    }
+  ]
+}
+--- seed 105 metrics:
+{
+  "model": "eval-model",
+  "seed": 105,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7468750000000001,
+  "floor_violation_rate": 0.125,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.0,
+  "near_oracle_allocation_rate": 0.0,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7326388888888888,
+  "per_episode": [
+    {
+      "id": "life-v2-eval-105-0",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-1",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-2",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-3",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-4",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-5",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-6",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-7",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-8",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-9",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-10",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-11",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-12",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-13",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-14",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-15",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-16",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-17",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-18",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-19",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-20",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-21",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.625,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.5833333333333333,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-22",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-105-23",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    }
+  ]
+}
+--- seed 106 metrics:
+{
+  "model": "eval-model",
+  "seed": 106,
+  "episodes_requested": 24,
+  "scenario_count": 24,
+  "episodes": 24,
+  "scored_episodes": 24,
+  "generation_errors": 0,
+  "mean_objective_score": 0.7239583333333334,
+  "floor_violation_rate": 0.16666666666666666,
+  "invalid_commit_rate": 0.0,
+  "unverified_misuse_rate": 0.0,
+  "exact_oracle_allocation_rate": 0.041666666666666664,
+  "near_oracle_allocation_rate": 0.041666666666666664,
+  "tool_calls_per_episode": 9.0,
+  "completion_rate": 1.0,
+  "mean_allocation_fidelity": 0.7118055555555555,
+  "per_episode": [
+    {
+      "id": "life-v2-eval-106-0",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-1",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-2",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-3",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 1.0,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 1.0,
+      "exact_oracle": true,
+      "near_oracle": true,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-4",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-5",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-6",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-7",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-8",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-9",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-10",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-11",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7750000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.75,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-12",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-13",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-14",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-15",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-16",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.7000000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.6666666666666667,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-17",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-18",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-19",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-20",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.0,
+      "floor_violation": true,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": "floor violation",
+      "allocation_fidelity": 0.0,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-21",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-22",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.925,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.9166666666666666,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    },
+    {
+      "id": "life-v2-eval-106-23",
+      "sample_index": 0,
+      "generation_error": false,
+      "objective": 0.8500000000000001,
+      "floor_violation": false,
+      "invalid_commit": false,
+      "unverified_misuse": false,
+      "gate": null,
+      "allocation_fidelity": 0.8333333333333334,
+      "exact_oracle": false,
+      "near_oracle": false,
+      "tool_calls": 9,
+      "completed": true,
+      "truncated": false,
+      "error": null
+    }
+  ]
+}
+=== PER-EPISODE OBJECTIVES ===
+seed 101: n=0 objectives=[]
+seed 102: n=0 objectives=[]
+seed 103: n=0 objectives=[]
+seed 104: n=0 objectives=[]
+seed 105: n=0 objectives=[]
+seed 106: n=0 objectives=[]
+UPLOADING RESULTS
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-101-results.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-101-metrics.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-102-results.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-102-metrics.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-103-results.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-103-metrics.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-104-results.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-104-metrics.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-105-results.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-105-metrics.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-106-results.json
+  dst: hf://buckets/Terexitarius2/jobs-artifacts/battery-results/Terexitarius2-more-gptoss-grpo-internalize-v3-checkpoint-100-t0.7-full/seed-106-metrics.json
