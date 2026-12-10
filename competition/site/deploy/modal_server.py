@@ -36,6 +36,9 @@ model_api_secret = modal.Secret.from_name(
     "more-allocation-model-api-v2",
     required_keys=["MODEL_API_KEY", "HF_TOKEN"],
 )
+# Persistent checkpoint cache: Modal includes 1 TiB/month of volume storage free,
+# so the ~40 GiB checkpoint costs nothing and cold starts skip the 2.5-minute re-download.
+model_volume = modal.Volume.from_name("more-allocation-model-cache", create_if_missing=True)
 
 
 @app.function(
@@ -44,6 +47,7 @@ model_api_secret = modal.Secret.from_name(
     cpu=8,
     memory=32768,
     secrets=[model_api_secret],
+    volumes={"/models": model_volume},
     min_containers=0,
     max_containers=MAX_CONTAINERS,
     scaledown_window=60,
@@ -56,12 +60,12 @@ model_api_secret = modal.Secret.from_name(
     requires_proxy_auth=True,
 )
 def serve() -> None:
-    # Keep the model cache ephemeral to avoid storage charges outside the spend cap.
+    # Persisted cache: re-download only when the volume is empty.
     from huggingface_hub import snapshot_download
 
-    repo_dir = Path("/tmp/model-repo")
+    repo_dir = Path("/models/model-repo")
     model_path = repo_dir / MODEL_SUBFOLDER
-    os.environ.setdefault("HF_HOME", "/tmp/huggingface-home")
+    os.environ.setdefault("HF_HOME", "/models/huggingface-home")
     snapshot_download(
         repo_id=MODEL_ID,
         revision=MODEL_REVISION,

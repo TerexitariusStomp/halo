@@ -525,6 +525,22 @@ async function recordRun(env: Env, ipHash: string, entitlementId: number | null,
   ).bind(entitlementId, ipHash, entitlementId ? "paid" : "free", cost, completed ? 1 : 0).run().catch(() => {});
 }
 
+// Machine-verifiable quality proofs in-band: buyer agents can check outcomes programmatically.
+function verificationHeaders(result: any): Record<string, string> {
+  try {
+    const checks = result?.verification?.checks ?? result?.checks ?? null;
+    const passed = Array.isArray(checks) ? checks.filter((c: any) => c.passed ?? c.ok).length : null;
+    const total = Array.isArray(checks) ? checks.length : null;
+    return {
+      "x-verification-passed": passed !== null ? String(passed) : "unknown",
+      "x-verification-total": total !== null ? String(total) : "unknown",
+      "x-verification-completed": result?.completed ? "1" : "0",
+    };
+  } catch {
+    return { "x-verification-completed": "0" };
+  }
+}
+
 async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: ExecutionContext) {
   const { configured } = modelConfig(env);
   if (!configured) {
@@ -683,7 +699,9 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
 
   if (!wantsStream) {
     try {
-      return jsonResponse(await finish(), 200, headers);
+      const result = await finish();
+      const proof = verificationHeaders(result);
+      return jsonResponse(result, 200, { ...headers, ...proof });
     } catch (error) {
       const message = error instanceof Error ? error.message : "The model test failed.";
       return jsonResponse({ error: message }, 502, headers);

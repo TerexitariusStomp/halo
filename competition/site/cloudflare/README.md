@@ -92,3 +92,13 @@ still work as a fallback while migrating.
 `ESTIMATED_RUN_COST_USD` is the accrual estimate written to the ledger per run.
 Measure real cost after deployment: time a run on the GPU, multiply by the
 GPU-hour price, update the variable.
+
+## Privacy posture (audited)
+
+- The worker never writes prompt or instruction text to D1. Audit: every INSERT/UPDATE
+  statement was scanned; none reference instruction/prompt/message content. Run records
+  store only hashed IPs, timestamps, completion flags, and cost estimates.
+- Payment records store payer addresses hashed, amounts, and tx hashes only.
+- GPU containers are ephemeral: weights and any prompt data in memory vanish on scale-down
+  (60 s idle). No Modal volumes are mounted, so nothing persists across cold starts.
+- vLLM logging runs inside the container and dies with it; no log export exists.
