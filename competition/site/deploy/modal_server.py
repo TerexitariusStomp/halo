@@ -25,7 +25,7 @@ CHAT_TEMPLATE = (
 )
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
 
-app = modal.App("more-allocation-gpt-oss")
+app = modal.App(os.environ.get("MODAL_APP_NAME", "more-allocation-gpt-oss"))
 image = (
     modal.Image.from_registry(VLLM_IMAGE, add_python="3.12")
     .pip_install("modal==1.7.0", "huggingface_hub==1.4.1")
@@ -43,7 +43,7 @@ model_volume = modal.Volume.from_name("more-allocation-model-cache", create_if_m
 
 @app.function(
     image=image,
-    gpu="H100",
+    gpu=os.environ.get("MODAL_GPU", "H100"),
     cpu=8,
     memory=32768,
     secrets=[model_api_secret],
@@ -107,7 +107,7 @@ def serve() -> None:
         "--max-model-len",
         "16384",
         "--gpu-memory-utilization",
-        "0.85",
+        os.environ.get("GPU_MEM_UTIL", "0.85"),
         "--enable-auto-tool-choice",
         "--tool-parser-plugin",
         "/opt/gpt_oss_text_tool_parser.py",
