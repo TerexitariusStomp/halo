@@ -69,11 +69,18 @@ async function requestFunction<T>(method: "GET" | "POST", body?: unknown): Promi
 async function streamRun(
   body: unknown,
   onTool: (entry: { name: string; detail: string; status: "ok" | "error" }) => void,
-): Promise<TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }> {
+  payTx?: string,
+): Promise<TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean; loginRequired?: boolean }> {
   if (!runUrl) throw new Error("The demo backend is not connected to this site.");
   const response = await fetch(runUrl, {
     method: "POST",
-    headers: { ...legacyHeaders(), "content-type": "application/json", accept: "text/event-stream" },
+    headers: {
+      ...legacyHeaders(),
+      "content-type": "application/json",
+      accept: "text/event-stream",
+      ...(payTx ? { "x-payment-tx": payTx } : {}),
+    },
+    credentials: "include",
     body: JSON.stringify({ ...(body as object), stream: true }),
   });
   const contentType = response.headers.get("content-type") ?? "";
@@ -137,6 +144,8 @@ function App() {
   const [needsPayment, setNeedsPayment] = useState(false);
   const [loginRequired, setLoginRequired] = useState(false);
   const [session, setSession] = useState<{ signedIn: boolean; login?: string | null } | null>(null);
+  const [payTxInput, setPayTxInput] = useState("");
+  const [paymentInfo, setPaymentInfo] = useState<{ priceUsd: number; payTo: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -162,6 +171,12 @@ function App() {
     fetch(`${apiBase}/api/session`, { credentials: "include" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => data && setSession(data))
+      .catch(() => {});
+    fetch(`${apiBase}/.well-known/x402-services`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.pricing?.paid?.payTo) setPaymentInfo({ priceUsd: data.pricing.paid.priceUsd, payTo: data.pricing.paid.payTo });
+      })
       .catch(() => {});
   }, []);
 
@@ -219,7 +234,7 @@ function App() {
       } else {
         for (let attempt = 0; attempt < 15; attempt += 1) {
           setLiveTrace([]);
-          response = await streamRun(runBody, (entry) => setLiveTrace((current) => [...current, entry]));
+          response = await streamRun(runBody, (entry) => setLiveTrace((current) => [...current, entry]), payTxInput.trim() || undefined);
           if (!response.warming) break;
           setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
           await wait(20_000);
@@ -466,15 +481,34 @@ function App() {
                 {needsPayment && !useLegacy && (
                   <div className="offline-note" role="status">
                     <LockKeyhole size={18} />
-                    <p>
-                      <strong>Today's free run is used.</strong>{" "}
-                      Pay per run in USDC on Base — no account needed for paid runs.
-                      Agents use the x402 protocol directly: the endpoint answers 402 with payment instructions.
-                      {" "}Every payment is recorded in the public cost ledger and funds GPU time.
-                      {paymentLink && (
-                        <> <a href={paymentLink} target="_blank" rel="noreferrer">Card checkout <ExternalLink size={13} /></a></>
+                    <div>
+                      <p>
+                        <strong>Today's free run is used.</strong>{" "}
+                        {paymentInfo
+                          ? <>Send <strong>{paymentInfo.priceUsd} USDC</strong> on Base to{" "}
+                              <code style={{ wordBreak: "break-all", fontSize: "0.85em" }}>{paymentInfo.payTo}</code>
+                              {" "}from any wallet, then paste the transaction hash below. You pay your own network fee (fractions of a cent) — nothing else goes to intermediaries.</>
+                          : "Payment endpoint details are loading."}
+                      </p>
+                      {paymentInfo && (
+                        <div className="claim-row">
+                          <input
+                            type="text"
+                            value={payTxInput}
+                            onChange={(event) => setPayTxInput(event.target.value)}
+                            placeholder="0x... transaction hash"
+                            maxLength={80}
+                          />
+                          <button type="button" disabled={!payTxInput.trim().startsWith("0x") || loading}
+                            onClick={() => { setNeedsPayment(false); runModel(); }}>
+                            Verify & run
+                          </button>
+                        </div>
                       )}
-                    </p>
+                      <p style={{ marginTop: "0.5em", fontSize: "0.9em", opacity: 0.8 }}>
+                        Agents: POST /run with the X-Payment-Tx header directly. Every payment funds GPU time — see the public cost summary.
+                      </p>
+                    </div>
                   </div>
                 )}
                 {loginRequired && !useLegacy && (

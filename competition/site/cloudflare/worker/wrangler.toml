@@ -11,7 +11,7 @@ X402_FACILITATOR_URL = "https://x402.org/facilitator"
 PAY_TO_ADDRESS = "0x3dd8504ddAb74bf491D8a47a78EE38C4AeA9D174"
 SITE_ORIGIN = "https://more-allocation-demo.pages.dev"
 
-ALLOWED_ORIGINS = "http://localhost:5173"
+ALLOWED_ORIGINS = "http://localhost:5173,https://more-allocation-demo.pages.dev,https://terexitariusstomp.github.io"
 MODEL_PUBLIC_LABEL = "GPT-OSS 20B · checkpoint-100"
 ESTIMATED_RUN_COST_USD = "0.10"
 FREE_RUNS_PER_DAY = "1"

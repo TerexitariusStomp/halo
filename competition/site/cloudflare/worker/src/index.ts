@@ -22,6 +22,10 @@ export interface Env {
   TURNSTILE_SECRET?: string;
   FREE_RUNS_GLOBAL_CAP?: string;
   SITE_ORIGIN?: string;
+  RESERVE_FLOOR_USD?: string;
+  RESUME_THRESHOLD_USD?: string;
+  BASE_RPC_URL?: string;
+  GAS_HOT_PRIVATE_KEY?: string;
   DB: D1Database;
   ALLOWED_ORIGINS: string;
   MODEL_PUBLIC_LABEL?: string;
@@ -69,7 +73,8 @@ function corsHeaders(env: Env, origin: string | null) {
   const originAllowed = !origin || configured.includes(origin);
   return {
     "access-control-allow-origin": origin && originAllowed ? origin : "null",
-    "access-control-allow-headers": "authorization, content-type",
+    "access-control-allow-headers": "authorization, content-type, x-payment-tx, payment-signature",
+    "access-control-allow-credentials": "true",
     "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-max-age": "86400",
     "content-type": "application/json",
@@ -725,32 +730,36 @@ async function handleAdminCosts(env: Env, request: Request, headers: HeadersInit
 }
 
 async function checkBalances(env: Env) {
-  let creditsLow = false;
-  const notes: string[] = [];
-  if (env.HF_API_TOKEN) {
-    try {
-      const response = await fetch("https://huggingface.co/api/whoami-v2", {
-        headers: { authorization: `Bearer ${env.HF_API_TOKEN}` },
-        signal: AbortSignal.timeout(8_000),
-      });
-      notes.push(`hf-whoami:${response.status}`);
-    } catch {
-      notes.push("hf-unreachable");
-    }
-  }
-  if (env.MODAL_TOKEN_ID && env.MODAL_TOKEN_SECRET) {
-    notes.push("modal-configured");
-  }
-  const threshold = 20;
-  if (creditsLow) {
-    notes.push(`below-threshold-${threshold}`);
-  }
+  // Controller: regulate sales on revenue-vs-cost with hysteresis, track crossover.
+  const revenueRow = await env.DB.prepare("select coalesce(sum(amount_usd), 0) as total from payments")
+    .first<{ total: number }>().catch(() => null);
+  const costRow = await env.DB.prepare("select coalesce(sum(estimated_cost_usd), 0) as total from run_ledger")
+    .first<{ total: number }>().catch(() => null) ?? await env.DB.prepare("select coalesce(sum(cost_estimate_usd), 0) as total from run_ledger")
+    .first<{ total: number }>().catch(() => null);
+  const revenue = revenueRow?.total ?? 0;
+  const cost = costRow?.total ?? 0;
+  const funds = revenue - cost;
+  const floor = Number(env.RESERVE_FLOOR_USD ?? "2") || 2;
+  const resume = Number(env.RESUME_THRESHOLD_USD ?? "5") || 5;
+
+  const pausedRow = await env.DB.prepare("select value from service_state where key = 'sales_paused'")
+    .first<{ value: string }>().catch(() => null);
+  const wasPaused = pausedRow?.value === "1";
+  let paused = wasPaused;
+  if (!wasPaused && funds < floor) paused = true;
+  else if (wasPaused && funds >= resume) paused = false;
+  // Bootstrap exemption: with zero revenue ever, the service runs on sponsor credits — keep sales open
+  // until first revenue exists so growth can bootstrap (free tier is capped separately).
+  const everRevenue = await env.DB.prepare("select count(*) as n from payments").first<{ n: number }>().catch(() => null);
+  if ((everRevenue?.n ?? 0) === 0) paused = false;
+
   await env.DB.prepare(
     "insert into service_state (key, value) values ('sales_paused', ?) on conflict (key) do update set value = excluded.value",
-  ).bind(creditsLow ? "1" : "0").run().catch(() => {});
+  ).bind(paused ? "1" : "0").run().catch(() => {});
+  const crossover = cost > 0 ? revenue / cost : 0;
   await env.DB.prepare(
     "insert into service_state (key, value) values ('balance_check', ?) on conflict (key) do update set value = excluded.value",
-  ).bind(`${new Date().toISOString()} ${notes.join(" ")}`).run().catch(() => {});
+  ).bind(`${new Date().toISOString()} revenue=${revenue.toFixed(4)} cost=${cost.toFixed(4)} funds=${funds.toFixed(4)} crossover=${crossover.toFixed(3)} paused=${paused}`).run().catch(() => {});
 }
 
 export default {
@@ -833,6 +842,33 @@ export default {
       const row = await env.DB.prepare("select login, provider, account_created_at from identities where id = ?")
         .bind(identityId).first().catch(() => null);
       return jsonResponse({ signedIn: true, login: (row as any)?.login ?? null, provider: (row as any)?.provider ?? null }, 200, headers);
+    }
+    if (url.pathname === "/.well-known/x402-services" && request.method === "GET") {
+      return jsonResponse({
+        service: "more-allocation-verified-episodes",
+        description: "Verified allocation-behavior evaluation episodes of a post-trained GPT-OSS 20B checkpoint. Each run returns machine-checkable floor-verification results, not just tokens.",
+        model: { name: "more-allocation-gpt-oss-20b", base: "openai/gpt-oss-20b", checkpoint: "Terexitarius2/more-gptoss-grpo-internalize-v3 checkpoint-100" },
+        endpoints: { run: "/run", method: "POST", input: "{ instruction?: string }", output: "allocation + verification trace" },
+        pricing: {
+          free: "1 run/day with GitHub login (30+ day old account), global daily cap",
+          paid: { priceUsd: Number(env.RUN_PRICE_USD ?? "0.25") || 0.25, currency: "USDC", network: env.X402_TESTNET === "1" ? "eip155:84532" : "eip155:8453",
+                  payTo: env.PAY_TO_ADDRESS ?? null,
+                  methods: ["x402-signed-authorization", "direct-transfer with X-Payment-Tx header"] },
+        },
+        verification: "floor-check results included in every response; compare allocation field math independently",
+        privacy: "prompts are never persisted; GPU containers are ephemeral and scale to zero",
+        costTransparency: "/api/cost-summary publishes aggregate revenue vs compute cost",
+      }, 200, headers);
+    }
+    if (url.pathname === "/api/cost-summary" && request.method === "GET") {
+      const rev = await env.DB.prepare("select coalesce(sum(amount_usd),0) as t, count(*) as n from payments").first<any>().catch(() => null);
+      const ledger = await env.DB.prepare("select count(*) as n from run_ledger").first<any>().catch(() => null);
+      const chk = await env.DB.prepare("select value from service_state where key = 'balance_check'").first<any>().catch(() => null);
+      return jsonResponse({
+        paidRuns: rev?.n ?? 0, revenueUsd: rev?.t ?? 0, totalRuns: ledger?.n ?? 0,
+        controller: chk?.value ?? "no-check-yet",
+        note: "Full cost ledger available to operators; aggregate published for transparency.",
+      }, 200, headers);
     }
     if (url.pathname === "/run" && request.method === "POST") {
       return handleRun(env, request, headers, ctx);
