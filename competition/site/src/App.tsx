@@ -135,6 +135,8 @@ function App() {
   const [claimInput, setClaimInput] = useState("");
   const [runsRemaining, setRunsRemaining] = useState<number | null>(null);
   const [needsPayment, setNeedsPayment] = useState(false);
+  const [loginRequired, setLoginRequired] = useState(false);
+  const [session, setSession] = useState<{ signedIn: boolean; login?: string | null } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -153,6 +155,14 @@ function App() {
       saveClaimToken(sessionId);
       window.history.replaceState(null, "", window.location.pathname + window.location.hash);
     }
+  }, []);
+
+  useEffect(() => {
+    if (useLegacy || !apiBase) return;
+    fetch(`${apiBase}/api/session`, { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => data && setSession(data))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -195,6 +205,7 @@ function App() {
     setResult(null);
     setLiveTrace([]);
     setNeedsPayment(false);
+    setLoginRequired(false);
     try {
       const runBody = { instruction, ...(claimToken ? { claimToken } : {}) };
       let response: (TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }) | null = null;
@@ -221,6 +232,7 @@ function App() {
         throw new Error(response.error ?? "This claim token is invalid or used up.");
       }
       if (response.needsPayment) setNeedsPayment(true);
+      if ((response as { loginRequired?: boolean }).loginRequired) setLoginRequired(true);
       if (response.error) throw new Error(response.error);
       if (!response.completed || !response.allocation) {
         throw new Error("The model did not commit an allocation within the test limit. You can try again.");
@@ -243,6 +255,11 @@ function App() {
           <span>more allocation</span>
         </a>
         <nav aria-label="Main navigation">
+          {!useLegacy && apiBase && (
+            session?.signedIn
+              ? <a href={`${apiBase}/auth/logout`} onClick={(e) => { e.preventDefault(); fetch(`${apiBase}/auth/logout`, { method: "POST", credentials: "include" }).finally(() => { setSession({ signedIn: false }); }); }}>Sign out{session.login ? ` (${session.login})` : ""}</a>
+              : <a href={`${apiBase}/auth/github`}>Sign in</a>
+          )}
           <a href="#test">Try the model</a>
           <a href="#evidence">Evidence</a>
           <a href="#method">Method</a>
@@ -451,12 +468,23 @@ function App() {
                     <LockKeyhole size={18} />
                     <p>
                       <strong>Today's free run is used.</strong>{" "}
-                      {paymentLink
-                        ? "Run packs keep the GPU funded — payment goes toward sponsor compute time."
-                        : "Run pack checkout is not configured yet."}
+                      Pay per run in USDC on Base — no account needed for paid runs.
+                      Agents use the x402 protocol directly: the endpoint answers 402 with payment instructions.
+                      {" "}Every payment is recorded in the public cost ledger and funds GPU time.
                       {paymentLink && (
-                        <> <a href={paymentLink} target="_blank" rel="noreferrer">Buy a run pack <ExternalLink size={13} /></a></>
+                        <> <a href={paymentLink} target="_blank" rel="noreferrer">Card checkout <ExternalLink size={13} /></a></>
                       )}
+                    </p>
+                  </div>
+                )}
+                {loginRequired && !useLegacy && (
+                  <div className="offline-note" role="status">
+                    <LockKeyhole size={18} />
+                    <p>
+                      <strong>Sign in to use the free tier.</strong>{" "}
+                      Free runs need a verified GitHub identity (accounts at least 30 days old) so one person can't drain the GPU budget.
+                      Paid x402 runs never need a login.
+                      {" "}<a href={`${apiBase}/auth/github`}>Sign in with GitHub <ExternalLink size={13} /></a>
                     </p>
                   </div>
                 )}

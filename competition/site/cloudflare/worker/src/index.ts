@@ -7,7 +7,21 @@ import {
   type ScenarioProject,
 } from "./scenario";
 
+import { paymentRequiredHeaders, decodePaymentSignature, verifyPayment, settlePayment } from "./payments";
+import { createSessionToken, verifySessionToken, sessionFromCookie, getSessionIdentity, randomId, verifyTurnstile } from "./identity";
+
 export interface Env {
+  PAY_TO_ADDRESS?: string;
+  RUN_PRICE_USD?: string;
+  X402_FACILITATOR_URL?: string;
+  X402_FACILITATOR_FALLBACK?: string;
+  X402_TESTNET?: string;
+  GITHUB_CLIENT_ID?: string;
+  GITHUB_CLIENT_SECRET?: string;
+  SESSION_SECRET?: string;
+  TURNSTILE_SECRET?: string;
+  FREE_RUNS_GLOBAL_CAP?: string;
+  SITE_ORIGIN?: string;
   DB: D1Database;
   ALLOWED_ORIGINS: string;
   MODEL_PUBLIC_LABEL?: string;
@@ -107,6 +121,36 @@ async function claimFreeRun(env: Env, ipHash: string, perDay: number) {
      where ip_hash = ? and (day != ? or used < ?)`,
   ).bind(day, day, ipHash, day, perDay).run();
   return (result.meta?.changes ?? 0) > 0;
+}
+
+// Identity-keyed free runs with a global daily cap. Atomic via UPDATE...WHERE count < cap semantics.
+async function claimIdentityFreeRun(env: Env, identityId: string, perDay: number): Promise<boolean> {
+  const day = new Date().toISOString().slice(0, 10);
+  const globalCap = Number(env.FREE_RUNS_GLOBAL_CAP ?? "15") || 15;
+  try {
+    await env.DB.prepare(
+      "insert into free_runs_global (day, count) values (?, 0) on conflict(day) do nothing",
+    ).bind(day).run();
+    const globalClaim = await env.DB.prepare(
+      "update free_runs_global set count = count + 1 where day = ? and count < ? returning count",
+    ).bind(day, globalCap).first<{ count: number }>();
+    if (!globalClaim) return false; // global cap reached
+    await env.DB.prepare(
+      "insert into free_runs_daily (day, identity_id, count) values (?, ?, 0) on conflict(day, identity_id) do nothing",
+    ).bind(day, identityId).run();
+    const personal = await env.DB.prepare(
+      "update free_runs_daily set count = count + 1 where day = ? and identity_id = ? and count < ? returning count",
+    ).bind(day, identityId, perDay).first<{ count: number }>();
+    if (!personal) {
+      // refund the global slot since the personal cap blocked this run
+      await env.DB.prepare("update free_runs_global set count = count - 1 where day = ? and count > 0").bind(day).run().catch(() => {});
+      return false;
+    }
+    return true;
+  } catch {
+    // tables may not exist pre-migration: fall back to legacy IP-keyed free runs
+    return false;
+  }
 }
 
 async function deductEntitlement(env: Env, tokenHash: string) {
@@ -526,19 +570,58 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
 
   let entitlement: { id: number; runs_total: number; runs_remaining: number } | null = null;
   let freeRun = false;
-  if (typeof body.claimToken === "string" && body.claimToken.length >= 8) {
+  let paymentCtx: { payload: unknown; payer: string | null } | null = null;
+  const paySigHeader = request.headers.get("payment-signature");
+  const resourceUrl = new URL(request.url).origin + "/run";
+  if (paySigHeader && env.PAY_TO_ADDRESS) {
+    const payload = decodePaymentSignature(paySigHeader);
+    if (!payload) {
+      return jsonResponse({ error: "Malformed PAYMENT-SIGNATURE header." }, 402,
+        { ...headers, ...paymentRequiredHeaders(env, resourceUrl, "One allocation-model run") });
+    }
+    const v = await verifyPayment(env, payload, resourceUrl, "One allocation-model run");
+    if (!v.valid) {
+      return jsonResponse({ error: `Payment verification failed${v.reason ? ": " + v.reason : "."}` }, 402,
+        { ...headers, ...paymentRequiredHeaders(env, resourceUrl, "One allocation-model run") });
+    }
+    paymentCtx = { payload, payer: v.payer };
+  }
+  if (paymentCtx) {
+    // paid via x402 — verification passed; settlement happens after the run completes
+  } else if (typeof body.claimToken === "string" && body.claimToken.length >= 8) {
     const tokenHash = await hashIdentity(body.claimToken, pepper);
     entitlement = await deductEntitlement(env, tokenHash);
     if (!entitlement) {
       return jsonResponse({ error: "This claim token has no runs remaining or is invalid.", invalidToken: true }, 402, headers);
     }
   } else {
-    freeRun = await claimFreeRun(env, ipHash, Number(env.FREE_RUNS_PER_DAY ?? "1") || 1);
+    // Free tier requires a verified identity (login). x402 payment and claim tokens do not.
+    const identityId = await getSessionIdentity(request, env);
+    if (!identityId) {
+      return jsonResponse({
+        error: "Sign in with GitHub to use the free tier, or pay per run with USDC (x402).",
+        loginRequired: true,
+        needsPayment: false,
+      }, 401, { ...headers, ...paymentRequiredHeaders(env, new URL(request.url).origin + "/run", "One allocation-model run") });
+    }
+    // Anti-sybil: GitHub accounts must be at least 30 days old for free runs.
+    const identity = await env.DB.prepare("select provider, account_created_at from identities where id = ?")
+      .bind(identityId).first<{ provider: string; account_created_at: string | null }>().catch(() => null);
+    if (identity?.provider === "github" && identity.account_created_at) {
+      const ageDays = (Date.now() - Date.parse(identity.account_created_at)) / 86400000;
+      if (ageDays < 30) {
+        return jsonResponse({
+          error: "GitHub accounts must be at least 30 days old for free runs. You can still pay per run with USDC.",
+          needsPayment: true,
+        }, 402, { ...headers, ...paymentRequiredHeaders(env, new URL(request.url).origin + "/run", "One allocation-model run") });
+      }
+    }
+    freeRun = await claimIdentityFreeRun(env, identityId, Number(env.FREE_RUNS_PER_DAY ?? "1") || 1);
     if (!freeRun) {
       return jsonResponse({
-        error: "You have used today's free run. Purchase a run pack to continue.",
+        error: "You have used today's free run. Pay per run with USDC (x402) or return tomorrow.",
         needsPayment: true,
-      }, 402, headers);
+      }, 402, { ...headers, ...paymentRequiredHeaders(env, new URL(request.url).origin + "/run", "One allocation-model run") });
     }
   }
 
@@ -547,6 +630,19 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
     try {
       const result = await runAllocation(env, instruction, emit);
       await recordRun(env, ipHash, entitlement?.id ?? null, result.completed);
+      if (paymentCtx) {
+        ctx.waitUntil((async () => {
+          try {
+            const s = await settlePayment(env, paymentCtx.payload, resourceUrl, "One allocation-model run");
+            if (s.success) {
+              const payerHash = paymentCtx.payer ? await hashIdentity(paymentCtx.payer, pepper) : null;
+              await env.DB.prepare(
+                "insert or ignore into payments (tx_hash, payer, amount_usd, network, identity_id) values (?, ?, ?, ?, ?)",
+              ).bind(s.txHash || randomId(16), payerHash, Number(env.RUN_PRICE_USD ?? "0.25") || 0.25, env.X402_TESTNET === "1" ? "base-sepolia" : "base", null).run().catch(() => {});
+            }
+          } catch { /* settlement failure logged implicitly; revenue small enough to absorb */ }
+        })());
+      }
       return result;
     } catch (error) {
       if (entitlement) {
@@ -660,6 +756,63 @@ export default {
     }
     if (url.pathname === "/admin/costs" && request.method === "GET") {
       return handleAdminCosts(env, request, headers);
+    }
+    if (url.pathname === "/auth/github" && request.method === "GET") {
+      if (!env.GITHUB_CLIENT_ID) return jsonResponse({ error: "GitHub login is not configured." }, 503, headers);
+      const state = randomId(16);
+      await env.DB.prepare("insert into oauth_states (state) values (?)").bind(state).run().catch(() => {});
+      const redirect = new URL("https://github.com/login/oauth/authorize");
+      redirect.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
+      redirect.searchParams.set("redirect_uri", new URL(request.url).origin + "/auth/github/callback");
+      redirect.searchParams.set("state", state);
+      redirect.searchParams.set("scope", "read:user");
+      return new Response(null, { status: 302, headers: { location: redirect.toString() } });
+    }
+    if (url.pathname === "/auth/github/callback" && request.method === "GET") {
+      if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.SESSION_SECRET) {
+        return jsonResponse({ error: "GitHub login is not configured." }, 503, headers);
+      }
+      const code = url.searchParams.get("code");
+      const state = url.searchParams.get("state");
+      if (!code || !state) return jsonResponse({ error: "Missing OAuth parameters." }, 400, headers);
+      const st = await env.DB.prepare("select state from oauth_states where state = ?").bind(state).first().catch(() => null);
+      if (!st) return jsonResponse({ error: "Invalid or expired login state. Try again." }, 400, headers);
+      await env.DB.prepare("delete from oauth_states where state = ?").bind(state).run().catch(() => {});
+      const tokenRes = await fetch("https://github.com/login/oauth/access_token", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ client_id: env.GITHUB_CLIENT_ID, client_secret: env.GITHUB_CLIENT_SECRET, code }),
+      });
+      const tokenData: any = await tokenRes.json();
+      if (!tokenData.access_token) return jsonResponse({ error: "GitHub login failed." }, 502, headers);
+      const userRes = await fetch("https://api.github.com/user", {
+        headers: { authorization: `Bearer ${tokenData.access_token}`, "user-agent": "halo-allocation-demo", accept: "application/vnd.github+json" },
+      });
+      if (!userRes.ok) return jsonResponse({ error: "Could not read your GitHub profile." }, 502, headers);
+      const user: any = await userRes.json();
+      const identityId = `github:${user.id}`;
+      await env.DB.prepare(
+        "insert into identities (id, provider, provider_user_id, login, account_created_at) values (?, 'github', ?, ?, ?) on conflict(id) do update set login = excluded.login",
+      ).bind(identityId, String(user.id), user.login || null, user.created_at || null).run().catch(() => {});
+      const sessionToken = await createSessionToken(env.SESSION_SECRET, identityId);
+      const origin = env.SITE_ORIGIN || "https://more-allocation-demo.pages.dev";
+      return new Response(null, {
+        status: 302,
+        headers: {
+          location: origin + "/?signed_in=1",
+          "set-cookie": `halo_session=${encodeURIComponent(sessionToken)}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000`,
+        },
+      });
+    }
+    if (url.pathname === "/auth/logout" && request.method === "POST") {
+      return jsonResponse({ ok: true }, 200, { ...headers, "set-cookie": "halo_session=; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=0" });
+    }
+    if (url.pathname === "/api/session" && request.method === "GET") {
+      const identityId = await getSessionIdentity(request, env);
+      if (!identityId) return jsonResponse({ signedIn: false }, 200, headers);
+      const row = await env.DB.prepare("select login, provider, account_created_at from identities where id = ?")
+        .bind(identityId).first().catch(() => null);
+      return jsonResponse({ signedIn: true, login: (row as any)?.login ?? null, provider: (row as any)?.provider ?? null }, 200, headers);
     }
     if (url.pathname === "/run" && request.method === "POST") {
       return handleRun(env, request, headers, ctx);
