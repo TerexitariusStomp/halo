@@ -61,3 +61,43 @@ D1 for rate limiting, entitlements and the cost ledger. The Worker adds SSE
 streaming of tool progress, a free daily run per visitor, paid run packs via
 Stripe Payment Links, and automatic sales pausing when GPU credits run out.
 Setup and operations are documented in [cloudflare/README.md](cloudflare/README.md).
+
+## Modal serving — verified live (Dec 9)
+
+The Modal deployment is live and verified end-to-end on one H100:
+
+- Endpoint: `https://terexmaps--more-allocation-gpt-oss-serve.us-east.modal.run`
+  (proxy-auth protected; OpenAI routes under `/v1`).
+- Cold start: ~2.5 min model download (ephemeral cache, 39 GiB per cold start)
+  plus ~1.5 min weight load and CUDA graph capture. Scales to zero after 60 s
+  idle. Max one container.
+- Verified: `/v1/models` HTTP 200, and a real chat completion returned
+  "The model endpoint is ready." with normal output under the Halo chat template.
+- Modal spend limit is set to **$0** out-of-pocket; the workspace had $230 in
+  credits at deploy time. Note: Modal volume storage charges can accrue even at
+  a zero spend limit, which is why the model cache is ephemeral.
+- Credentials live outside the repo, mode 600, in `~/.config/halo-demo/`:
+  `modal-model.json` (MODEL_API_KEY, HF_TOKEN) and `modal-proxy.json`
+  (MODAL_PROXY_TOKEN_ID/SECRET). The Modal secret `more-allocation-model-api-v2`
+  mirrors the model file.
+
+### Final wiring (manual step remaining)
+
+The live GitHub Pages demo still points at Supabase. To repoint it at Modal,
+set the Edge Function secrets (requires a Supabase access token, which was not
+available in the deploy environment):
+
+```
+supabase secrets set \
+  MODEL_BASE_URL=https://terexmaps--more-allocation-gpt-oss-serve.us-east.modal.run/v1 \
+  MODEL_API_KEY=<from ~/.config/halo-demo/modal-model.json> \
+  MODEL_NAME=more-allocation-gpt-oss-20b \
+  MODAL_PROXY_TOKEN_ID=<from ~/.config/halo-demo/modal-proxy.json> \
+  MODAL_PROXY_TOKEN_SECRET=<from ~/.config/halo-demo/modal-proxy.json> \
+  --project-ref <project-ref>
+```
+
+Cold-start caveat for the Supabase adapter: it treats only HTTP 503 as
+"warming". Modal holds requests during container start, so the first visitor
+run may hit the adapter's probe timeout rather than the warming path; the
+Cloudflare Worker migration (the target architecture) needs the same check.

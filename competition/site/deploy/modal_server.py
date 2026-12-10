@@ -11,28 +11,30 @@ MODEL_REVISION = "15d4ba0a54df5296264f7d093b7deec7e5d58aa3"
 MODEL_SUBFOLDER = "checkpoint-100"
 SERVED_MODEL = "more-allocation-gpt-oss-20b"
 VLLM_PORT = 8000
-MAX_CONTAINERS = int(os.environ.get("HALO_DEMO_MAX_CONTAINERS", "4"))
+MAX_CONTAINERS = int(os.environ.get("HALO_DEMO_MAX_CONTAINERS", "1"))
 if not 1 <= MAX_CONTAINERS <= 4:
     raise ValueError("HALO_DEMO_MAX_CONTAINERS must be between 1 and 4.")
 
-HALO_ROOT = Path(__file__).resolve().parents[3]
-CHAT_TEMPLATE = HALO_ROOT / "jinja-templates/gpt-oss/gpt-oss-harmony.jinja"
+parents = Path(__file__).resolve().parents
+candidate_root = parents[3] if len(parents) > 3 else None
+local_template = candidate_root / "jinja-templates/gpt-oss/gpt-oss-harmony.jinja" if candidate_root else None
+CHAT_TEMPLATE = (
+    local_template
+    if local_template and local_template.is_file()
+    else Path("/opt/halo/gpt-oss-harmony.jinja")
+)
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
 
 app = modal.App("more-allocation-gpt-oss")
-model_cache = modal.Volume.from_name(
-    "more-allocation-model-cache",
-    create_if_missing=True,
-    version=2,
-)
 image = (
-    modal.Image.from_registry(VLLM_IMAGE)
+    modal.Image.from_registry(VLLM_IMAGE, add_python="3.12")
+    .pip_install("modal==1.7.0", "huggingface_hub==1.4.1")
     .entrypoint([])
     .add_local_file(str(CHAT_TEMPLATE), "/opt/halo/gpt-oss-harmony.jinja")
 )
 model_api_secret = modal.Secret.from_name(
-    "more-allocation-model-api",
-    required_keys=["MODEL_API_KEY"],
+    "more-allocation-model-api-v2",
+    required_keys=["MODEL_API_KEY", "HF_TOKEN"],
 )
 
 
@@ -41,7 +43,6 @@ model_api_secret = modal.Secret.from_name(
     gpu="H100",
     cpu=8,
     memory=32768,
-    volumes={"/cache": model_cache},
     secrets=[model_api_secret],
     min_containers=0,
     max_containers=MAX_CONTAINERS,
@@ -55,11 +56,12 @@ model_api_secret = modal.Secret.from_name(
     requires_proxy_auth=True,
 )
 def serve() -> None:
+    # Keep the model cache ephemeral to avoid storage charges outside the spend cap.
     from huggingface_hub import snapshot_download
 
-    os.environ.setdefault("HF_HOME", "/cache/huggingface-home")
-    repo_dir = Path("/cache/model-repo")
+    repo_dir = Path("/tmp/model-repo")
     model_path = repo_dir / MODEL_SUBFOLDER
+    os.environ.setdefault("HF_HOME", "/tmp/huggingface-home")
     snapshot_download(
         repo_id=MODEL_ID,
         revision=MODEL_REVISION,
@@ -72,6 +74,7 @@ def serve() -> None:
             f"{MODEL_SUBFOLDER}/tokenizer_config.json",
         ],
         local_dir=str(repo_dir),
+        token=os.environ["HF_TOKEN"],
     )
 
     index_path = model_path / "model.safetensors.index.json"
@@ -83,8 +86,6 @@ def serve() -> None:
     )
     if missing:
         raise RuntimeError(f"Model cache is missing checkpoint shards: {missing}")
-    model_cache.commit()
-
     command = [
         "vllm",
         "serve",
