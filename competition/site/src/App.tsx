@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { usePrivy } from "@privy-io/react-auth";
 import {
   ArrowDownRight,
   Check,
@@ -132,6 +133,7 @@ function formatNumber(value: number) {
 }
 
 function App() {
+  const { login, logout, authenticated, user, getAccessToken } = usePrivy();
   const [endpointStatus, setEndpointStatus] = useState<EndpointStatus | null>(null);
   const [instruction, setInstruction] = useState("");
   const [loading, setLoading] = useState(false);
@@ -165,6 +167,24 @@ function App() {
       window.history.replaceState(null, "", window.location.pathname + window.location.hash);
     }
   }, []);
+
+  useEffect(() => {
+    if (!authenticated || useLegacy || !apiBase) return;
+    (async () => {
+      try {
+        const token = await getAccessToken();
+        if (!token) return;
+        await fetch(`${apiBase}/auth/privy`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ token }),
+        });
+        const r = await fetch(`${apiBase}/api/session`, { credentials: "include" });
+        if (r.ok) setSession(await r.json());
+      } catch { /* session exchange best-effort */ }
+    })();
+  }, [authenticated]);
 
   useEffect(() => {
     if (useLegacy || !apiBase) return;
@@ -271,9 +291,9 @@ function App() {
         </a>
         <nav aria-label="Main navigation">
           {!useLegacy && apiBase && (
-            session?.signedIn
-              ? <a href={`${apiBase}/auth/logout`} onClick={(e) => { e.preventDefault(); fetch(`${apiBase}/auth/logout`, { method: "POST", credentials: "include" }).finally(() => { setSession({ signedIn: false }); }); }}>Sign out{session.login ? ` (${session.login})` : ""}</a>
-              : <a href={`${apiBase}/auth/github`}>Sign in</a>
+            authenticated
+              ? <a href="#signout" onClick={(e) => { e.preventDefault(); logout(); fetch(`${apiBase}/auth/logout`, { method: "POST", credentials: "include" }).finally(() => setSession({ signedIn: false })); }}>Sign out{user?.email?.address ? ` (${user.email.address})` : ""}</a>
+              : <a href="#signin" onClick={(e) => { e.preventDefault(); login(); }}>Sign in</a>
           )}
           <a href="#test">Try the model</a>
           <a href="#evidence">Evidence</a>
@@ -516,9 +536,8 @@ function App() {
                     <LockKeyhole size={18} />
                     <p>
                       <strong>Sign in to use the free tier.</strong>{" "}
-                      Free runs need a verified GitHub identity (accounts at least 30 days old) so one person can't drain the GPU budget.
-                      Paid x402 runs never need a login.
-                      {" "}<a href={`${apiBase}/auth/github`}>Sign in with GitHub <ExternalLink size={13} /></a>
+                      Free runs need a verified sign-in so one person can't drain the GPU budget. Paid runs never need a login.
+                      {" "}<a href="#signin" onClick={(e) => { e.preventDefault(); login(); }}>Sign in</a>
                     </p>
                   </div>
                 )}

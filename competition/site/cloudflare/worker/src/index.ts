@@ -9,6 +9,7 @@ import {
 
 import { paymentRequiredHeaders, decodePaymentSignature, verifyPayment, settlePayment, verifyDirectTransfer } from "./payments";
 import { createSessionToken, verifySessionToken, sessionFromCookie, getSessionIdentity, randomId, verifyTurnstile } from "./identity";
+import { verifyPrivyToken } from "./privy";
 
 export interface Env {
   PAY_TO_ADDRESS?: string;
@@ -26,6 +27,8 @@ export interface Env {
   RESUME_THRESHOLD_USD?: string;
   BASE_RPC_URL?: string;
   GAS_HOT_PRIVATE_KEY?: string;
+  PRIVY_APP_ID?: string;
+  PRIVY_APP_SECRET?: string;
   DB: D1Database;
   ALLOWED_ORIGINS: string;
   MODEL_PUBLIC_LABEL?: string;
@@ -835,6 +838,20 @@ export default {
     }
     if (url.pathname === "/auth/logout" && request.method === "POST") {
       return jsonResponse({ ok: true }, 200, { ...headers, "set-cookie": "halo_session=; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=0" });
+    }
+    if (url.pathname === "/auth/privy" && request.method === "POST") {
+      if (!env.SESSION_SECRET) return jsonResponse({ error: "Sessions not configured." }, 503, headers);
+      let body: any = {};
+      try { body = await request.json(); } catch { return jsonResponse({ error: "JSON body required." }, 400, headers); }
+      const verified = typeof body.token === "string" ? await verifyPrivyToken(env, body.token) : null;
+      if (!verified) return jsonResponse({ error: "Invalid or expired Privy token." }, 401, headers);
+      const identityId = `privy:${verified.userId}`;
+      // Store with account_created_at=null; the 30-day rule applies only to github provider rows.
+      await env.DB.prepare(
+        "insert into identities (id, provider, provider_user_id, login, account_created_at) values (?, 'privy', ?, ?, null) on conflict(id) do update set login = excluded.login",
+      ).bind(identityId, verified.userId, verified.email ?? verified.userId.slice(0, 18)).run().catch(() => {});
+      const sessionToken = await createSessionToken(env.SESSION_SECRET, identityId);
+      return jsonResponse({ ok: true }, 200, { ...headers, "set-cookie": `halo_session=${encodeURIComponent(sessionToken)}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=2592000` });
     }
     if (url.pathname === "/api/session" && request.method === "GET") {
       const identityId = await getSessionIdentity(request, env);
