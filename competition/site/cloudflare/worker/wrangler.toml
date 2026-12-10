@@ -1,4 +1,5 @@
 name = "more-allocation-demo"
+account_id = "f6aff821e92502a4c148dfdcbc082a14"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
@@ -12,7 +13,7 @@ PACK_RUNS = "10"
 [[d1_databases]]
 binding = "DB"
 database_name = "more-allocation-demo"
-database_id = "REPLACE_AFTER_D1_CREATE"
+database_id = "79b900da-653f-4ca0-b5b8-ac74b00ff158"
 migrations_dir = "migrations"
 
 # Secrets (set with `wrangler secret put`, never in this file):

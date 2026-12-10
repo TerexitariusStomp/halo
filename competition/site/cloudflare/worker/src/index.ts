@@ -512,7 +512,12 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
     );
   }
   if (probeStatus !== 200) {
-    return jsonResponse({ error: "The model endpoint is not ready. Check its deployment status." }, 502, headers);
+    // Modal holds connections during cold start, so a probe timeout also means warming.
+    return jsonResponse(
+      { error: "The model endpoint is warming up after inactivity. The site will retry automatically.", warming: true },
+      503,
+      { ...headers, "retry-after": "30" },
+    );
   }
 
   if (!await reserveWindowHit(env, ipHash, 30)) {
