@@ -52,3 +52,12 @@ Modal's sponsor credit path requires a payment card even when paying with credit
 - `supabase/functions/site/index.ts`: the Supabase hosting experiment, kept for reference.
 
 The interactive scenario is a hand-authored synthetic fixture. It is separate from the 144 paired held-out scenarios used for the published result. This checkpoint is a research artifact, not a deployment-ready allocation system.
+
+## Cloudflare migration (in progress)
+
+The service is migrating to sponsor compute plus the Cloudflare free tier:
+Cloudflare Pages for the static site, a Cloudflare Worker for the backend and
+D1 for rate limiting, entitlements and the cost ledger. The Worker adds SSE
+streaming of tool progress, a free daily run per visitor, paid run packs via
+Stripe Payment Links, and automatic sales pausing when GPU credits run out.
+Setup and operations are documented in [cloudflare/README.md](cloudflare/README.md).

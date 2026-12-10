@@ -1,0 +1,10 @@
+{
+  "name": "more-allocation-demo-worker",
+  "private": true,
+  "version": "0.1.0",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251209.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.45.0"
+  }
+}

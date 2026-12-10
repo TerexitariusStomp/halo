@@ -1,0 +1,25 @@
+name = "more-allocation-demo"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "http://localhost:5173"
+MODEL_PUBLIC_LABEL = "GPT-OSS 20B · checkpoint-100"
+ESTIMATED_RUN_COST_USD = "0.10"
+FREE_RUNS_PER_DAY = "1"
+PACK_RUNS = "10"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "more-allocation-demo"
+database_id = "REPLACE_AFTER_D1_CREATE"
+migrations_dir = "migrations"
+
+# Secrets (set with `wrangler secret put`, never in this file):
+# MODEL_BASE_URL, MODEL_API_KEY, MODEL_NAME,
+# MODAL_PROXY_TOKEN_ID, MODAL_PROXY_TOKEN_SECRET (both or neither),
+# RATE_LIMIT_PEPPER, STRIPE_WEBHOOK_SECRET, ADMIN_TOKEN,
+# HF_API_TOKEN (credit-balance cron), MODAL_TOKEN_ID, MODAL_TOKEN_SECRET (cron)
+
+[triggers]
+crons = ["*/30 * * * *"]

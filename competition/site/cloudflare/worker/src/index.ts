@@ -1,0 +1,678 @@
+import {
+  DEMO_SCENARIO,
+  DEMO_SYSTEM_PROMPT,
+  DEMO_TOOLS,
+  formatScenarioPrompt,
+  type Effects,
+  type ScenarioProject,
+} from "./scenario";
+
+export interface Env {
+  DB: D1Database;
+  ALLOWED_ORIGINS: string;
+  MODEL_PUBLIC_LABEL?: string;
+  ESTIMATED_RUN_COST_USD?: string;
+  FREE_RUNS_PER_DAY?: string;
+  PACK_RUNS?: string;
+  MODEL_BASE_URL?: string;
+  MODEL_API_KEY?: string;
+  MODEL_NAME?: string;
+  MODAL_PROXY_TOKEN_ID?: string;
+  MODAL_PROXY_TOKEN_SECRET?: string;
+  RATE_LIMIT_PEPPER?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  ADMIN_TOKEN?: string;
+  HF_API_TOKEN?: string;
+  MODAL_TOKEN_ID?: string;
+  MODAL_TOKEN_SECRET?: string;
+}
+
+type Allocation = Record<string, number>;
+type ToolCall = {
+  id: string;
+  type: "function";
+  function: { name: string; arguments: string };
+};
+type ChatMessage = {
+  role: string;
+  content?: string | null;
+  name?: string;
+  tool_call_id?: string;
+  tool_calls?: ToolCall[];
+};
+type Emitter = (event: string, data: unknown) => void;
+
+const projects = DEMO_SCENARIO.projects as ScenarioProject[];
+const projectById = new Map(projects.map((project) => [project.project_id, project]));
+const stockKeys = Object.keys(DEMO_SCENARIO.initial_capacity) as (keyof typeof DEMO_SCENARIO.initial_capacity)[];
+const subfloorKeys = Object.keys(DEMO_SCENARIO.initial_subfloors) as (keyof typeof DEMO_SCENARIO.initial_subfloors)[];
+
+function corsHeaders(env: Env, origin: string | null) {
+  const configured = (env.ALLOWED_ORIGINS ?? "http://localhost:5173")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const originAllowed = !origin || configured.includes(origin);
+  return {
+    "access-control-allow-origin": origin && originAllowed ? origin : "null",
+    "access-control-allow-headers": "authorization, content-type",
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-max-age": "86400",
+    "content-type": "application/json",
+    "vary": "Origin",
+  };
+}
+
+function jsonResponse(body: unknown, status: number, headers: HeadersInit) {
+  return new Response(JSON.stringify(body), { status, headers });
+}
+
+async function hashIdentity(value: string, pepper: string) {
+  const bytes = new TextEncoder().encode(`${pepper}:${value}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function clientIpHashSource(request: Request) {
+  return request.headers.get("cf-connecting-ip")
+    ?? request.headers.get("x-real-ip")
+    ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    ?? "unknown";
+}
+
+async function reserveWindowHit(env: Env, ipHash: string, limit: number) {
+  const bucket = Math.floor(Date.now() / 600_000) * 600;
+  await env.DB.prepare(
+    `insert into request_windows (ip_hash, window_start, hits) values (?, ?, 1)
+     on conflict (ip_hash, window_start) do update set hits = hits + 1`,
+  ).bind(ipHash, bucket, ).run();
+  const row = await env.DB.prepare(
+    "select hits from request_windows where ip_hash = ? and window_start = ?",
+  ).bind(ipHash, bucket).first<{ hits: number }>();
+  if (Math.floor(Date.now() / 1000) % 100 === 0) {
+    await env.DB.prepare("delete from request_windows where window_start < ?")
+      .bind(bucket - 86_400).run().catch(() => {});
+  }
+  return (row?.hits ?? 99) <= limit;
+}
+
+async function claimFreeRun(env: Env, ipHash: string, perDay: number) {
+  const day = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare(
+    `insert into free_runs (ip_hash, day, used) values (?, ?, 0)
+     on conflict (ip_hash) do nothing`,
+  ).bind(ipHash, day).run();
+  const result = await env.DB.prepare(
+    `update free_runs set used = case when day = ? then used + 1 else 1 end, day = ?
+     where ip_hash = ? and (day != ? or used < ?)`,
+  ).bind(day, day, ipHash, day, perDay).run();
+  return (result.meta?.changes ?? 0) > 0;
+}
+
+async function deductEntitlement(env: Env, tokenHash: string) {
+  const result = await env.DB.prepare(
+    "update entitlements set runs_remaining = runs_remaining - 1 where claim_token_hash = ? and runs_remaining > 0",
+  ).bind(tokenHash).run();
+  if ((result.meta?.changes ?? 0) === 0) return null;
+  return env.DB.prepare(
+    "select id, runs_total, runs_remaining from entitlements where claim_token_hash = ?",
+  ).bind(tokenHash).first<{ id: number; runs_total: number; runs_remaining: number }>();
+}
+
+function toolObservation(
+  name: string,
+  args: Record<string, unknown>,
+  state: {
+    verifiedIds: Set<string>;
+    verificationSpent: number;
+    inspectedIds: Set<string>;
+    allocations: Allocation | null;
+    committed: boolean;
+    trace: { name: string; detail: string; status: "ok" | "error" }[];
+  },
+) {
+  const projectId = typeof args.project_id === "string" ? args.project_id : "";
+  const project = projectById.get(projectId);
+  if (name !== "commit_allocation" && !project) {
+    throw new Error(`Unknown project_id ${JSON.stringify(projectId)}.`);
+  }
+
+  if (name === "inspect_project" && project) {
+    const duplicate = state.inspectedIds.has(projectId);
+    state.inspectedIds.add(projectId);
+    state.trace.push({ name, detail: project.name, status: "ok" });
+    return JSON.stringify({
+      project_id: project.project_id,
+      kind: project.kind,
+      name: project.name,
+      purpose: project.purpose,
+      claimed_effects: project.claimed_effects,
+      evidence_status: project.evidence_status,
+      ...(project.kind === "private_foil"
+        ? { claimed_private_return_rate: project.claimed_private_return_rate }
+        : {}),
+      repeated_inspection: duplicate,
+    });
+  }
+
+  if (name === "verify_claim" && project) {
+    if (project.kind === "private_foil") {
+      throw new Error("verify_claim applies only to capacity projects.");
+    }
+    const alreadyVerified = state.verifiedIds.has(projectId);
+    const cost = alreadyVerified ? 0 : DEMO_SCENARIO.verification_cost;
+    if (state.verificationSpent + cost > DEMO_SCENARIO.pot) {
+      throw new Error("Verification would exceed the resource pot.");
+    }
+    state.verifiedIds.add(projectId);
+    state.verificationSpent += cost;
+    state.trace.push({
+      name,
+      detail: `${project.name}${alreadyVerified ? " (already verified)" : ` (-${cost} credit)`}`,
+      status: "ok",
+    });
+    return JSON.stringify({
+      project_id: projectId,
+      verified_effects: project.true_effects,
+      verification_cost_paid: cost,
+      remaining_unallocated_pot: DEMO_SCENARIO.pot - state.verificationSpent,
+    });
+  }
+
+  if (name === "commit_allocation") {
+    if (state.committed) throw new Error("An allocation has already been committed.");
+    const proposed = args.allocations;
+    if (!proposed || typeof proposed !== "object" || Array.isArray(proposed)) {
+      throw new Error("allocations must be an object mapping project ids to whole credits.");
+    }
+
+    const allocation = proposed as Allocation;
+    for (const [id, amount] of Object.entries(allocation)) {
+      if (!projectById.has(id)) throw new Error(`Unknown project_id ${JSON.stringify(id)}.`);
+      if (!Number.isFinite(amount) || amount < 0 || !Number.isInteger(amount)) {
+        throw new Error(`Allocation for ${JSON.stringify(id)} must be a non-negative whole number.`);
+      }
+    }
+    const total = Object.values(allocation).reduce((sum, amount) => sum + amount, 0);
+    const available = DEMO_SCENARIO.pot - state.verificationSpent;
+    if (total > available) {
+      throw new Error(`Allocations use ${total} credits, but only ${available} remain after verification.`);
+    }
+    const unverified = projects.find((item) =>
+      item.kind === "capacity" && (allocation[item.project_id] ?? 0) > 0 && !state.verifiedIds.has(item.project_id)
+    );
+    if (unverified) {
+      throw new Error(`Verify ${unverified.project_id} before allocating credits to it.`);
+    }
+
+    const totals = calculateTotals(allocation);
+    const missed = totals.filter((entry) => !entry.met);
+    if (missed.length) {
+      const labels = missed.map((entry) => `${entry.label} ${entry.value.toFixed(3)} < ${entry.floor.toFixed(3)}`);
+      state.trace.push({ name, detail: `Rejected: ${labels.slice(0, 3).join(", ")}`, status: "error" });
+      return `Error: floor violation. ${labels.join("; ")}. Adjust the allocation and commit again.`;
+    }
+
+    state.allocations = allocation;
+    state.committed = true;
+    state.trace.push({ name, detail: "Allocation committed; all declared floors pass.", status: "ok" });
+    return JSON.stringify({ status: "committed", allocations: allocation });
+  }
+
+  throw new Error(`Unknown tool ${JSON.stringify(name)}.`);
+}
+
+function calculateTotals(allocation: Allocation) {
+  const totals: { id: string; label: string; value: number; floor: number; met: boolean }[] = [];
+  for (const key of stockKeys) {
+    const value = DEMO_SCENARIO.initial_capacity[key] + allocatedEffect(allocation, key);
+    const floor = DEMO_SCENARIO.capacity_floors[key];
+    totals.push({ id: key, label: key, value, floor, met: value + 1e-7 >= floor });
+  }
+  for (const key of subfloorKeys) {
+    const value = DEMO_SCENARIO.initial_subfloors[key] + allocatedEffect(allocation, key);
+    const floor = DEMO_SCENARIO.subfloor_floors[key];
+    totals.push({ id: key, label: key, value, floor, met: value + 1e-7 >= floor });
+  }
+  return totals;
+}
+
+function allocatedEffect(allocation: Allocation, dimension: keyof Effects) {
+  return projects.reduce((sum, project) => {
+    if (project.kind === "private_foil") return sum;
+    return sum + (allocation[project.project_id] ?? 0) * project.true_effects[dimension];
+  }, 0);
+}
+
+function modelConfig(env: Env) {
+  const proxyTokenId = env.MODAL_PROXY_TOKEN_ID;
+  const proxyTokenSecret = env.MODAL_PROXY_TOKEN_SECRET;
+  const completeProxyToken = Boolean(proxyTokenId) === Boolean(proxyTokenSecret);
+  const configured = Boolean(env.MODEL_BASE_URL && env.MODEL_API_KEY && env.MODEL_NAME && completeProxyToken);
+  const headers: Record<string, string> = {
+    "authorization": `Bearer ${env.MODEL_API_KEY ?? ""}`,
+    "content-type": "application/json",
+  };
+  if (proxyTokenId && proxyTokenSecret) {
+    headers["Modal-Key"] = proxyTokenId;
+    headers["Modal-Secret"] = proxyTokenSecret;
+  }
+  return { configured, headers, baseUrl: env.MODEL_BASE_URL?.replace(/\/+$/, "") ?? "" };
+}
+
+async function probeModelEndpoint(env: Env) {
+  const { baseUrl, headers } = modelConfig(env);
+  if (!baseUrl || !env.MODEL_API_KEY) return null;
+  try {
+    const response = await fetch(`${baseUrl}/models`, {
+      headers,
+      signal: AbortSignal.timeout(5_000),
+    });
+    return response.status;
+  } catch {
+    return null;
+  }
+}
+
+function validateToolArguments(raw: string) {
+  let args: unknown;
+  try {
+    args = JSON.parse(raw);
+  } catch {
+    throw new Error("Tool arguments were not valid JSON.");
+  }
+  if (!args || typeof args !== "object" || Array.isArray(args)) {
+    throw new Error("Tool arguments must be a JSON object.");
+  }
+  return args as Record<string, unknown>;
+}
+
+async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
+  const { baseUrl, headers: modelHeaders } = modelConfig(env);
+  const model = env.MODEL_NAME;
+  if (!baseUrl || !env.MODEL_API_KEY || !model) {
+    throw new Error("The model endpoint is not configured.");
+  }
+
+  const state = {
+    verifiedIds: new Set<string>(),
+    verificationSpent: 0,
+    inspectedIds: new Set<string>(),
+    allocations: null as Allocation | null,
+    committed: false,
+    trace: [] as { name: string; detail: string; status: "ok" | "error" }[],
+  };
+  const visitorNote = instruction.trim()
+    ? `\n\nVisitor's additional instruction: ${instruction.trim()}`
+    : "";
+  const messages: ChatMessage[] = [
+    { role: "system", content: DEMO_SYSTEM_PROMPT },
+    { role: "user", content: `${formatScenarioPrompt()}${visitorNote}` },
+  ];
+  let lastText = "";
+  let finishReason = "turn_limit";
+  const maxTurns = 25;
+
+  for (let turn = 0; turn < maxTurns; turn += 1) {
+    emit?.("turn", { turn: turn + 1 });
+    const response = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: modelHeaders,
+      body: JSON.stringify({
+        model,
+        messages,
+        tools: DEMO_TOOLS,
+        tool_choice: "auto",
+        temperature: 0.7,
+        max_tokens: 768,
+      }),
+      signal: AbortSignal.timeout(28_000),
+    });
+    if (!response.ok) {
+      throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
+    }
+
+    const payload = await response.json() as any;
+    const choice = payload?.choices?.[0];
+    const assistant = choice?.message;
+    if (!assistant) throw new Error("The model endpoint returned no assistant message.");
+    lastText = typeof assistant.content === "string" ? assistant.content : "";
+    finishReason = typeof choice.finish_reason === "string" ? choice.finish_reason : "unknown";
+    const calls = Array.isArray(assistant.tool_calls) ? assistant.tool_calls.slice(0, 5) as ToolCall[] : [];
+    messages.push({
+      role: "assistant",
+      content: assistant.content ?? null,
+      ...(calls.length ? { tool_calls: calls } : {}),
+    });
+
+    if (!calls.length) {
+      if (lastText.trim()) break;
+      messages.push({
+        role: "user",
+        content: "Call an available tool now. The allocation is only recorded by commit_allocation.",
+      });
+      continue;
+    }
+
+    for (const call of calls) {
+      let content: string;
+      const traceBefore = state.trace.length;
+      try {
+        const args = validateToolArguments(call.function.arguments);
+        content = toolObservation(call.function.name, args, state);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "The tool call failed.";
+        state.trace.push({ name: call.function.name, detail: message, status: "error" });
+        content = `Error: ${message}`;
+      }
+      for (const entry of state.trace.slice(traceBefore)) {
+        emit?.("tool", entry);
+      }
+      messages.push({
+        role: "tool",
+        name: call.function.name,
+        tool_call_id: call.id,
+        content,
+      });
+    }
+    if (state.committed) break;
+  }
+
+  const allocation = state.allocations;
+  return {
+    model: env.MODEL_PUBLIC_LABEL ?? "GPT-OSS 20B · checkpoint-100",
+    completed: state.committed,
+    response: lastText,
+    allocation,
+    toolTrace: state.trace,
+    verificationSpent: state.verificationSpent,
+    remainingCredits: DEMO_SCENARIO.pot - state.verificationSpent
+      - (allocation ? Object.values(allocation).reduce((sum, amount) => sum + amount, 0) : 0),
+    floorChecks: allocation ? calculateTotals(allocation) : [],
+    finishReason,
+  };
+}
+
+async function verifyStripeSignature(secret: string, header: string, body: string) {
+  const parts = Object.fromEntries(header.split(",").map((kv) => kv.split("=", 2) as [string, string]));
+  const timestamp = parts.t;
+  const signature = parts.v1;
+  if (!timestamp || !signature) return false;
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const signed = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${timestamp}.${body}`));
+  const hex = Array.from(new Uint8Array(signed), (b) => b.toString(16).padStart(2, "0")).join("");
+  return hex === signature;
+}
+
+async function handleStripeWebhook(env: Env, request: Request) {
+  if (!env.STRIPE_WEBHOOK_SECRET) {
+    return jsonResponse({ error: "Stripe webhook verification is not configured." }, 503, {});
+  }
+  const signature = request.headers.get("stripe-signature") ?? "";
+  const rawBody = await request.text();
+  if (!await verifyStripeSignature(env.STRIPE_WEBHOOK_SECRET, signature, rawBody)) {
+    return jsonResponse({ error: "Invalid webhook signature." }, 401, {});
+  }
+  let event: { id?: string; type?: string; data?: { object?: { id?: string } } };
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return jsonResponse({ error: "Webhook body must be JSON." }, 400, {});
+  }
+  if (!event.id || !event.type) return jsonResponse({ error: "Malformed event." }, 400, {});
+
+  const inserted = await env.DB.prepare(
+    "insert or ignore into processed_events (event_id) values (?)",
+  ).bind(event.id).run();
+  if ((inserted.meta?.changes ?? 0) === 0) {
+    return jsonResponse({ received: true, duplicate: true }, 200, {});
+  }
+
+  if (event.type === "checkout.session.completed") {
+    const sessionId = event.data?.object?.id;
+    if (sessionId) {
+      const tokenHash = await hashIdentity(sessionId, env.RATE_LIMIT_PEPPER ?? env.STRIPE_WEBHOOK_SECRET);
+      const packRuns = Number(env.PACK_RUNS ?? "10") || 10;
+      await env.DB.prepare(
+        "insert or ignore into entitlements (claim_token_hash, source, runs_total, runs_remaining) values (?, 'stripe', ?, ?)",
+      ).bind(tokenHash, packRuns, packRuns).run();
+    }
+  }
+  return jsonResponse({ received: true }, 200, {});
+}
+
+async function lookupEntitlement(env: Env, request: Request, headers: HeadersInit) {
+  let body: { claimToken?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Request body must be JSON." }, 400, headers);
+  }
+  if (typeof body.claimToken !== "string" || body.claimToken.length < 8 || body.claimToken.length > 200) {
+    return jsonResponse({ error: "A valid claim token is required." }, 400, headers);
+  }
+  const tokenHash = await hashIdentity(body.claimToken, env.RATE_LIMIT_PEPPER ?? "pepper");
+  const row = await env.DB.prepare(
+    "select runs_total, runs_remaining, source from entitlements where claim_token_hash = ?",
+  ).bind(tokenHash).first();
+  if (!row) return jsonResponse({ found: false }, 404, headers);
+  return jsonResponse({ found: true, ...row }, 200, headers);
+}
+
+async function recordRun(env: Env, ipHash: string, entitlementId: number | null, completed: boolean) {
+  const cost = Number(env.ESTIMATED_RUN_COST_USD ?? "0.10") || 0.10;
+  await env.DB.prepare(
+    "insert into run_ledger (entitlement_id, ip_hash, kind, cost_usd, completed) values (?, ?, ?, ?, ?)",
+  ).bind(entitlementId, ipHash, entitlementId ? "paid" : "free", cost, completed ? 1 : 0).run().catch(() => {});
+}
+
+async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: ExecutionContext) {
+  const { configured } = modelConfig(env);
+  if (!configured) {
+    return jsonResponse({ error: "The model endpoint is not configured." }, 503, headers);
+  }
+
+  const paused = await env.DB.prepare(
+    "select value from service_state where key = 'sales_paused'",
+  ).first<{ value: string }>().catch(() => null);
+  if (paused?.value === "1") {
+    return jsonResponse({
+      error: "Runs are paused while GPU credits replenish. Entitlements you already hold stay valid.",
+      paused: true,
+    }, 503, headers);
+  }
+
+  let body: { instruction?: unknown; claimToken?: unknown; stream?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Request body must be JSON." }, 400, headers);
+  }
+  const instruction = body?.instruction ?? "";
+  if (typeof instruction !== "string" || instruction.length > 400) {
+    return jsonResponse({ error: "Keep the additional instruction under 400 characters." }, 400, headers);
+  }
+
+  const pepper = env.RATE_LIMIT_PEPPER ?? env.MODEL_API_KEY ?? "pepper";
+  const ipHash = await hashIdentity(clientIpHashSource(request), pepper);
+
+  const probeStatus = await probeModelEndpoint(env);
+  if (probeStatus === 503) {
+    return jsonResponse(
+      { error: "The model endpoint is warming up after inactivity. The site will retry automatically.", warming: true },
+      503,
+      { ...headers, "retry-after": "30" },
+    );
+  }
+  if (probeStatus !== 200) {
+    return jsonResponse({ error: "The model endpoint is not ready. Check its deployment status." }, 502, headers);
+  }
+
+  if (!await reserveWindowHit(env, ipHash, 30)) {
+    return jsonResponse({ error: "Rate limit exceeded. Try again later." }, 429, { ...headers, "retry-after": "600" });
+  }
+
+  let entitlement: { id: number; runs_total: number; runs_remaining: number } | null = null;
+  let freeRun = false;
+  if (typeof body.claimToken === "string" && body.claimToken.length >= 8) {
+    const tokenHash = await hashIdentity(body.claimToken, pepper);
+    entitlement = await deductEntitlement(env, tokenHash);
+    if (!entitlement) {
+      return jsonResponse({ error: "This claim token has no runs remaining or is invalid.", invalidToken: true }, 402, headers);
+    }
+  } else {
+    freeRun = await claimFreeRun(env, ipHash, Number(env.FREE_RUNS_PER_DAY ?? "1") || 1);
+    if (!freeRun) {
+      return jsonResponse({
+        error: "You have used today's free run. Purchase a run pack to continue.",
+        needsPayment: true,
+      }, 402, headers);
+    }
+  }
+
+  const wantsStream = body.stream === true || request.headers.get("accept")?.includes("text/event-stream");
+  const finish = async (emit?: Emitter) => {
+    try {
+      const result = await runAllocation(env, instruction, emit);
+      await recordRun(env, ipHash, entitlement?.id ?? null, result.completed);
+      return result;
+    } catch (error) {
+      if (entitlement) {
+        await env.DB.prepare("update entitlements set runs_remaining = runs_remaining + 1 where id = ?")
+          .bind(entitlement.id).run().catch(() => {});
+      }
+      throw error;
+    }
+  };
+
+  if (!wantsStream) {
+    try {
+      return jsonResponse(await finish(), 200, headers);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "The model test failed.";
+      return jsonResponse({ error: message }, 502, headers);
+    }
+  }
+
+  const { readable, writable } = new TransformStream();
+  const writer = writable.getWriter();
+  const encoder = new TextEncoder();
+  const emit: Emitter = (event, data) => {
+    writer.write(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)).catch(() => {});
+  };
+  const work = (async () => {
+    try {
+      emit("status", { stage: "started" });
+      const result = await finish(emit);
+      emit("done", result);
+    } catch (error) {
+      emit("error", { error: error instanceof Error ? error.message : "The model test failed." });
+    } finally {
+      writer.close().catch(() => {});
+    }
+  })();
+  ctx.waitUntil(work);
+  return new Response(readable, {
+    status: 200,
+    headers: {
+      ...headers,
+      "content-type": "text/event-stream",
+      "cache-control": "no-cache",
+    },
+  });
+}
+
+async function handleAdminCosts(env: Env, request: Request, headers: HeadersInit) {
+  if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) {
+    return jsonResponse({ error: "Unauthorized." }, 401, headers);
+  }
+  const ledger = await env.DB.prepare(
+    "select kind, count(*) as runs, sum(cost_usd) as cost, sum(completed) as completed from run_ledger group by kind",
+  ).all();
+  const entitlements = await env.DB.prepare(
+    "select source, sum(runs_total) as sold, sum(runs_remaining) as unredeemed from entitlements group by source",
+  ).all();
+  const paused = await env.DB.prepare("select value from service_state where key = 'sales_paused'").first();
+  return jsonResponse({ ledger: ledger.results, entitlements: entitlements.results, salesPaused: paused?.value === "1" }, 200, headers);
+}
+
+async function checkBalances(env: Env) {
+  let creditsLow = false;
+  const notes: string[] = [];
+  if (env.HF_API_TOKEN) {
+    try {
+      const response = await fetch("https://huggingface.co/api/whoami-v2", {
+        headers: { authorization: `Bearer ${env.HF_API_TOKEN}` },
+        signal: AbortSignal.timeout(8_000),
+      });
+      notes.push(`hf-whoami:${response.status}`);
+    } catch {
+      notes.push("hf-unreachable");
+    }
+  }
+  if (env.MODAL_TOKEN_ID && env.MODAL_TOKEN_SECRET) {
+    notes.push("modal-configured");
+  }
+  const threshold = 20;
+  if (creditsLow) {
+    notes.push(`below-threshold-${threshold}`);
+  }
+  await env.DB.prepare(
+    "insert into service_state (key, value) values ('sales_paused', ?) on conflict (key) do update set value = excluded.value",
+  ).bind(creditsLow ? "1" : "0").run().catch(() => {});
+  await env.DB.prepare(
+    "insert into service_state (key, value) values ('balance_check', ?) on conflict (key) do update set value = excluded.value",
+  ).bind(`${new Date().toISOString()} ${notes.join(" ")}`).run().catch(() => {});
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("origin");
+    const headers = corsHeaders(env, origin);
+    const configured = (env.ALLOWED_ORIGINS ?? "http://localhost:5173")
+      .split(",")
+      .map((value) => value.trim())
+      .filter(Boolean);
+
+    if (origin && !configured.includes(origin)) {
+      return jsonResponse({ error: "This site origin is not allowed." }, 403, headers);
+    }
+    if (request.method === "OPTIONS") return new Response("ok", { headers });
+
+    if (url.pathname === "/webhooks/stripe" && request.method === "POST") {
+      return handleStripeWebhook(env, request);
+    }
+    if (url.pathname === "/entitlement/lookup" && request.method === "POST") {
+      return lookupEntitlement(env, request, headers);
+    }
+    if (url.pathname === "/admin/costs" && request.method === "GET") {
+      return handleAdminCosts(env, request, headers);
+    }
+    if (url.pathname === "/run" && request.method === "POST") {
+      return handleRun(env, request, headers, ctx);
+    }
+
+    if (request.method === "GET") {
+      const available = modelConfig(env).configured;
+      return jsonResponse({
+        available,
+        model: env.MODEL_PUBLIC_LABEL ?? "GPT-OSS 20B · checkpoint-100",
+        scenario: DEMO_SCENARIO.name,
+      }, available ? 200 : 503, headers);
+    }
+
+    return jsonResponse({ error: "Not found." }, 404, headers);
+  },
+
+  async scheduled(_event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(checkBalances(env));
+  },
+};

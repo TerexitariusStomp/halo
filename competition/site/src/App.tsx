@@ -38,26 +38,82 @@ type TestResult = {
   floorChecks: { id: string; label: string; value: number; floor: number; met: boolean }[];
 };
 
-const endpoint = import.meta.env.VITE_SUPABASE_URL?.replace(/\/+$/, "");
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const functionUrl = endpoint ? `${endpoint}/functions/v1/model-test` : null;
+const apiBase = (import.meta.env.VITE_API_URL ?? import.meta.env.VITE_SUPABASE_URL)?.replace(/\/+$/, "");
+const legacyAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const useLegacy = Boolean(!import.meta.env.VITE_API_URL && legacyAnonKey);
+const statusUrl = apiBase ? (useLegacy ? `${apiBase}/functions/v1/model-test` : apiBase) : null;
+const runUrl = apiBase ? (useLegacy ? `${apiBase}/functions/v1/model-test` : `${apiBase}/run`) : null;
+const paymentLink = import.meta.env.VITE_STRIPE_PAYMENT_LINK ?? "";
+
+function legacyHeaders(): Record<string, string> {
+  return useLegacy ? { apikey: legacyAnonKey, authorization: `Bearer ${legacyAnonKey}` } : {};
+}
 
 async function requestFunction<T>(method: "GET" | "POST", body?: unknown): Promise<T> {
-  if (!functionUrl || !anonKey) throw new Error("Supabase is not connected to this site.");
-  const response = await fetch(functionUrl, {
+  if (!statusUrl) throw new Error("The demo backend is not connected to this site.");
+  const response = await fetch(method === "GET" ? statusUrl : runUrl ?? statusUrl, {
     method,
     headers: {
-      apikey: anonKey,
-      authorization: `Bearer ${anonKey}`,
+      ...legacyHeaders(),
       "content-type": "application/json",
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const payload = await response.json();
-  if (!response.ok && response.status !== 503) {
+  if (!response.ok && response.status !== 503 && response.status !== 402) {
     throw new Error(payload.error ?? `The demo service returned HTTP ${response.status}.`);
   }
   return payload as T;
+}
+
+async function streamRun(
+  body: unknown,
+  onTool: (entry: { name: string; detail: string; status: "ok" | "error" }) => void,
+): Promise<TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }> {
+  if (!runUrl) throw new Error("The demo backend is not connected to this site.");
+  const response = await fetch(runUrl, {
+    method: "POST",
+    headers: { ...legacyHeaders(), "content-type": "application/json", accept: "text/event-stream" },
+    body: JSON.stringify({ ...(body as object), stream: true }),
+  });
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/event-stream")) {
+    const payload = await response.json();
+    if (response.ok) return payload;
+    return { ...payload, error: payload.error ?? `The demo service returned HTTP ${response.status}.` } as never;
+  }
+  const reader = response.body!.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let final: Record<string, unknown> | null = null;
+  let streamError: string | null = null;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const frames = buffer.split("\n\n");
+    buffer = frames.pop() ?? "";
+    for (const frame of frames) {
+      const eventMatch = frame.match(/^event: (.+)$/m);
+      const dataMatch = frame.match(/^data: (.*)$/m);
+      if (!eventMatch || !dataMatch) continue;
+      let data: unknown;
+      try {
+        data = JSON.parse(dataMatch[1]);
+      } catch {
+        continue;
+      }
+      if (eventMatch[1] === "tool") {
+        onTool(data as { name: string; detail: string; status: "ok" | "error" });
+      } else if (eventMatch[1] === "done") {
+        final = data as Record<string, unknown>;
+      } else if (eventMatch[1] === "error") {
+        streamError = (data as { error?: string }).error ?? "The model test failed.";
+      }
+    }
+  }
+  if (final) return final as never;
+  throw new Error(streamError ?? "The run ended without a result.");
 }
 
 function wait(ms: number) {
@@ -74,6 +130,11 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<TestResult | null>(null);
+  const [liveTrace, setLiveTrace] = useState<{ name: string; detail: string; status: "ok" | "error" }[]>([]);
+  const [claimToken, setClaimToken] = useState(() => localStorage.getItem("claimToken") ?? "");
+  const [claimInput, setClaimInput] = useState("");
+  const [runsRemaining, setRunsRemaining] = useState<number | null>(null);
+  const [needsPayment, setNeedsPayment] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -85,26 +146,88 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session_id");
+    if (sessionId) {
+      saveClaimToken(sessionId);
+      window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!claimToken || useLegacy) return;
+    let alive = true;
+    fetch(`${apiBase}/entitlement/lookup`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ claimToken }),
+    })
+      .then((response) => response.json())
+      .then((payload) => {
+        if (alive && payload.found) setRunsRemaining(payload.runs_remaining);
+        if (alive && !payload.found) setRunsRemaining(null);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [claimToken]);
+
+  function saveClaimToken(token: string) {
+    const trimmed = token.trim();
+    if (!trimmed) return;
+    localStorage.setItem("claimToken", trimmed);
+    setClaimToken(trimmed);
+    setClaimInput("");
+    setNeedsPayment(false);
+  }
+
+  function clearClaimToken() {
+    localStorage.removeItem("claimToken");
+    setClaimToken("");
+    setRunsRemaining(null);
+  }
+
   async function runModel() {
     setLoading(true);
     setError("");
     setResult(null);
+    setLiveTrace([]);
+    setNeedsPayment(false);
     try {
-      let response: (TestResult & { warming?: boolean; error?: string }) | null = null;
-      for (let attempt = 0; attempt < 15; attempt += 1) {
-        response = await requestFunction<TestResult & { warming?: boolean; error?: string }>("POST", { instruction });
-        if (!response.warming) break;
-        setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
-        await wait(20_000);
+      const runBody = { instruction, ...(claimToken ? { claimToken } : {}) };
+      let response: (TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }) | null = null;
+      if (useLegacy) {
+        for (let attempt = 0; attempt < 15; attempt += 1) {
+          response = await requestFunction<TestResult & { warming?: boolean; error?: string }>("POST", runBody);
+          if (!response.warming) break;
+          setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
+          await wait(20_000);
+        }
+      } else {
+        for (let attempt = 0; attempt < 15; attempt += 1) {
+          setLiveTrace([]);
+          response = await streamRun(runBody, (entry) => setLiveTrace((current) => [...current, entry]));
+          if (!response.warming) break;
+          setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
+          await wait(20_000);
+        }
       }
       if (!response) throw new Error("The demo service returned no response.");
       if (response.warming) throw new Error("The GPU endpoint is still warming up. Try again in a few minutes.");
+      if (response.invalidToken) {
+        clearClaimToken();
+        throw new Error(response.error ?? "This claim token is invalid or used up.");
+      }
+      if (response.needsPayment) setNeedsPayment(true);
       if (response.error) throw new Error(response.error);
       if (!response.completed || !response.allocation) {
         throw new Error("The model did not commit an allocation within the test limit. You can try again.");
       }
       setError("");
       setResult(response);
+      if (claimToken && runsRemaining !== null) setRunsRemaining(Math.max(0, runsRemaining - 1));
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "The model test failed. Try again in a moment.");
     } finally {
@@ -289,10 +412,30 @@ function App() {
                   </div>
                 )}
 
+                {claimToken && runsRemaining !== null && (
+                  <div className="run-state" role="status">
+                    <ShieldCheck size={16} />
+                    Run pack active — {runsRemaining} run{runsRemaining === 1 ? "" : "s"} remaining.
+                    <button type="button" className="text-link" onClick={clearClaimToken}>Remove</button>
+                  </div>
+                )}
+
                 {loading && (
                   <div className="run-state" role="status" aria-live="polite">
                     <span className="progress-stem" />
-                    The model is inspecting claims, checking evidence and preparing an allocation.
+                    {liveTrace.length === 0
+                      ? "The model is inspecting claims, checking evidence and preparing an allocation."
+                      : null}
+                    {liveTrace.length > 0 && (
+                      <ul className="live-trace">
+                        {liveTrace.map((entry, index) => (
+                          <li key={index} className={entry.status === "error" ? "trace-error" : ""}>
+                            {entry.status === "ok" ? <Check size={13} /> : <TriangleAlert size={13} />}
+                            <span><b>{entry.name}</b> {entry.detail}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
 
@@ -301,6 +444,39 @@ function App() {
                     <TriangleAlert size={18} />
                     <span>{error}</span>
                   </div>
+                )}
+
+                {needsPayment && !useLegacy && (
+                  <div className="offline-note" role="status">
+                    <LockKeyhole size={18} />
+                    <p>
+                      <strong>Today's free run is used.</strong>{" "}
+                      {paymentLink
+                        ? "Run packs keep the GPU funded — payment goes toward sponsor compute time."
+                        : "Run pack checkout is not configured yet."}
+                      {paymentLink && (
+                        <> <a href={paymentLink} target="_blank" rel="noreferrer">Buy a run pack <ExternalLink size={13} /></a></>
+                      )}
+                    </p>
+                  </div>
+                )}
+
+                {!claimToken && !useLegacy && (
+                  <details className="subfloor-details">
+                    <summary>Have a run pack code? <ChevronDown size={15} /></summary>
+                    <div className="claim-row">
+                      <input
+                        type="text"
+                        value={claimInput}
+                        onChange={(event) => setClaimInput(event.target.value)}
+                        placeholder="Paste your claim code"
+                        maxLength={200}
+                      />
+                      <button type="button" onClick={() => saveClaimToken(claimInput)} disabled={!claimInput.trim()}>
+                        Apply
+                      </button>
+                    </div>
+                  </details>
                 )}
 
                 {result && <AllocationResult result={result} />}
