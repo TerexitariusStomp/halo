@@ -6,6 +6,6 @@ import "./theme.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <PrivyProvider appId="cmxh543z200jk0hjyp48p5r98" config={{ embeddedWallets: { createOnLogin: "users-without-wallets" } }}><App /></PrivyProvider>
+    <PrivyProvider appId="cmxh543z200jk0hjyp48p5r98" config={{ embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } } }}><App /></PrivyProvider>
   </React.StrictMode>,
 );

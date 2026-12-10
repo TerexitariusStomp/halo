@@ -35,7 +35,29 @@ npx wrangler secret put MODAL_PROXY_TOKEN_SECRET
 # payments and admin:
 npx wrangler secret put STRIPE_WEBHOOK_SECRET
 npx wrangler secret put ADMIN_TOKEN
+npx wrangler secret put TURNSTILE_SECRET   # from the Turnstile widget, see below
 ```
+
+## Bot protection (Turnstile)
+
+Free-tier runs require a Cloudflare Turnstile token; paid runs are exempt
+because the payment itself is the anti-sybil cost. The production widget
+(`more-allocation-demo`, managed mode, domains `more-allocation-demo.pages.dev`
+and `localhost`) was created through the Cloudflare API:
+
+```bash
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/<account-id>/challenges/widgets" \
+  -H "Authorization: Bearer <token>" -H "Content-Type: application/json" \
+  -d '{"name":"more-allocation-demo","domains":["more-allocation-demo.pages.dev","localhost"],"mode":"managed"}'
+```
+
+The sitekey is public and hardcoded in `src/App.tsx`; the secret is the
+`TURNSTILE_SECRET` worker secret above (backed up mode-600 in
+`~/.config/halo-demo/turnstile.json`). The widget script loads in
+`index.html` and the site renders a compact widget under the run button;
+tokens are single-use, so the widget resets after every run. When
+`TURNSTILE_SECRET` is not set the check is open, so dev environments keep
+working.
 
 Set `ALLOWED_ORIGINS` in `wrangler.toml` to the final Pages URL.
 

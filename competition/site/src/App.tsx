@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePrivy } from "@privy-io/react-auth";
 import {
   ArrowDownRight,
@@ -44,7 +44,7 @@ const legacyAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const useLegacy = Boolean(!import.meta.env.VITE_API_URL && legacyAnonKey);
 const statusUrl = apiBase ? (useLegacy ? `${apiBase}/functions/v1/model-test` : apiBase) : null;
 const runUrl = apiBase ? (useLegacy ? `${apiBase}/functions/v1/model-test` : `${apiBase}/run`) : null;
-const paymentLink = import.meta.env.VITE_STRIPE_PAYMENT_LINK ?? "";
+
 
 function legacyHeaders(): Record<string, string> {
   return useLegacy ? { apikey: legacyAnonKey, authorization: `Bearer ${legacyAnonKey}` } : {};
@@ -145,9 +145,38 @@ function App() {
   const [runsRemaining, setRunsRemaining] = useState<number | null>(null);
   const [needsPayment, setNeedsPayment] = useState(false);
   const [loginRequired, setLoginRequired] = useState(false);
-  const [session, setSession] = useState<{ signedIn: boolean; login?: string | null } | null>(null);
+  const [, setSession] = useState<{ signedIn: boolean; login?: string | null } | null>(null);
   const [payTxInput, setPayTxInput] = useState("");
   const [paymentInfo, setPaymentInfo] = useState<{ priceUsd: number; payTo: string } | null>(null);
+  const turnstileBox = useRef<HTMLDivElement>(null);
+  const turnstileToken = useRef("");
+  const turnstileWidget = useRef<string | null>(null);
+
+  // Cloudflare Turnstile bot check for the free tier. The widget renders once the
+  // script arrives; tokens are single-use, so the widget resets after every run.
+  useEffect(() => {
+    if (useLegacy) return;
+    const tryRender = () => {
+      const t = (window as unknown as { turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => string } }).turnstile;
+      if (!t || !turnstileBox.current || turnstileWidget.current !== null) return;
+      turnstileWidget.current = t.render(turnstileBox.current, {
+        sitekey: "0x4AAAAAAGo0n-951INIbYWh",
+        size: "compact",
+        callback: (token: string) => { turnstileToken.current = token; },
+        "expired-callback": () => { turnstileToken.current = ""; },
+        "error-callback": () => { turnstileToken.current = ""; },
+      });
+    };
+    const iv = window.setInterval(tryRender, 500);
+    tryRender();
+    return () => window.clearInterval(iv);
+  }, []);
+
+  const resetTurnstile = () => {
+    const t = (window as unknown as { turnstile?: { reset: (id: string) => void } }).turnstile;
+    if (t && turnstileWidget.current !== null) t.reset(turnstileWidget.current);
+    turnstileToken.current = "";
+  };
 
   useEffect(() => {
     let alive = true;
@@ -242,7 +271,7 @@ function App() {
     setNeedsPayment(false);
     setLoginRequired(false);
     try {
-      const runBody = { instruction, ...(claimToken ? { claimToken } : {}) };
+      const runBody = { instruction, ...(claimToken ? { claimToken } : {}), turnstileToken: turnstileToken.current };
       let response: (TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }) | null = null;
       if (useLegacy) {
         for (let attempt = 0; attempt < 15; attempt += 1) {
@@ -279,6 +308,7 @@ function App() {
       setError(caught instanceof Error ? caught.message : "The model test failed. Try again in a moment.");
     } finally {
       setLoading(false);
+      resetTurnstile();
     }
   }
 
@@ -452,6 +482,10 @@ function App() {
                   {loading ? <LoaderCircle className="spin" size={18} /> : <Play size={17} fill="currentColor" />}
                   {loading ? "Running the allocation" : "Run the model"}
                 </button>
+
+                {!useLegacy && (
+                  <div ref={turnstileBox} className="turnstile-box" aria-hidden="true" />
+                )}
 
                 {!endpointStatus?.available && (
                   <div className="offline-note" role="status">

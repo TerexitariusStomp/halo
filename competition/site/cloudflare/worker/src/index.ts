@@ -557,7 +557,7 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
     }, 503, headers);
   }
 
-  let body: { instruction?: unknown; claimToken?: unknown; stream?: unknown };
+  let body: { instruction?: unknown; claimToken?: unknown; stream?: unknown; turnstileToken?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -659,6 +659,14 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
           needsPayment: true,
         }, 402, { ...headers, ...paymentRequiredHeaders(env, new URL(request.url).origin + "/run", "One allocation-model run") });
       }
+    }
+    // Bot protection: free runs require a fresh Turnstile token. Payments are exempt — cost is the proof.
+    const turnstileOk = await verifyTurnstile(env, typeof body.turnstileToken === "string" ? body.turnstileToken : "", clientIpHashSource(request));
+    if (!turnstileOk) {
+      return jsonResponse({
+        error: "Bot check failed or expired. The check refreshes automatically — try again.",
+        turnstileRequired: true,
+      }, 403, headers);
     }
     freeRun = await claimIdentityFreeRun(env, identityId, Number(env.FREE_RUNS_PER_DAY ?? "1") || 1);
     if (!freeRun) {

@@ -140,6 +140,8 @@ h2 { max-width: 760px; margin-bottom: 0; color: var(--ink-strong); font-size: cl
 .prompt-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 7px; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
 .run-button { display: inline-flex; width: 100%; min-height: 48px; justify-content: center; align-items: center; gap: 10px; margin-top: 16px; border: 1px solid var(--green-deep); border-radius: 3px; background: var(--green-deep); color: white; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 140ms ease-out, border-color 140ms ease-out; }
 .run-button:hover:not(:disabled) { border-color: #0e3934; background: #0e3934; }
+.turnstile-box { display: flex; justify-content: center; margin-top: 10px; min-height: 0; opacity: 0.85; }
+.turnstile-box:empty { display: none; }
 .run-button:disabled { border-color: #aebbb2; background: #aebbb2; color: #263f37; cursor: not-allowed; }
 .offline-note, .error-note { display: flex; align-items: flex-start; gap: 11px; margin-top: 14px; padding: 13px 14px; border: 1px solid #dfc2b5; background: #fbf1ec; color: #793e31; }
 .offline-note svg, .error-note svg { flex: 0 0 auto; margin-top: 2px; }
