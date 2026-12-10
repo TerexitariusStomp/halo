@@ -7,7 +7,7 @@ import {
   type ScenarioProject,
 } from "./scenario";
 
-import { paymentRequiredHeaders, decodePaymentSignature, verifyPayment, settlePayment } from "./payments";
+import { paymentRequiredHeaders, decodePaymentSignature, verifyPayment, settlePayment, verifyDirectTransfer } from "./payments";
 import { createSessionToken, verifySessionToken, sessionFromCookie, getSessionIdentity, randomId, verifyTurnstile } from "./identity";
 
 export interface Env {
@@ -572,8 +572,28 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
   let freeRun = false;
   let paymentCtx: { payload: unknown; payer: string | null } | null = null;
   const paySigHeader = request.headers.get("payment-signature");
+  const payTxHeader = request.headers.get("x-payment-tx");
   const resourceUrl = new URL(request.url).origin + "/run";
-  if (paySigHeader && env.PAY_TO_ADDRESS) {
+  if (payTxHeader && env.PAY_TO_ADDRESS) {
+    // Direct-transfer path: buyer paid their own gas; verify on-chain. Single-use enforced below.
+    const txHash = payTxHeader.trim();
+    const seen = await env.DB.prepare("select nonce from replay_nonces where nonce = ?").bind(txHash).first().catch(() => null);
+    if (seen) {
+      return jsonResponse({ error: "This transaction has already been redeemed." }, 402,
+        { ...headers, ...paymentRequiredHeaders(env, resourceUrl, "One allocation-model run") });
+    }
+    const dv = await verifyDirectTransfer(env, txHash);
+    if (!dv.valid) {
+      return jsonResponse({ error: `Payment verification failed${dv.reason ? ": " + dv.reason : "."}` }, 402,
+        { ...headers, ...paymentRequiredHeaders(env, resourceUrl, "One allocation-model run") });
+    }
+    await env.DB.prepare("insert or ignore into replay_nonces (nonce) values (?)").bind(txHash).run().catch(() => {});
+    await env.DB.prepare(
+      "insert or ignore into payments (tx_hash, payer, amount_usd, network, identity_id) values (?, ?, ?, ?, ?)",
+    ).bind(txHash, dv.payer ? await hashIdentity(dv.payer, pepper) : null, dv.amountUsd, env.X402_TESTNET === "1" ? "eip155:84532" : "eip155:8453", null).run().catch(() => {});
+    paymentCtx = { payload: null, payer: dv.payer }; // direct transfer already settled on-chain
+  }
+  if (!paymentCtx && paySigHeader && env.PAY_TO_ADDRESS) {
     const payload = decodePaymentSignature(paySigHeader);
     if (!payload) {
       return jsonResponse({ error: "Malformed PAYMENT-SIGNATURE header." }, 402,
@@ -630,7 +650,7 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
     try {
       const result = await runAllocation(env, instruction, emit);
       await recordRun(env, ipHash, entitlement?.id ?? null, result.completed);
-      if (paymentCtx) {
+      if (paymentCtx && paymentCtx.payload) {
         ctx.waitUntil((async () => {
           try {
             const s = await settlePayment(env, paymentCtx.payload, resourceUrl, "One allocation-model run");

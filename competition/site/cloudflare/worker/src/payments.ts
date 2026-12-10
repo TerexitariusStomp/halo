@@ -143,3 +143,46 @@ export async function settlePayment(env: EnvPayment, payload: any, resourceUrl: 
   });
   return { success: true, txHash: hash, raw: { chain: cfg.network } };
 }
+
+// Direct-transfer verification (X-Payment-Tx pattern): the buyer broadcasts and pays their own gas.
+// Zero gas cost to the service — we only verify the on-chain transaction.
+const TRANSFER_EVENT_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
+export async function verifyDirectTransfer(env: EnvPayment, txHash: string): Promise<{ valid: boolean; reason: string | null; payer: string | null; amountUsd: number }> {
+  const cfg = chainConfig(env);
+  const payTo = (env.PAY_TO_ADDRESS || "").toLowerCase().replace("0x", "");
+  const price = parseFloat(env.RUN_PRICE_USD || "0.25");
+  const atomicNeeded = BigInt(Math.round(price * 1e6));
+  const empty = { valid: false, payer: null, amountUsd: 0 };
+  try {
+    const rpc = env.BASE_RPC_URL || (isTestnet(env) ? "https://sepolia.base.org" : "https://mainnet.base.org");
+    const call = async (method: string, params: unknown[]) => {
+      const res = await fetch(rpc, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const data: any = await res.json();
+      if (!data.result) throw new Error("rpc-empty");
+      return data.result;
+    };
+    const receipt = await call("eth_getTransactionReceipt", [txHash]);
+    if (!receipt || receipt.status !== "0x1") return { ...empty, reason: "tx-failed-or-pending" };
+    // Confirmations: require the tx block to be at least 2 blocks deep.
+    const latest = BigInt(await call("eth_blockNumber", []));
+    const txBlock = BigInt(receipt.blockNumber);
+    if (latest - txBlock < 2n) return { ...empty, reason: "awaiting-confirmations" };
+    // Find the USDC Transfer log paying our wallet with sufficient value.
+    for (const log of receipt.logs ?? []) {
+      if (String(log.address).toLowerCase() !== cfg.usdc.toLowerCase()) continue;
+      if (!log.topics || log.topics[0] !== TRANSFER_EVENT_TOPIC) continue;
+      const to = String(log.topics[2] ?? "").toLowerCase().replace(/^0x0+/, "");
+      if (to !== payTo) continue;
+      const value = BigInt(log.data);
+      if (value >= atomicNeeded) {
+        return { valid: true, reason: null, payer: String(receipt.from), amountUsd: Number(value) / 1e6 };
+      }
+      return { ...empty, reason: "underpayment" };
+    }
+    return { ...empty, reason: "no-payment-found" };
+  } catch {
+    return { ...empty, reason: "rpc-error" };
+  }
+}
