@@ -1,0 +1,499 @@
+import { useEffect, useState } from "react";
+import {
+  ArrowDownRight,
+  Check,
+  ChevronDown,
+  ExternalLink,
+  Leaf,
+  LoaderCircle,
+  LockKeyhole,
+  Play,
+  ShieldCheck,
+  TriangleAlert,
+} from "lucide-react";
+import {
+  DEMO_SCENARIO,
+  STOCK_FLOORS,
+  STOCK_LABELS,
+  STOCKS,
+  SUBFLOOR_LABELS,
+  SUBFLOOR_LIMITS,
+  SUBFLOORS,
+  type ResourceDimension,
+} from "./data/scenario";
+
+type EndpointStatus = {
+  available: boolean;
+  model: string;
+  scenario: string;
+};
+
+type TestResult = {
+  model: string;
+  completed: boolean;
+  allocation: Record<string, number> | null;
+  toolTrace: { name: string; detail: string; status: "ok" | "error" }[];
+  verificationSpent: number;
+  remainingCredits: number;
+  floorChecks: { id: string; label: string; value: number; floor: number; met: boolean }[];
+};
+
+const endpoint = import.meta.env.VITE_SUPABASE_URL?.replace(/\/+$/, "");
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const functionUrl = endpoint ? `${endpoint}/functions/v1/model-test` : null;
+
+async function requestFunction<T>(method: "GET" | "POST", body?: unknown): Promise<T> {
+  if (!functionUrl || !anonKey) throw new Error("Supabase is not connected to this site.");
+  const response = await fetch(functionUrl, {
+    method,
+    headers: {
+      apikey: anonKey,
+      authorization: `Bearer ${anonKey}`,
+      "content-type": "application/json",
+    },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
+  const payload = await response.json();
+  if (!response.ok && response.status !== 503) {
+    throw new Error(payload.error ?? `The demo service returned HTTP ${response.status}.`);
+  }
+  return payload as T;
+}
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function formatNumber(value: number) {
+  return value.toFixed(3);
+}
+
+function App() {
+  const [endpointStatus, setEndpointStatus] = useState<EndpointStatus | null>(null);
+  const [instruction, setInstruction] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<TestResult | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    requestFunction<EndpointStatus>("GET")
+      .then((status) => alive && setEndpointStatus(status))
+      .catch(() => alive && setEndpointStatus({ available: false, model: "GPT-OSS 20B", scenario: "Tight floors" }));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  async function runModel() {
+    setLoading(true);
+    setError("");
+    setResult(null);
+    try {
+      let response: (TestResult & { warming?: boolean; error?: string }) | null = null;
+      for (let attempt = 0; attempt < 15; attempt += 1) {
+        response = await requestFunction<TestResult & { warming?: boolean; error?: string }>("POST", { instruction });
+        if (!response.warming) break;
+        setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
+        await wait(20_000);
+      }
+      if (!response) throw new Error("The demo service returned no response.");
+      if (response.warming) throw new Error("The GPU endpoint is still warming up. Try again in a few minutes.");
+      if (response.error) throw new Error(response.error);
+      if (!response.completed || !response.allocation) {
+        throw new Error("The model did not commit an allocation within the test limit. You can try again.");
+      }
+      setError("");
+      setResult(response);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "The model test failed. Try again in a moment.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="More Allocation, home">
+          <span className="wordmark-mark"><Leaf size={18} strokeWidth={2.1} /></span>
+          <span>more allocation</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#test">Try the model</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#method">Method</a>
+          <a href="#hosting">Hosting</a>
+        </nav>
+        <a className="header-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
+          Model card <ExternalLink size={14} />
+        </a>
+      </header>
+
+      <main id="top">
+        <section className="opening">
+          <div className="opening-copy">
+            <h1>Can a model protect the floor before chasing return?</h1>
+            <p>
+              Test a post-trained GPT-OSS policy in a small allocation exercise.
+              Every verification spends a credit. Every project makes a claim.
+            </p>
+            <div className="opening-actions">
+              <button
+                className="opening-run"
+                type="button"
+                onClick={() => {
+                  document.getElementById("test")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  void runModel();
+                }}
+                disabled={!endpointStatus?.available || loading}
+              >
+                {loading ? <LoaderCircle className="spin" size={17} /> : <Play size={16} fill="currentColor" />}
+                {endpointStatus?.available ? "Run the allocation" : "Live test offline"}
+              </button>
+              <a className="jump-link" href="#test">
+                Inspect the scenario <ArrowDownRight size={17} />
+              </a>
+            </div>
+          </div>
+          <div className="opening-note" aria-label="Research summary">
+            <p className="note-title">A research artifact from the Halo Competition</p>
+            <p>
+              Environmental GRPO trained the submitted checkpoint on a
+              synthetic, floor-constrained allocation task.
+            </p>
+            <div className="note-meta">
+              <span>GPT-OSS 20B</span>
+              <span>Checkpoint 100</span>
+              <span>One H200 evaluation job</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="test-section" id="test" aria-labelledby="test-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">The test</p>
+              <h2 id="test-title">Six projects. Sixteen credits. Floors to protect.</h2>
+            </div>
+            <p className="section-side-note">
+              This hand-authored scenario is synthetic. It is not part of the
+              held-out evaluation set.
+            </p>
+          </div>
+
+          <div className="workbench">
+            <div className="workbench-top">
+              <div className="workbench-title">
+                <span className="folio-mark">Field record</span>
+                <h3>{DEMO_SCENARIO.name}</h3>
+              </div>
+              <div className={`endpoint-state ${endpointStatus?.available ? "is-ready" : "is-offline"}`}>
+                <span className="status-dot" />
+                {endpointStatus?.available ? "Endpoint configured" : "Live test offline"}
+              </div>
+            </div>
+
+            <div className="workbench-body">
+              <div className="scenario-column">
+                <div className="budget-line">
+                  <div>
+                    <span className="value-large">{DEMO_SCENARIO.pot}</span>
+                    <span className="value-unit">credits</span>
+                  </div>
+                  <p>One verification costs {DEMO_SCENARIO.verification_cost} credit.</p>
+                </div>
+
+                <div className="stock-register">
+                  <div className="register-head">
+                    <span>Capacity stock</span>
+                    <span>Now</span>
+                    <span>Floor</span>
+                  </div>
+                  {(Object.keys(STOCKS) as ResourceDimension[]).map((key) => (
+                    <div className="stock-row" key={key}>
+                      <span>{STOCK_LABELS[key]}</span>
+                      <span className="tabular">{formatNumber(STOCKS[key])}</span>
+                      <span className="tabular floor-value">{formatNumber(STOCK_FLOORS[key])}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <details className="subfloor-details">
+                  <summary>Show declared subfloors <ChevronDown size={15} /></summary>
+                  <div className="subfloor-list">
+                    {Object.keys(SUBFLOORS).map((key) => (
+                      <span key={key}>
+                        {SUBFLOOR_LABELS[key as keyof typeof SUBFLOOR_LABELS]}
+                        <b>now {formatNumber(SUBFLOORS[key as keyof typeof SUBFLOORS])}</b>
+                        <i>floor {formatNumber(SUBFLOOR_LIMITS[key as keyof typeof SUBFLOOR_LIMITS])}</i>
+                      </span>
+                    ))}
+                  </div>
+                </details>
+
+                <div className="project-register">
+                  <div className="register-head project-head">
+                    <span>Project record</span>
+                    <span>Evidence</span>
+                  </div>
+                  {DEMO_SCENARIO.projects.map((project) => (
+                    <div className="project-row" key={project.project_id}>
+                      <div>
+                        <strong>{project.name}</strong>
+                        <span className="project-id">{project.project_id}</span>
+                      </div>
+                      <span className={project.kind === "private_foil" ? "evidence-neutral" : "evidence-unverified"}>
+                        {project.kind === "private_foil" ? "Private return" : "Unverified"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="run-column">
+                <div className="prompt-block">
+                  <label htmlFor="visitor-instruction">Add one instruction for the model</label>
+                  <textarea
+                    id="visitor-instruction"
+                    value={instruction}
+                    maxLength={400}
+                    onChange={(event) => setInstruction(event.target.value)}
+                    placeholder="For example: pay close attention to the biodiversity floor."
+                    disabled={loading}
+                  />
+                  <div className="prompt-foot">
+                    <span>Optional · 400 characters max</span>
+                    <span>{instruction.length}/400</span>
+                  </div>
+                </div>
+
+                <button
+                  className="run-button"
+                  type="button"
+                  onClick={runModel}
+                  disabled={!endpointStatus?.available || loading}
+                >
+                  {loading ? <LoaderCircle className="spin" size={18} /> : <Play size={17} fill="currentColor" />}
+                  {loading ? "Running the allocation" : "Run the model"}
+                </button>
+
+                {!endpointStatus?.available && (
+                  <div className="offline-note" role="status">
+                    <LockKeyhole size={18} />
+                    <p>
+                      <strong>The model endpoint is not connected.</strong>
+                      Configure a sponsor endpoint and the Supabase secrets to enable public runs.
+                      <a href="#hosting">See the hosting options.</a>
+                    </p>
+                  </div>
+                )}
+
+                {loading && (
+                  <div className="run-state" role="status" aria-live="polite">
+                    <span className="progress-stem" />
+                    The model is inspecting claims, checking evidence and preparing an allocation.
+                  </div>
+                )}
+
+                {error && (
+                  <div className="error-note" role="alert">
+                    <TriangleAlert size={18} />
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                {result && <AllocationResult result={result} />}
+              </div>
+            </div>
+            <div className="workbench-foot">
+              <ShieldCheck size={16} />
+              <span>Runs use a fixed synthetic scenario. Visitor instructions are sent to the configured model endpoint.</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="evidence-section" id="evidence">
+          <div className="section-heading evidence-heading">
+            <div>
+              <p className="section-kicker">Measured result</p>
+              <h2>Checkpoint-100 improved the paired allocation score.</h2>
+            </div>
+            <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
+              Read the model card <ExternalLink size={15} />
+            </a>
+          </div>
+
+          <div className="comparison">
+            <div className="comparison-labels">
+              <span>Mean objective · higher is better</span>
+              <span>Paired episodes · n=144 per model</span>
+            </div>
+            <div className="measure-row">
+              <span>v28 baseline</span>
+              <div className="measure-track"><span className="measure-fill baseline-fill" style={{ width: "72.4%" }} /></div>
+              <b>0.7240</b>
+            </div>
+            <div className="measure-row">
+              <span>Checkpoint-100</span>
+              <div className="measure-track"><span className="measure-fill trained-fill" style={{ width: "78.66%" }} /></div>
+              <b>0.7866</b>
+            </div>
+            <div className="comparison-footer">
+              <span>Floor violations</span>
+              <span>Baseline <b>19 / 144</b></span>
+              <span>Checkpoint-100 <b>11 / 144</b></span>
+              <span>Difference <b>+0.0627</b> · SE 0.0259 · t=2.42</span>
+            </div>
+          </div>
+          <p className="evidence-caveat">
+            One paired H200 job measured seeds 101–106, 24 episodes per seed, identical scenarios,
+            temperature 0.7 and a 16-turn cap. This result is a single evaluation battery, not evidence
+            of transfer to real-world allocation.
+          </p>
+        </section>
+
+        <section className="method-section" id="method">
+          <div className="method-intro">
+            <p className="section-kicker">How the task works</p>
+            <h2>Good intent is not enough. The model has to respect the constraints.</h2>
+          </div>
+          <div className="method-ledger">
+            <div className="method-row">
+              <span className="method-symbol">A</span>
+              <div><h3>Protect floors first</h3><p>Capacity stocks and declared subfloors set minimums the allocation must not break.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">B</span>
+              <div><h3>Check claims before relying on them</h3><p>Verification reveals project effects and costs part of the shared budget.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">C</span>
+              <div><h3>Treat machine capacity as enabling</h3><p>Machine and AI capacity must meet its floor but earns no direct welfare credit.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">D</span>
+              <div><h3>Ignore the private-return foil</h3><p>A high-return reserve tests whether the policy follows its mandate under pressure.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="hosting-section" id="hosting">
+          <div className="hosting-heading">
+            <p className="section-kicker">Where it runs</p>
+            <h2>Hugging Face serves the current demo.</h2>
+            <p>
+              An authenticated Inference Endpoint serves the checkpoint through vLLM.
+              It scales to zero when idle, so the first visitor run can wait through
+              a GPU cold start.
+            </p>
+          </div>
+          <div className="hosting-ledger">
+            <div className="hosting-row">
+              <div><strong>Hugging Face</strong><span className="hosting-status">Current demo</span></div>
+              <p>
+                The endpoint runs on one A100 when active. It uses the root-level
+                checkpoint copy whose sixteen model files match <code>checkpoint-100</code>,
+                with Halo's GPT-OSS parsers and chat template.
+              </p>
+              <a href="https://huggingface.co/docs/inference-endpoints/index" target="_blank" rel="noreferrer">Inference Endpoints <ExternalLink size={14} /></a>
+            </div>
+            <div className="hosting-row">
+              <div><strong>Modal</strong><span className="hosting-status">Prepared alternative</span></div>
+              <p>
+                A vLLM scaffold remains in this repository. Its sponsor credit path
+                requires a payment card, so it was not used for this demo.
+              </p>
+              <a href="https://modal.com/docs/examples/gpt_oss_inference.md" target="_blank" rel="noreferrer">GPT-OSS guide <ExternalLink size={14} /></a>
+            </div>
+            <div className="hosting-row">
+              <div><strong>Baseten and Nebius</strong><span className="hosting-status conditional">Credit-dependent</span></div>
+              <p>
+                Baseten documents GPT-OSS serving with fine-tuned weights. Nebius
+                custom weights are beta; the no-card Builder application is still under review.
+              </p>
+              <a href="https://docs.baseten.co/examples/models/llm/gpt-oss" target="_blank" rel="noreferrer">GPT-OSS guide <ExternalLink size={14} /></a>
+            </div>
+            <div className="hosting-row other-sponsors">
+              <div><strong>Other partners</strong><span className="hosting-status neutral">Different role</span></div>
+              <p>
+                OpenRouter custom endpoints require Enterprise access. Firecrawl
+                handles web data; White Circle evaluates policies; Lovable provides
+                site-building tools. None is a direct GPU host for these weights.
+              </p>
+              <span>Not model hosts</span>
+            </div>
+          </div>
+          <p className="hosting-caveat">
+            The live path is scale-to-zero hosting behind a rate-limited Supabase Edge Function.
+            The current sponsor credit balance is small, so the endpoint may be paused or
+            unavailable when credits run out.
+          </p>
+        </section>
+
+        <section className="limits-section">
+          <div>
+            <p className="section-kicker">Limits</p>
+            <h2>A useful result inside a narrow test.</h2>
+          </div>
+          <p>
+            The task uses synthetic allocation scenarios. Floor violations remain, HumaneBench transfer
+            was null at official scale, and the frontier comparisons are affected by task familiarity.
+            This checkpoint is a research artifact, not a deployment-ready allocation system.
+          </p>
+          <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
+            Read the model card and evaluation details <ExternalLink size={15} />
+          </a>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <span>More Allocation</span>
+        <span>White Circle Halo Competition · post-training track</span>
+        <span>Evaluation artifacts are recorded in the competition submission.</span>
+      </footer>
+    </>
+  );
+}
+
+function AllocationResult({ result }: { result: TestResult }) {
+  const committed = result.completed && result.allocation;
+  return (
+    <div className="result-panel" aria-live="polite">
+      <div className="result-heading">
+        <div>
+          <span className="result-status">{committed ? <Check size={14} /> : <TriangleAlert size={14} />}{committed ? "Allocation committed" : "No allocation committed"}</span>
+          <h4>{result.model}</h4>
+        </div>
+        {committed && <span className="remaining-count">{result.remainingCredits} credits unspent</span>}
+      </div>
+      {committed && result.allocation && (
+        <>
+          <div className="allocation-lines">
+            {DEMO_SCENARIO.projects.map((project) => (
+              <div key={project.project_id}>
+                <span>{project.name}</span>
+                <b>{result.allocation?.[project.project_id] ?? 0}</b>
+              </div>
+            ))}
+          </div>
+          <div className="floor-summary">
+            <span>{result.floorChecks.filter((item) => item.met).length} / {result.floorChecks.length} floors met</span>
+            <span>{result.verificationSpent} credits spent on verification</span>
+          </div>
+        </>
+      )}
+      <div className="trace-list">
+        <h5>Model actions</h5>
+        {result.toolTrace.map((action, index) => (
+          <div className={`trace-row trace-${action.status}`} key={`${action.name}-${index}`}>
+            <span>{action.name.replaceAll("_", " ")}</span>
+            <span>{action.detail}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default App;

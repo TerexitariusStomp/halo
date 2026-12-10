@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "5.0.0",
+  "engineRevision": "sha256:9bddb23ed24bad0c8feb95c8d9855de7d71468941cff8daa475b6fe066b2cd75",
+  "generatedAt": "2026-12-10T00:51:25.496Z",
+  "selection": {
+    "agent": "codex",
+    "grammar": "technical-instrument",
+    "grammarSource": "built-in:technical-instrument",
+    "referenceContract": null,
+    "fallback": "technical-instrument",
+    "adapter": "product-ui",
+    "domain": "developer-tools",
+    "page": "landing",
+    "recipe": "developer-platform",
+    "recipeSelection": "developer-platform",
+    "palette": "quiet-mineral",
+    "paletteSelection": "quiet-mineral",
+    "paletteGeneration": {
+      "keyColor": "#28665D",
+      "mode": "light",
+      "character": "balanced",
+      "harmony": "adjacent",
+      "temperature": "cool"
+    },
+    "tokenCanon": null,
+    "profile": "none"
+  },
+  "bundle": {
+    "kind": "bundle",
+    "path": ".styleseed/effective-rules.md",
+    "sha256": "a1ba4210d0c91412c68443ef22dd9483fd86fbf86df9df7a9b4b5f27326e3083",
+    "bytes": 29293
+  },
+  "outputs": [
+    {
+      "kind": "bundle",
+      "path": ".styleseed/effective-rules.md",
+      "sha256": "a1ba4210d0c91412c68443ef22dd9483fd86fbf86df9df7a9b4b5f27326e3083",
+      "bytes": 29293
+    },
+    {
+      "kind": "palette-json",
+      "path": ".styleseed/palette.json",
+      "sha256": "220f34ee700f6713cbcff0196240341c653868d7aa1424cfab932be420145679",
+      "bytes": 6060
+    },
+    {
+      "kind": "palette-css",
+      "path": ".styleseed/palette.css",
+      "sha256": "93fc9cbc16bbbe9bbcb5e67c793db36c0e22edd1591e99fc7802559280e3d04e",
+      "bytes": 1157
+    }
+  ],
+  "palette": {
+    "json": {
+      "kind": "palette-json",
+      "path": ".styleseed/palette.json",
+      "sha256": "220f34ee700f6713cbcff0196240341c653868d7aa1424cfab932be420145679",
+      "bytes": 6060
+    },
+    "css": {
+      "kind": "palette-css",
+      "path": ".styleseed/palette.css",
+      "sha256": "93fc9cbc16bbbe9bbcb5e67c793db36c0e22edd1591e99fc7802559280e3d04e",
+      "bytes": 1157
+    }
+  },
+  "sources": [
+    {
+      "id": "agent-execution",
+      "sha256": "7432f369c99d3d0b10a5c96d76b418b7dfbfb83e57a6b25e480f79ee86a1cd81",
+      "bytes": 358
+    },
+    {
+      "id": "core",
+      "sha256": "c266458625238fc647b40eb15a80476ee116d3b8e4fbd9bee71db917f2c7a33d",
+      "bytes": 8400
+    },
+    {
+      "id": "grammar",
+      "sha256": "6afb8ea6bd57457aec17840891f72c3eb527a6bc714b2406ae42e4421a69574c",
+      "bytes": 1005
+    },
+    {
+      "id": "adapter",
+      "sha256": "7b5b5c34b0b235dca329e6384ccb94c66ee65a348bbe7142277ae7bbda3c13b0",
+      "bytes": 714
+    },
+    {
+      "id": "domain",
+      "sha256": "f7c340fa7be0cf2bf67aeb5a4fdf80eca1128a27fd5ad244eb3cecad722f45eb",
+      "bytes": 1173
+    },
+    {
+      "id": "page",
+      "sha256": "f4da394144f34d3f1aa256b9caf0320b82c4523b068bae893c92413e622c82ef",
+      "bytes": 2044
+    },
+    {
+      "id": "recipe",
+      "sha256": "69854f65ad674e20973e08c03f95aaf6fe5a794a9c6fb6f696f6a9bd57a87053",
+      "bytes": 1216
+    },
+    {
+      "id": "palette",
+      "sha256": "9c3767c1bad34d55ee1833fb840e6cd813ed83ae38c0bbebb61af5f9fef38ba5",
+      "bytes": 2303
+    },
+    {
+      "id": "lock",
+      "sha256": "1815642421a89455e77a95b1c4e114fded84caaf29bfbd538f0aa4505c09d547",
+      "bytes": 406
+    },
+    {
+      "id": "rules",
+      "sha256": "c5f93421ec8a92d1a772070eddc263dbbf6b4b00fd471016dae7209a93963c85",
+      "bytes": 5866
+    },
+    {
+      "id": "craft",
+      "sha256": "cf337a06f68960ee01e99fa734da2955fe67db990e7cda3fb1d2729acd0bd1bd",
+      "bytes": 4870
+    }
+  ]
+}

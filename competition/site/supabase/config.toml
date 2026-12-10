@@ -1,0 +1,5 @@
+[functions.model-test]
+verify_jwt = true
+
+[functions.site]
+verify_jwt = false
