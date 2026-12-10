@@ -25,6 +25,10 @@ CHAT_TEMPLATE = (
 )
 VLLM_IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
 
+GPU_MEM_UTIL = os.environ.get("GPU_MEM_UTIL", "0.85")
+MAX_MODEL_LEN = os.environ.get("MAX_MODEL_LEN", "16384")
+MODAL_GPU = os.environ.get("MODAL_GPU", "A100-80GB")
+
 app = modal.App(os.environ.get("MODAL_APP_NAME", "more-allocation-gpt-oss"))
 image = (
     modal.Image.from_registry(VLLM_IMAGE, add_python="3.12")
@@ -43,7 +47,7 @@ model_volume = modal.Volume.from_name("more-allocation-model-cache", create_if_m
 
 @app.function(
     image=image,
-    gpu=os.environ.get("MODAL_GPU", "H100"),
+    gpu=MODAL_GPU,
     cpu=8,
     memory=32768,
     secrets=[model_api_secret],
@@ -105,9 +109,9 @@ def serve() -> None:
         "--moe-backend",
         "triton",
         "--max-model-len",
-        "16384",
+        MAX_MODEL_LEN,
         "--gpu-memory-utilization",
-        os.environ.get("GPU_MEM_UTIL", "0.85"),
+        GPU_MEM_UTIL,
         "--enable-auto-tool-choice",
         "--tool-parser-plugin",
         "/opt/gpt_oss_text_tool_parser.py",

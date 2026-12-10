@@ -64,18 +64,28 @@ Setup and operations are documented in [cloudflare/README.md](cloudflare/README.
 
 ## Modal serving — verified live (Dec 9)
 
-The Modal deployment is live and verified end-to-end on one H100:
+The Modal deployment is live and verified end-to-end on one A100-80GB:
 
 - Endpoint: `https://terexmaps--more-allocation-gpt-oss-serve.us-east.modal.run`
   (proxy-auth protected; OpenAI routes under `/v1`).
-- Cold start: ~2.5 min model download (ephemeral cache, 39 GiB per cold start)
-  plus ~1.5 min weight load and CUDA graph capture. Scales to zero after 60 s
+- GPU: A100-80GB at ~$2.69/hr, down from H100 at ~$4.29/hr (1.6× cheaper). An
+  L40S ($1.99/hr, 48 GB) was tested first: the 39 GiB BF16 weights fit, but KV
+  cache memory went negative (-3.36 GiB at 0.85 utilization, still failing at
+  0.95 with an 8k context), so it is not viable for this checkpoint.
+- Cold start: the checkpoint is cached in the persistent volume
+  `more-allocation-models` (shared, warm), so starts skip the 39 GiB download;
+  weight load plus CUDA graph capture is ~1.5-2 min. Scales to zero after 60 s
   idle. Max one container.
-- Verified: `/v1/models` HTTP 200, and a real chat completion returned
-  "The model endpoint is ready." with normal output under the Halo chat template.
+- Verified: `/v1/models` HTTP 200, and real chat completions returned on both
+  the A100 test deployment and production.
 - Modal spend limit is set to **$0** out-of-pocket; the workspace had $230 in
-  credits at deploy time. Note: Modal volume storage charges can accrue even at
-  a zero spend limit, which is why the model cache is ephemeral.
+  credits at deploy time. The persistent volume falls within Modal's included
+  1 TiB/month storage tier, but volume billing at a zero spend limit still
+  needs verification against the first invoice.
+- GPU/memory defaults in `deploy/modal_server.py` can be overridden with the
+  `MODAL_GPU`, `GPU_MEM_UTIL` and `MAX_MODEL_LEN` environment variables at
+  deploy time (these are read when the app object is built, so they must be set
+  in the shell running `modal deploy`).
 - Credentials live outside the repo, mode 600, in `~/.config/halo-demo/`:
   `modal-model.json` (MODEL_API_KEY, HF_TOKEN) and `modal-proxy.json`
   (MODAL_PROXY_TOKEN_ID/SECRET). The Modal secret `more-allocation-model-api-v2`

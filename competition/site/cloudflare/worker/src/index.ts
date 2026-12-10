@@ -519,7 +519,7 @@ async function lookupEntitlement(env: Env, request: Request, headers: HeadersIni
 }
 
 async function recordRun(env: Env, ipHash: string, entitlementId: number | null, completed: boolean) {
-  const cost = Number(env.ESTIMATED_RUN_COST_USD ?? "0.10") || 0.10;
+  const cost = Number(env.ESTIMATED_RUN_COST_USD ?? "0.065") || 0.065;
   await env.DB.prepare(
     "insert into run_ledger (entitlement_id, ip_hash, kind, cost_usd, completed) values (?, ?, ?, ?, ?)",
   ).bind(entitlementId, ipHash, entitlementId ? "paid" : "free", cost, completed ? 1 : 0).run().catch(() => {});
