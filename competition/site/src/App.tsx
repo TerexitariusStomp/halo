@@ -324,11 +324,20 @@ function App() {
         for (let attempt = 0; attempt < 26; attempt += 1) {
           setTranscript(emptyTranscript);
           setRunStartedAt(Date.now());
-          response = await streamRun(
-            runBody,
-            (event, data) => setTranscript((current) => applyTranscriptEvent(current, event, data)),
-            payTxInput.trim() || undefined,
-          );
+          try {
+            response = await streamRun(
+              runBody,
+              (event, data) => setTranscript((current) => applyTranscriptEvent(current, event, data)),
+              payTxInput.trim() || undefined,
+            );
+          } catch (streamFailure) {
+            // Infra failures mid-stream (cold-compile timeouts, proxy drops) refund
+            // the run server-side, so they are retried like the warming state rather
+            // than costing the visitor their run.
+            setError(warmMessage());
+            await wait(20_000);
+            continue;
+          }
           if (!response.warming) break;
           setError(warmMessage());
           await wait(20_000);
@@ -794,30 +803,30 @@ function App() {
         <section className="hosting-section" id="hosting">
           <div className="hosting-heading">
             <p className="section-kicker">Where it runs</p>
-            <h2>Hugging Face serves the current demo.</h2>
+            <h2>Modal serves the current demo.</h2>
             <p>
-              An authenticated Inference Endpoint serves the checkpoint through vLLM.
-              It scales to zero when idle, so the first visitor run can wait through
-              a GPU cold start.
+              One A100 GPU runs the checkpoint through vLLM when visitors arrive.
+              It scales to zero when idle, so the first run of the day waits through
+              a cold start of about seven minutes.
             </p>
           </div>
           <div className="hosting-ledger">
             <div className="hosting-row">
-              <div><strong>Hugging Face</strong><span className="hosting-status">Current demo</span></div>
+              <div><strong>Modal</strong><span className="hosting-status">Current demo</span></div>
               <p>
-                The endpoint runs on one A100 when active. It uses the root-level
-                checkpoint copy whose sixteen model files match <code>checkpoint-100</code>,
-                with Halo's GPT-OSS parsers and chat template.
-              </p>
-              <a href="https://huggingface.co/docs/inference-endpoints/index" target="_blank" rel="noreferrer">Inference Endpoints <ExternalLink size={14} /></a>
-            </div>
-            <div className="hosting-row">
-              <div><strong>Modal</strong><span className="hosting-status">Prepared alternative</span></div>
-              <p>
-                A vLLM scaffold remains in this repository. Its sponsor credit path
-                requires a payment card, so it was not used for this demo.
+                One A100-80GB serves <code>checkpoint-100</code> with Halo's GPT-OSS
+                parsers and chat template, behind a Cloudflare Worker that handles
+                sign-in, payments and rate limits. Paid runs fund the GPU time.
               </p>
               <a href="https://modal.com/docs/examples/gpt_oss_inference.md" target="_blank" rel="noreferrer">GPT-OSS guide <ExternalLink size={14} /></a>
+            </div>
+            <div className="hosting-row">
+              <div><strong>Hugging Face</strong><span className="hosting-status">Weights and card</span></div>
+              <p>
+                The checkpoint weights and the model card are published openly on
+                the Hub. Serving for this demo runs on Modal instead.
+              </p>
+              <a href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">Model card <ExternalLink size={14} /></a>
             </div>
             <div className="hosting-row">
               <div><strong>Baseten and Nebius</strong><span className="hosting-status conditional">Credit-dependent</span></div>
@@ -838,9 +847,9 @@ function App() {
             </div>
           </div>
           <p className="hosting-caveat">
-            The live path is scale-to-zero hosting behind a rate-limited Supabase Edge Function.
-            The current sponsor credit balance is small, so the endpoint may be paused or
-            unavailable when credits run out.
+            The live path is scale-to-zero hosting behind a rate-limited Cloudflare Worker.
+            GPU time is real cost: paid runs and the public cost summary keep the
+            endpoint honest about what serving this model actually burns.
           </p>
         </section>
 

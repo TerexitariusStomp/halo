@@ -58,7 +58,10 @@ model_volume = modal.Volume.from_name("more-allocation-model-cache", create_if_m
     volumes={"/models": model_volume},
     min_containers=0,
     max_containers=MAX_CONTAINERS,
-    scaledown_window=60,
+    # 7-minute cold starts make a short window self-defeating: the GPU scales
+    # down before the next visitor arrives and every session re-boots. 5 minutes
+    # of idle burn (~$0.22) is cheaper than a lost visitor.
+    scaledown_window=300,
     timeout=30 * 60,
 )
 @modal.concurrent(max_inputs=8, target_inputs=2)

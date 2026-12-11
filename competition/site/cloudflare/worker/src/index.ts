@@ -443,7 +443,7 @@ async function streamModelTurn(
     method: "POST",
     headers: modelHeaders,
     body: JSON.stringify({ ...requestBody, stream: true }),
-    signal: AbortSignal.timeout(28_000),
+    signal: AbortSignal.timeout(150_000),
   });
   if (!response.ok) {
     throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
@@ -585,7 +585,7 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
         method: "POST",
         headers: modelHeaders,
         body: JSON.stringify(requestBody),
-        signal: AbortSignal.timeout(28_000),
+        signal: AbortSignal.timeout(150_000),
       });
       if (!response.ok) {
         throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
@@ -813,6 +813,7 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
   }
 
   let entitlement: { id: number; runs_total: number; runs_remaining: number } | null = null;
+  let freeRunIdentity: string | null = null;
   let freeRun = false;
   let paymentCtx: { payload: unknown; payer: string | null } | null = null;
   const paySigHeader = request.headers.get("payment-signature");
@@ -889,6 +890,7 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
       }, 403, headers);
     }
     freeRun = await claimIdentityFreeRun(env, identityId, Number(env.FREE_RUNS_PER_DAY ?? "1") || 1);
+    if (freeRun) freeRunIdentity = identityId;
     if (!freeRun) {
       return jsonResponse({
         error: "You have used today's free run. Pay per run with USDC (x402) or return tomorrow.",
@@ -920,6 +922,15 @@ async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: 
       if (entitlement) {
         await env.DB.prepare("update entitlements set runs_remaining = runs_remaining + 1 where id = ?")
           .bind(entitlement.id).run().catch(() => {});
+      }
+      if (freeRunIdentity) {
+        // A run lost to infrastructure failure is not a run the visitor used:
+        // hand the free slot back so the retry can proceed.
+        const day = new Date().toISOString().slice(0, 10);
+        await env.DB.prepare("update free_runs_daily set count = count - 1 where day = ? and identity_id = ? and count > 0")
+          .bind(day, freeRunIdentity).run().catch(() => {});
+        await env.DB.prepare("update free_runs_global set count = count - 1 where day = ? and count > 0")
+          .bind(day).run().catch(() => {});
       }
       throw error;
     }
