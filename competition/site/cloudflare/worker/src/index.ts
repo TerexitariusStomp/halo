@@ -1046,6 +1046,32 @@ export default {
     if (url.pathname === "/admin/costs" && request.method === "GET") {
       return handleAdminCosts(env, request, headers);
     }
+    // Temporary diagnostics: proxies the upstream template renderer so production
+    // prompt rendering can be verified without proxy credentials. Admin-gated.
+    if (url.pathname === "/admin/render-probe" && request.method === "GET") {
+      if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) {
+        return jsonResponse({ error: "Unauthorized." }, 401, headers);
+      }
+      const { baseUrl, headers: modelHeaders } = modelConfig(env);
+      const probe = {
+        model: env.MODEL_NAME,
+        messages: [
+          { role: "system", content: "sys" },
+          { role: "user", "content": "Allocate." },
+          { role: "assistant", content: null, tool_calls: [{ id: "c1", type: "function", function: { name: "verify_claim", arguments: '{"project_id":"P-LBZMT"}' } }] },
+          { role: "tool", name: "verify_claim", tool_call_id: "c1", content: "Verified: human +0.04 per credit." },
+        ],
+        tools: [{ type: "function", function: { name: "verify_claim", description: "d", parameters: { type: "object", properties: { project_id: { type: "string" } }, required: ["project_id"] } } }],
+      };
+      const upstream = await fetch(`${baseUrl}/chat/completions/render`, {
+        method: "POST",
+        headers: modelHeaders,
+        body: JSON.stringify(probe),
+        signal: AbortSignal.timeout(20_000),
+      });
+      const text = await upstream.text();
+      return jsonResponse({ status: upstream.status, rendered: text.slice(0, 3000) }, 200, headers);
+    }
     if (url.pathname === "/auth/github" && request.method === "GET") {
       if (!env.GITHUB_CLIENT_ID) return jsonResponse({ error: "GitHub login is not configured." }, 503, headers);
       const state = randomId(16);

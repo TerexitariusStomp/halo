@@ -131,6 +131,10 @@ def serve() -> None:
         "--chat-template",
         "/opt/halo/gpt-oss-harmony.jinja",
         "--enable-prefix-caching",
+        # Exposes /chat/completions/render so prompt rendering can be verified
+        # against production without shelling into the container. Behind the
+        # same proxy auth and API key as inference itself.
+        "--enable-scale-out",
         "--api-key",
         os.environ["MODEL_API_KEY"],
     ]
