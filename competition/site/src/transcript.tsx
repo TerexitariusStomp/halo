@@ -82,7 +82,17 @@ export const emptyTranscript: TranscriptState = {
 // Applies one worker SSE event to the transcript state. Pure and exported for testing.
 export function applyTranscriptEvent(state: TranscriptState, event: string, data: unknown): TranscriptState {
   if (event === "scenario") {
-    return { ...state, scenario: data as ScenarioInfo, running: true };
+    const d = data as ScenarioInfo;
+    return {
+      ...state,
+      scenario: d,
+      running: true,
+      stakes: {
+        ...state.stakes,
+        pot: d.pot ?? state.stakes.pot,
+        capacityCount: d.capacityCount ?? state.stakes.capacityCount,
+      },
+    };
   }
   if (event === "status") {
     return { ...state, running: true };

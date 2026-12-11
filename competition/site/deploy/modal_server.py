@@ -35,6 +35,10 @@ image = (
     .pip_install("modal==1.7.0", "huggingface_hub==1.4.1")
     .entrypoint([])
     .add_local_file(str(CHAT_TEMPLATE), "/opt/halo/gpt-oss-harmony.jinja")
+    .add_local_file(
+        str(Path(__file__).resolve().parent / "gpt_oss_text_tool_parser.py"),
+        "/opt/halo/gpt_oss_text_tool_parser_streaming.py",
+    )
 )
 model_api_secret = modal.Secret.from_name(
     "more-allocation-model-api-v2",
@@ -114,7 +118,7 @@ def serve() -> None:
         GPU_MEM_UTIL,
         "--enable-auto-tool-choice",
         "--tool-parser-plugin",
-        "/opt/gpt_oss_text_tool_parser.py",
+        "/opt/halo/gpt_oss_text_tool_parser_streaming.py",
         "--tool-call-parser",
         "gpt_oss_text",
         "--reasoning-parser-plugin",

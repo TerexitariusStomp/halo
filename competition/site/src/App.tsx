@@ -308,15 +308,20 @@ function App() {
     try {
       const runBody = { instruction, ...(claimToken ? { claimToken } : {}), turnstileToken: turnstileToken.current };
       let response: (TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }) | null = null;
+      const warmStart = Date.now();
+      const warmMessage = () => {
+        const elapsed = Math.round((Date.now() - warmStart) / 1000);
+        return `The GPU endpoint is warming up after inactivity — first boot takes about 7 minutes. Waiting: ${elapsed}s elapsed, retrying automatically.`;
+      };
       if (useLegacy) {
-        for (let attempt = 0; attempt < 15; attempt += 1) {
+        for (let attempt = 0; attempt < 26; attempt += 1) {
           response = await requestFunction<TestResult & { warming?: boolean; error?: string }>("POST", runBody);
           if (!response.warming) break;
-          setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
+          setError(warmMessage());
           await wait(20_000);
         }
       } else {
-        for (let attempt = 0; attempt < 15; attempt += 1) {
+        for (let attempt = 0; attempt < 26; attempt += 1) {
           setTranscript(emptyTranscript);
           setRunStartedAt(Date.now());
           response = await streamRun(
@@ -325,7 +330,7 @@ function App() {
             payTxInput.trim() || undefined,
           );
           if (!response.warming) break;
-          setError("The GPU endpoint is warming up after inactivity. The first retry can take a few minutes.");
+          setError(warmMessage());
           await wait(20_000);
         }
       }

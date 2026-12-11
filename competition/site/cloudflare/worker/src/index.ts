@@ -361,10 +361,78 @@ function validateToolArguments(raw: string) {
   return args as Record<string, unknown>;
 }
 
+// The streaming tool parser passes all content text through verbatim, so the
+// worker recovers tool calls from the accumulated stream exactly the way the
+// upstream plugin does for buffered responses: the first ``to=functions.<name>``
+// header, the brace-balanced JSON object after it, and the longest declared tool
+// name the captured token starts with (the constrain hint glues ``json`` onto it).
+const TOOL_CALL_RE = /to=functions\.([A-Za-z0-9_\-]+)/;
+const FINAL_CHANNEL_RE = /(?:^|assistant)final([\s\S]*)$/;
+
+function balancedJson(text: string, start: number): string | null {
+  const open = text.indexOf("{", start);
+  if (open === -1) return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let j = open; j < text.length; j += 1) {
+    const ch = text[j];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) return text.slice(open, j + 1);
+    }
+  }
+  return null;
+}
+
+function coerceJsonArgs(argsStr: string): string {
+  try {
+    return JSON.stringify(JSON.parse(argsStr));
+  } catch { /* fall through */ }
+  try {
+    const pythonish = argsStr
+      .replace(/'/g, '"')
+      .replace(/\bTrue\b/g, "true")
+      .replace(/\bFalse\b/g, "false")
+      .replace(/\bNone\b/g, "null");
+    return JSON.stringify(JSON.parse(pythonish));
+  } catch { /* fall through */ }
+  return JSON.stringify({ _raw: argsStr });
+}
+
+function extractStreamedToolCall(content: string): { call: ToolCall | null; finalText: string } {
+  const finalMatch = FINAL_CHANNEL_RE.exec(content);
+  const finalText = finalMatch ? finalMatch[1].trim() : "";
+  const header = TOOL_CALL_RE.exec(content);
+  if (!header) return { call: null, finalText: finalText || content.trim() };
+  const declared: string[] = DEMO_TOOLS.map((tool) => tool.function.name);
+  const rawName = header[1];
+  const prefixes = declared.filter((name) => rawName.startsWith(name));
+  const name = declared.includes(rawName) ? rawName
+    : prefixes.length ? prefixes.reduce((a, b) => (a.length >= b.length ? a : b)) : rawName;
+  const argsStr = balancedJson(content, header.index + header[0].length);
+  if (!argsStr) return { call: null, finalText: finalText || content.trim() };
+  return {
+    call: {
+      id: randomId(12),
+      type: "function" as const,
+      function: { name, arguments: coerceJsonArgs(argsStr) },
+    },
+    finalText,
+  };
+}
+
 // Streams one model turn from the upstream OpenAI-compatible endpoint, forwarding
-// text and reasoning fragments to the browser as they arrive while accumulating
-// tool-call argument shards silently. Execution semantics are identical to the
-// buffered path — streaming changes presentation only.
+// reasoning fragments to the browser as they arrive. Content text is accumulated
+// raw and interpreted at turn end: the streamed channel text carries harmony glue
+// words and the tool call itself, so only the extracted final-channel narrative is
+// shown. Execution semantics are identical to the buffered path.
 async function streamModelTurn(
   baseUrl: string,
   modelHeaders: Record<string, string>,
@@ -406,7 +474,6 @@ async function streamModelTurn(
     }
     if (typeof delta.content === "string" && delta.content) {
       content += delta.content;
-      emit?.("say", { text: delta.content });
     }
     const reasoningFragment = typeof delta.reasoning_content === "string" ? delta.reasoning_content
       : typeof delta.reasoning === "string" ? delta.reasoning : "";
@@ -447,13 +514,18 @@ async function streamModelTurn(
     reader.cancel().catch(() => {});
   }
 
-  const calls: ToolCall[] = [...toolParts.entries()]
+  let calls: ToolCall[] = [...toolParts.entries()]
     .sort((a, b) => a[0] - b[0])
     .map(([, part]) => ({
       id: part.id || randomId(12),
       type: "function" as const,
       function: { name: part.name, arguments: part.args },
     }));
+  if (!calls.length && content) {
+    const extracted = extractStreamedToolCall(content);
+    content = extracted.finalText;
+    if (extracted.call) calls = [extracted.call];
+  }
   return { content, reasoning, calls, finishReason };
 }
 
@@ -531,6 +603,7 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
     }
     lastText = turn_result.content;
     finishReason = turn_result.finishReason;
+    if (turn_result.content.trim()) emit?.("say", { text: turn_result.content });
     const calls = turn_result.calls.slice(0, 5);
     messages.push({
       role: "assistant",
