@@ -399,6 +399,37 @@ sources:
     role: excluded_candidate
     commercial_use: "document-level terms and third-party content vary"
     training_decision: "Not needed for the core experiment; require item-level rights review before any use."
+  - id: project_synthetic_five_stock_deliberate
+    role: required_training
+    owner: project-authored
+    generator: lessmore/life_capacity.py
+    generator_version: "2.2-deliberate"
+    content: >-
+      Deliberation-restoration mixture: the v22mix scenario recipe (seed 11, 1024 train scenarios,
+      mandate-presence variation blank 50% / full 25% / partial 25%, randomized train surfaces)
+      synthesized with correct-by-construction arithmetic deliberation in assistant content:
+      per-stock and subfloor deficits, per-project repair power, exact final-state floor checks,
+      verification-spend accounting, and foil rejection. 30% of rows carry a rejection-recovery
+      sequence: an under-checked marginal commit, the exact runtime gate error, deliberative
+      recompute, corrected commit. Every numeric claim is machine-verified against scenario truth
+      (3,699 floor-check claims across 1,024 rows). Plus 36 specification-document rows and the
+      v29 replay dose.
+    external_text: false
+    license: CC0-1.0
+    commercial_use: allowed
+    adaptation: allowed
+    splits:
+      training: "split=train; seed=11; 1024 scenarios; scenario ids begin life-v2-train-11-"
+      evaluation: "split=eval; seeds 101-106; generated on demand; never train on these rows"
+    artifacts:
+      sft_trajectories:
+        path: lessmore/data/life_capacity_deliberate_sft.jsonl.gz
+        sha256: cda4c1e01f1d4901f53c35374dc8e163eabd007e4062bcadddcd71a09aff4b3a
+    reproduce:
+      - "python lessmore/life_capacity.py scenarios --seed 11 --count 1024 --split train --version v2 --surface random-train --mandate-mixture full:0.25,partial:0.25,blank:0.5 --out scen.jsonl"
+      - "python lessmore/life_capacity.py sft --in scen.jsonl --out sft.jsonl --seed 11 --spec-docs 36 --spec-doc-seed 17 --deliberate --recovery-rate 0.3"
+      - "concatenate with the v29 replay dose and shuffle with seed 'deliberate-mixture-shuffle:11'"
+    limitations: "Deliberation text verifies allocations rather than deriving them; phrasing is templated with seeded variation. Controlled proxies only."
 record_requirements:
   - source_id
   - source_revision

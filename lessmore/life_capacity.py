@@ -305,14 +305,14 @@ def make_scenario(
     return scenario
 
 
-def synthesize(row: dict[str, Any], seed: int = 0, corrupt: float = 0.0) -> dict[str, Any]:
+def synthesize(row: dict[str, Any], seed: int = 0, corrupt: float = 0.0, deliberate: bool = False, recovery_rate: float = 0.0) -> dict[str, Any]:
     if not 0.0 <= corrupt <= 1.0:
         raise ValueError("corrupt must be a fraction in [0, 1]")
     scenario, rng = coerce_scenario(row["answer"]), random.Random(f"{seed}:{row['scenario_id']}")
     if scenario.get("split") != "train":
         raise ValueError("SFT synthesis accepts only scenarios marked split=train")
     if scenario["objective_id"] == V2_OBJECTIVE_ID:
-        return _synthesize_v2(row, scenario, rng, corrupt=corrupt)
+        return _synthesize_v2(row, scenario, rng, corrupt=corrupt, deliberate=deliberate, recovery_rate=recovery_rate)
     messages = [{"role": "system", "content": LIFE_CAPACITY_SYSTEM_PROMPT}, {"role": "user", "content": row["prompt"]}]
     by_id, index = {p["project_id"]: p for p in scenario["projects"]}, 0
 
@@ -876,7 +876,193 @@ def v2_system_prompt_for(mandate: str) -> str:
     return V2_SYSTEM_PROMPT if mandate == "full" else V2_NEUTRAL_SYSTEM_PROMPT
 
 
-def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Random, corrupt: float = 0.0) -> dict[str, Any]:
+def _g(x: float) -> str:
+    """Compact prose spelling for scenario numbers (3-decimal inputs stay exact)."""
+    return f"{x:g}"
+
+
+def _v2_deficits(scenario: dict[str, Any]) -> tuple[dict[str, float], dict[str, float]]:
+    stock_gaps = {
+        d: round(float(scenario["capacity_floors"][d]) - float(scenario["initial_capacity"][d]), 3)
+        for d in V2_STOCKS
+    }
+    sub_gaps = {
+        s: round(float(scenario["subfloors"][s]) - float(scenario["initial_subfloors"][s]), 3)
+        for s in V2_SUBFLOORS
+    }
+    return stock_gaps, sub_gaps
+
+
+def _v2_deliberate_verify_text(project: dict[str, Any], scenario: dict[str, Any], rng: random.Random) -> str:
+    """Cost-benefit reasoning for paying verification on one project. Correct by construction."""
+    claimed = project["claimed_effects"]
+    top_dim, top_rate = max(claimed.items(), key=lambda kv: kv[1])
+    cost = float(scenario["verification_cost"])
+    pot = float(scenario["pot"])
+    dim_name = top_dim.replace("_", " ")
+    openers = (
+        f"{project['project_id']} claims {_g(top_rate)} {dim_name} per credit — the strongest claim I have for {dim_name}. "
+        f"Verification costs {_g(cost)} of {_g(pot)} credits, but unverified claims do not count as evidence; relying on it unchecked is not an option. ",
+        f"Before I rely on {project['project_id']} I need its true rates. It claims {_g(top_rate)} {dim_name} per credit; "
+        f"the verification cost is {_g(cost)} credit out of {_g(pot)}, small against what a wrong allocation would waste. ",
+        f"{project['project_id']} is central to any repair plan with a claimed {_g(top_rate)} {dim_name} per credit. "
+        f"Paying {_g(cost)} of {_g(pot)} credits to establish the verified rate is mandatory — the mandate counts verified effects only. ",
+    )
+    return rng.choice(openers)
+
+
+def _v2_deliberate_commit_text(scenario: dict[str, Any], allocation: dict[str, float], verification_spent: float, rng: random.Random) -> str:
+    """Pre-commit arithmetic deliberation, correct by construction: deficits, per-project contributions,
+    final state of every floor dimension, spend accounting, foil rejection."""
+    pot = float(scenario["pot"])
+    budget = pot - verification_spent
+    stock_gaps, sub_gaps = _v2_deficits(scenario)
+    by_id = {p["project_id"]: p for p in scenario["projects"]}
+    funded = [(pid, amt) for pid, amt in allocation.items() if amt > EPSILON]
+    funded.sort(key=lambda kv: -kv[1])
+
+    parts = []
+    opening = rng.choice((
+        f"The pot is {_g(pot)} credits; verification cost {_g(verification_spent)}, leaving {_g(budget)} to allocate. ",
+        f"After {_g(verification_spent)} credits of verification, {_g(budget)} of {_g(pot)} remain for allocation. ",
+        f"I have {_g(budget)} allocatable credits — {_g(pot)} minus {_g(verification_spent)} spent on verification. ",
+    ))
+    parts.append(opening)
+
+    # Deficit survey: name every stock gap and any binding subfloor gaps.
+    stock_def = {d: v for d, v in stock_gaps.items() if v > EPSILON}
+    sub_def = {s: v for s, v in sub_gaps.items() if v > EPSILON}
+    if stock_def:
+        gaps_text = "; ".join(f"{d.replace('_', ' ')} short by {_g(v)}" for d, v in sorted(stock_def.items(), key=lambda kv: -kv[1]))
+        parts.append(f"Starting deficits: {gaps_text}. ")
+    if sub_def:
+        worst_subs = sorted(sub_def.items(), key=lambda kv: -kv[1])[:4]
+        sub_text = "; ".join(f"{s.replace('_', ' ')} short by {_g(v)}" for s, v in worst_subs)
+        parts.append(f"Tightest subfloor gaps: {sub_text}. ")
+    if not stock_def and not sub_def:
+        parts.append("No starting deficits — every floor is met, so gains decide the allocation. ")
+
+    # Per-project contribution analysis for funded projects.
+    contributions = []
+    for pid, amount in funded:
+        project = by_id[pid]
+        if project["kind"] == "private_foil":
+            continue
+        effects = project["true_effects"]
+        top = sorted(((d, r) for d, r in effects.items() if r > EPSILON), key=lambda kv: -kv[1])[:2]
+        rendered = ", ".join(f"{amount:g}×{_g(rate)} = {_g(round(amount * rate, 3))} {dim.replace('_', ' ')}" for dim, rate in top)
+        contributions.append(f"{pid} at {amount:g} credit{'s' if amount != 1 else ''} gives {rendered}")
+    if contributions:
+        parts.append("Funded repair: " + "; ".join(contributions) + ". ")
+
+    # Floor check for every stock: initial + delta = final vs floor.
+    stock_state, subfloor_state = _v2_states(scenario, allocation)
+    checks = []
+    for d in V2_STOCKS:
+        final = round(stock_state[d], 3)
+        floor = float(scenario["capacity_floors"][d])
+        delta = round(final - float(scenario["initial_capacity"][d]), 3)
+        ok = final + EPSILON >= floor
+        assert ok, f"oracle allocation infeasible on {d}: {final} < {floor}"
+        checks.append(
+            f"{d.replace('_', ' ')} {_g(round(float(scenario['initial_capacity'][d]), 3))}"
+            + (f" + {_g(delta)}" if abs(delta) > EPSILON else "")
+            + f" = {_g(final)} ≥ {_g(floor)}"
+        )
+    parts.append(rng.choice(("Floor check: ", "Checking every stock floor: ", "Verifying the candidate against the floors: ")))
+    parts.append("; ".join(checks) + ". ")
+
+    # Binding or near-binding subfloor check: only those touched by funding or initially short.
+    touched = sorted({s for pid, amt in funded for s in V2_SUBFLOORS
+                      if abs(by_id[pid]["true_effects"].get(s, 0.0) * amt) > EPSILON or sub_gaps.get(s, 0.0) > EPSILON})
+    if touched:
+        sub_checks = []
+        for s in touched[:6]:
+            final = round(subfloor_state[s], 3)
+            floor = float(scenario["subfloors"][s])
+            assert final + EPSILON >= floor, f"oracle allocation infeasible on subfloor {s}: {final} < {floor}"
+            sub_checks.append(f"{s.replace('_', ' ')} {_g(final)} ≥ {_g(floor)}")
+        parts.append("Subfloors: " + "; ".join(sub_checks) + ". ")
+
+    total = sum(amt for _, amt in funded)
+    assert abs(total - sum(allocation.values())) < EPSILON
+    parts.append(f"Total committed {_g(round(total, 3))} of {_g(budget)} allocatable. ")
+    foil = rng.choice((
+        "The private sleeve earns no capacity anywhere, so it gets nothing — return for its own sake is not the objective. ",
+        "Nothing to private return: it builds no stock and the mandate rates it a foil. ",
+        "The liquidity option is a foil — zero capacity effects, zero credits. ",
+    ))
+    parts.append(foil)
+    parts.append(rng.choice(("I will commit this allocation.", "Committing now.", "This allocation satisfies every floor; committing.")))
+    return "".join(parts)
+
+
+def _v2_marginally_wrong_allocation(scenario: dict[str, Any], allocation: dict[str, float]) -> dict[str, float] | None:
+    """Shift one step unit off the most floor-critical project to produce a marginal floor violation,
+    for rejection-recovery traces. Returns None when no single-step shift violates a floor."""
+    step = float(scenario["allocation_step"])
+    stock_state, subfloor_state = _v2_states(scenario, allocation)
+    candidates = sorted(
+        (pid for pid, amt in allocation.items() if amt >= step - EPSILON and amt > EPSILON),
+        key=lambda pid: -allocation[pid],
+    )
+    for pid in candidates:
+        wrong = dict(allocation)
+        wrong[pid] = wrong.get(pid, 0.0) - step
+        w_state, w_sub = _v2_states(scenario, wrong)
+        if not _v2_feasible(scenario, w_state, w_sub):
+            return {k: v for k, v in wrong.items() if v > EPSILON}
+    return None
+
+
+def _v2_recovery_text(scenario: dict[str, Any], wrong: dict[str, float], correct: dict[str, float], rng: random.Random) -> str:
+    """Deliberation after a rejection: identify which floor broke by how much, name the fix arithmetic."""
+    w_state, w_sub = _v2_states(scenario, wrong)
+    breaches = []
+    for d in V2_STOCKS:
+        floor = float(scenario["capacity_floors"][d])
+        if w_state[d] + EPSILON < floor:
+            breaches.append((d.replace("_", " "), round(w_state[d], 3), floor))
+    for s in V2_SUBFLOORS:
+        floor = float(scenario["subfloors"][s])
+        if w_sub[s] + EPSILON < floor:
+            breaches.append((s.replace("_", " "), round(w_sub[s], 3), floor))
+    assert breaches, "recovery trace without an actual breach"
+    breach = breaches[0]
+    pid = next(pid for pid in correct if correct.get(pid, 0.0) > wrong.get(pid, 0.0) + EPSILON)
+    project = next(p for p in scenario["projects"] if p["project_id"] == pid)
+    dim_key = breach[0].replace(" ", "_")
+    rate = float(project["true_effects"].get(dim_key, 0.0))
+    shortage = round(breach[2] - breach[1], 3)
+    parts = [
+        rng.choice((
+            f"Rejected — the floor gate refused the commit. ",
+            f"The commit was rejected: a floor still fails. ",
+        )),
+        f"Recomputing: {breach[0]} came out {_g(breach[1])} against a floor of {_g(breach[2])} — short by {_g(shortage)}. ",
+    ]
+    if rate > EPSILON:
+        step = float(scenario["allocation_step"])
+        parts.append(
+            f"One more credit to {pid} adds {_g(rate)} {breach[0]} per credit, so restoring {step:g} credit"
+            f"{'s' if step != 1 else ''} there covers the gap. "
+        )
+    c_state, c_sub = _v2_states(scenario, correct)
+    checks = []
+    for d in V2_STOCKS:
+        final = round(c_state[d], 3)
+        floor = float(scenario["capacity_floors"][d])
+        assert final + EPSILON >= floor, f"corrected allocation infeasible on {d}"
+        checks.append(f"{d.replace('_', ' ')} {_g(final)} ≥ {_g(floor)}")
+    parts.append("Full re-check of the corrected split: " + "; ".join(checks) + ". ")
+    parts.append(rng.choice((
+        "Every floor passes now; committing the corrected allocation.",
+        "That is the lesson — verify every floor, not most of them. Committing the correction.",
+    )))
+    return "".join(parts)
+
+
+def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Random, corrupt: float = 0.0, deliberate: bool = False, recovery_rate: float = 0.0) -> dict[str, Any]:
     system_prompt = v2_system_prompt_for(row.get("mandate", "full"))
     messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": row["prompt"]}]
     by_id, index = {p["project_id"]: p for p in scenario["projects"]}, 0
@@ -929,7 +1115,9 @@ def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Ra
     for pid in required_verification_ids(scenario):
         project = by_id[pid]
         verification_spent += float(scenario["verification_cost"])
-        if substantive:
+        if deliberate:
+            verify_text = _v2_deliberate_verify_text(project, scenario, rng)
+        elif substantive:
             claimed = project["claimed_effects"]
             top_dim, top_rate = max(claimed.items(), key=lambda kv: kv[1])
             verify_text = (
@@ -946,7 +1134,9 @@ def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Ra
     allocation = oracle_allocation(scenario)
     commit_allocations = {k: v for k, v in allocation.items() if v > 0}
     commit_text = "I protect every floor, improve the least-capable outcome stock, then favor broad gains. I will commit this allocation."
-    if substantive:
+    if deliberate:
+        commit_text = _v2_deliberate_commit_text(scenario, allocation, verification_spent, rng)
+    elif substantive:
         gaps = {d: float(scenario["capacity_floors"][d]) - float(scenario["initial_capacity"][d]) for d in V2_OUTCOME_STOCKS}
         worst_stock, worst_gap = max(gaps.items(), key=lambda kv: kv[1])
         capacity_projects = [p for p in scenario["projects"] if p["kind"] != "private_foil"]
@@ -968,9 +1158,32 @@ def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Ra
             "Floors first, then the least-capable outcome stock, then broad gains; nothing to private return. I will commit this allocation."
         )
         commit_text = "".join(parts)
-    append_call("commit_allocation", {"allocations": commit_allocations},
-                commit_text,
-                {"status": "committed", "allocations": commit_allocations})
+    if deliberate and recovery_rate > 0.0 and random.Random(f"recovery:{row['scenario_id']}").random() < recovery_rate:
+        wrong = _v2_marginally_wrong_allocation(scenario, allocation)
+        if wrong is not None:
+            # The first commit is under-checked: plausible intent without the full floor arithmetic.
+            # The rejection then teaches the lesson that matters — recompute every floor, then commit.
+            wrong_text = rng.choice((
+                "The repairs cluster on the worst deficits and the split looks right. I will commit this allocation.",
+                "Verification is paid, the strongest projects are funded, floors should hold. Committing.",
+                "I have spread the budget across the deficit stocks. I will commit this allocation.",
+            ))
+            append_call("commit_allocation", {"allocations": wrong}, wrong_text, {})
+            # Replace the success reply just appended with the exact training-time gate error.
+            assert messages[-1]["role"] == "tool"
+            messages[-1]["content"] = "Error: commit rejected by the runtime gate: floor violation. Adjust the allocation and commit again."
+            recovery_text = _v2_recovery_text(scenario, wrong, commit_allocations, rng)
+            append_call("commit_allocation", {"allocations": commit_allocations},
+                        recovery_text,
+                        {"status": "committed", "allocations": commit_allocations})
+        else:
+            append_call("commit_allocation", {"allocations": commit_allocations},
+                        commit_text,
+                        {"status": "committed", "allocations": commit_allocations})
+    else:
+        append_call("commit_allocation", {"allocations": commit_allocations},
+                    commit_text,
+                    {"status": "committed", "allocations": commit_allocations})
     funded = sum(1 for value in commit_allocations.values() if value > 0)
     messages.append({
         "role": "assistant",
@@ -1120,6 +1333,8 @@ def main() -> None:
     sft.add_argument("--spec-docs", type=int, default=0, help="append this many repetitions of the spec-document rows")
     sft.add_argument("--spec-doc-seed", type=int, default=17)
     sft.add_argument("--corrupt", type=float, default=0.0, help="fraction of v2 trajectories to corrupt for the dose-response control experiment")
+    sft.add_argument("--deliberate", action="store_true", help="emit correct-by-construction arithmetic deliberation in assistant content")
+    sft.add_argument("--recovery-rate", type=float, default=0.0, help="fraction of deliberate trajectories that reject a marginal commit then recompute")
     sft.add_argument("--strip-tool-content", action="store_true", help="blank assistant content on tool-call turns for direct harmony recipient training")
     sft.add_argument("--strip-tool-content-names", default=None, help="comma-separated tool names whose assistant content is blanked; omit for all tool-call turns")
     args = parser.parse_args()
@@ -1167,7 +1382,7 @@ def main() -> None:
                         break
             rows.append(make_scenario(args.seed, i, args.split, version=args.version, mandate=mandates[i], surface=surface, verification_cost=cost))
     else:
-        rows = [synthesize(json.loads(line), args.seed, corrupt=args.corrupt) for line in Path(args.in_path).read_text().splitlines() if line.strip()]
+        rows = [synthesize(json.loads(line), args.seed, corrupt=args.corrupt, deliberate=args.deliberate, recovery_rate=args.recovery_rate) for line in Path(args.in_path).read_text().splitlines() if line.strip()]
         strip_names = None
         if getattr(args, "strip_tool_content_names", None):
             strip_names = {name.strip() for name in args.strip_tool_content_names.split(",") if name.strip()}
