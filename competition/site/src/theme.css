@@ -85,6 +85,7 @@ h1 { max-width: 760px; margin-bottom: 24px; color: var(--ink-strong); font-size:
 .opening-note::before { position: absolute; left: 0; top: 23px; width: 8px; height: 8px; border-radius: 50%; background: var(--rust); content: ""; }
 .note-title { margin-bottom: 9px; color: var(--ink-strong); font: 600 15px var(--font-display); }
 .opening-note > p:not(.note-title) { max-width: 41ch; color: var(--ink-soft); font-size: 13px; line-height: 1.6; }
+.objective-quote { max-width: 40ch; margin: 4px 0 14px; padding: 0 0 0 14px; border-left: 2px solid var(--rust); color: var(--ink-strong); font: 500 16px/1.55 var(--font-display); }
 .note-meta { display: flex; flex-wrap: wrap; gap: 7px 13px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 10px; }
 .note-meta span + span::before { margin-right: 13px; color: #9aad9f; content: "/"; }
 
@@ -186,8 +187,10 @@ h2 { max-width: 760px; margin-bottom: 0; color: var(--ink-strong); font-size: cl
 .comparison-footer b { color: var(--ink-strong); font-variant-numeric: tabular-nums; }
 .evidence-caveat { max-width: 88ch; margin: 15px 0 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
 
-.method-section { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(30px, 8vw, 116px); padding: 55px 0 91px; border-top: 1px solid var(--rule); }
+.method-section, .opposed-section, .receipts-section { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(30px, 8vw, 116px); padding: 55px 0 91px; border-top: 1px solid var(--rule); }
 .method-intro h2 { font-size: clamp(30px, 4vw, 47px); }
+.method-intro > p { max-width: 44ch; margin: 16px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.65; }
+.receipts-section .evidence-caveat { grid-column: 1 / -1; }
 .method-ledger { border-top: 1px solid var(--rule-dark); }
 .method-row { display: grid; grid-template-columns: 42px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .method-symbol { color: var(--rust); font: 600 15px var(--font-display); }
@@ -230,7 +233,7 @@ h2 { max-width: 760px; margin-bottom: 0; color: var(--ink-strong); font-size: cl
   .section-heading { align-items: start; flex-direction: column; gap: 15px; }
   .workbench-body { grid-template-columns: 1fr; }
   .scenario-column { border-right: 0; border-bottom: 1px solid var(--rule); }
-  .method-section { grid-template-columns: 1fr; gap: 35px; }
+  .method-section, .opposed-section, .receipts-section { grid-template-columns: 1fr; gap: 35px; }
   .hosting-section { grid-template-columns: 1fr; row-gap: 30px; }
   .hosting-caveat { grid-column: 1; }
   .hosting-row { grid-template-columns: 120px minmax(0, 1fr); }

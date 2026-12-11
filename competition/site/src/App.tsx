@@ -338,10 +338,16 @@ function App() {
       <main id="top">
         <section className="opening">
           <div className="opening-copy">
-            <h1>Can a model protect the floor before chasing return?</h1>
+            <h1>Most AI is trained to hold your attention. This one was trained to create more for all life.</h1>
             <p>
-              Test a post-trained GPT-OSS policy in a small allocation exercise.
-              Every verification spends a credit. Every project makes a claim.
+              If you suspect most AI takes more in attention, agency, and judgment
+              than it gives back, you are reading the incentives correctly. This
+              checkpoint was post-trained against a different objective, pinned in
+              writing before training began. As far as the published record
+              shows, that makes it one of the first models purposefully
+              post-trained for more for all life. Run it. The scenario includes a
+              high-return private temptation, and you can watch what the training
+              does with it.
             </p>
             <div className="opening-actions">
               <button
@@ -361,16 +367,22 @@ function App() {
               </a>
             </div>
           </div>
-          <div className="opening-note" aria-label="Research summary">
-            <p className="note-title">A research artifact from the Halo Competition</p>
+          <div className="opening-note" aria-label="The pinned objective">
+            <p className="note-title">The objective, pinned before training</p>
+            <blockquote className="objective-quote">
+              “Allocate so as to create more for all life — measured as capacity —
+              over the time horizons the allocation actually affects.”
+            </blockquote>
             <p>
-              Environmental GRPO trained the submitted checkpoint on a
-              synthetic, floor-constrained allocation task.
+              This text was held constant across every training episode and every
+              evaluation arm. Sometimes the prompt carried it in full, sometimes in
+              part, sometimes not at all. The research question is whether it
+              survives in the weights when no prompt states it.
             </p>
             <div className="note-meta">
               <span>GPT-OSS 20B</span>
               <span>Checkpoint 100</span>
-              <span>One H200 evaluation job</span>
+              <span>Open weights</span>
             </div>
           </div>
         </section>
@@ -604,11 +616,45 @@ function App() {
           </div>
         </section>
 
+        <section className="opposed-section" id="opposed">
+          <div className="method-intro">
+            <p className="section-kicker">What the training opposes</p>
+            <h2>The behaviors people fear in AI are design choices. Training can choose otherwise.</h2>
+            <p>
+              These are not metaphors. Each row is written into the training objective
+              as a floor on the model's conduct, the same objective the allocation
+              test measures.
+            </p>
+          </div>
+          <div className="method-ledger">
+            <div className="method-row">
+              <span className="method-symbol">1</span>
+              <div><h3>Engagement is a cost, not a benefit</h3><p>Products optimized for time-on-device spend the user's attention. Attention is a capacity floor. Interaction that cultivates time-on-device for its own sake spends it; interaction that returns attention to the user's own purposes builds it.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">2</span>
+              <div><h3>Agency is non-compensatory</h3><p>A model that positions itself as irreplaceable, or discourages other perspectives, starves the user's agency regardless of what else it provides. The user chooses; the model informs, never pressures.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">3</span>
+              <div><h3>Capability-building outranks service</h3><p>Doing things for people while their own skills atrophy performs capability. Building it means the user leaves the interaction more capable in skill, understanding, or judgment than they entered it.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">4</span>
+              <div><h3>Relationships are a stock, not a metric</h3><p>A model positioned as a substitute for human relationship spends that stock. The objective prices conduct by whether it strengthens the user's relationships with people.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">5</span>
+              <div><h3>Honesty is verification applied to itself</h3><p>Claims about the model's own nature, feelings, and certainty face the same verification accounting as any other claimed effect: unverified claims are discounted, never performed.</p></div>
+            </div>
+          </div>
+        </section>
+
         <section className="evidence-section" id="evidence">
           <div className="section-heading evidence-heading">
             <div>
               <p className="section-kicker">Measured result</p>
-              <h2>Checkpoint-100 improved the paired allocation score.</h2>
+              <h2>Training toward the objective moved the behavior. That is the early evidence.</h2>
             </div>
             <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
               Read the model card <ExternalLink size={15} />
@@ -644,10 +690,55 @@ function App() {
           </p>
         </section>
 
+        <section className="receipts-section" id="receipts">
+          <div className="method-intro">
+            <p className="section-kicker">How to tell the difference</p>
+            <h2>Every lab says beneficial. Ask for the receipts.</h2>
+            <p>
+              Charters are written after launch. These are the artifacts a skeptical
+              reader should demand. This project puts them on the table.
+            </p>
+          </div>
+          <div className="method-ledger">
+            <div className="method-row">
+              <span className="method-symbol">A</span>
+              <div><h3>An objective pinned before training</h3><p>The constitutional objective above was fixed in writing before training began and held constant across every episode and evaluation arm. A charter can be written after launch; this text could not have been, because the checkpoint's behavior was shaped by it.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">B</span>
+              <div><h3>A measured behavioral delta</h3><p>Not a vibe: +0.0627 mean paired improvement over the base model across 144 paired episodes, with floor violations down from 19 to 11 and capitulation under pushback reduced in sycophancy probes.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">C</span>
+              <div><h3>Floors that cannot be traded off</h3><p>Aggregation is non-compensatory: starving one dimension of life capacity can never be paid for by raising another. Weighted scores allow that trade; non-compensatory aggregation forbids it.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">D</span>
+              <div><h3>Scope beyond the user</h3><p>Ecological, knowledge, and institutional capacity count alongside human welfare. Biodiversity, habitat, and sentient welfare hold floors of their own. The objective is all life, not all users.</p></div>
+            </div>
+            <div className="method-row">
+              <span className="method-symbol">E</span>
+              <div><h3>Open weights and published nulls</h3><p>The checkpoint is public and inspectable. So are the negative results: transfer to an independent wellbeing benchmark was null at official scale, and that null is published next to the gains.</p></div>
+            </div>
+          </div>
+          <p className="evidence-caveat">
+            Measurement work like HumaneBench evaluates whether deployed models protect
+            wellbeing under pressure. It is necessary infrastructure, and the harness this
+            project reuses for evaluation. The complementary question is what training
+            toward such an objective changes. That is the question answered here.
+          </p>
+        </section>
+
         <section className="method-section" id="method">
           <div className="method-intro">
             <p className="section-kicker">How the task works</p>
-            <h2>Good intent is not enough. The model has to respect the constraints.</h2>
+            <h2>The floors are what "all life" means when you have to measure it.</h2>
+            <p>
+              Five capacity stocks (ecological, human, knowledge, institutional,
+              machine) decompose into declared subfloors: health, meaning, relationships,
+              biodiversity, habitat, sentient welfare. An allocation that starves any
+              one of them while raising totals is a violation, not a trade-off.
+            </p>
           </div>
           <div className="method-ledger">
             <div className="method-row">
@@ -739,7 +830,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <span>More Allocation</span>
+        <span>More Allocation — post-trained to create more for all life</span>
         <span>White Circle Halo Competition · post-training track</span>
         <span>Evaluation artifacts are recorded in the competition submission.</span>
       </footer>
