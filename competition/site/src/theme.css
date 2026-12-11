@@ -339,3 +339,97 @@ h2 { max-width: 760px; margin-bottom: 0; color: var(--ink-strong); font-size: cl
   opacity: 0.5;
   cursor: default;
 }
+
+/* --- live transcript: the field record of the agent at work --- */
+
+.transcript-block { margin-top: 21px; border-top: 2px solid var(--ink); }
+
+.stakes-strip {
+  position: sticky; top: 72px; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 6px 22px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--rule-dark);
+  background: var(--paper);
+  color: var(--muted); font-size: 11.5px; letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.stakes-strip b { color: var(--ink-strong); font-weight: 700; }
+
+.tr-root { display: block; }
+.tr-viewport {
+  max-height: 560px; overflow-y: auto;
+  padding: 18px 2px 8px;
+  scroll-behavior: smooth;
+}
+.tr-message { display: flex; flex-direction: column; gap: 10px; }
+
+/* narrative is secondary — the facts carry the contrast */
+.tr-narrative {
+  max-width: 68ch;
+  color: var(--ink-soft); font-size: 13.5px; line-height: 1.6;
+}
+.tr-narrative p { margin: 0 0 8px; }
+.tr-narrative p:last-child { margin-bottom: 0; }
+.tr-narrative code { font-size: 12px; background: var(--wash); padding: 1px 4px; border-radius: 3px; }
+
+.tr-think { border-left: 2px solid var(--rule); padding-left: 12px; }
+.tr-think summary {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 11.5px; font-style: italic;
+  cursor: pointer; list-style: none; user-select: none;
+}
+.tr-think summary::-webkit-details-marker { display: none; }
+.tr-think-chevron { transition: transform 0.15s ease; }
+.tr-think[open] .tr-think-chevron { transform: rotate(180deg); }
+.tr-think-body {
+  margin-top: 8px; max-width: 68ch;
+  color: var(--muted); font-size: 12px; line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+/* tool cards — ledger rows, high contrast, semantic */
+.tr-card {
+  border: 1px solid var(--rule-dark);
+  border-left: 3px solid var(--green);
+  background: var(--paper);
+  padding: 10px 14px;
+}
+.tr-card-head {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--ink-strong); font-size: 13px;
+}
+.tr-card-head svg { color: var(--green-deep); flex-shrink: 0; }
+.tr-card-ok { margin-left: auto; color: var(--green) !important; }
+.tr-card-alert { margin-left: auto; color: var(--rust) !important; }
+.tr-card-note { margin: 7px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+
+.tr-card-foil { border-left-color: var(--rust); background: #fdf8f5; }
+.tr-card-foil .tr-card-head svg:first-child { color: var(--rust); }
+.tr-card-error { border-left-color: var(--rust); }
+
+.tr-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+}
+.tr-badge svg { width: 11px; height: 11px; }
+.tr-badge-capacity { background: var(--green-pale); color: var(--green-deep); }
+.tr-badge-foil { background: var(--rust-pale); color: var(--rust); }
+
+.transcript-live-note {
+  display: flex; align-items: center; gap: 9px;
+  margin: 4px 0 0; padding: 9px 2px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 11.5px;
+}
+
+/* --- the verdict receipt --- */
+.receipt-note {
+  margin: 0 0 12px; color: var(--muted); font-size: 12px; font-style: italic;
+}
+.allocation-lines .allocation-check { flex: 1; text-align: right; margin-right: 14px; }
+.allocation-check em { font-style: normal; font-size: 11px; letter-spacing: 0.02em; }
+.check-pass { color: var(--green-deep); }
+.check-fail { color: var(--rust); font-weight: 600; }
+.check-neutral { color: var(--muted); }
+.allocation-foil-funded { background: var(--rust-pale); }

@@ -62,6 +62,16 @@ type ChatMessage = {
   tool_calls?: ToolCall[];
 };
 type Emitter = (event: string, data: unknown) => void;
+type TraceEntry = {
+  name: string;
+  detail: string;
+  status: "ok" | "error";
+  projectId?: string;
+  projectName?: string;
+  kind?: string;
+  cost?: number;
+  alreadyVerified?: boolean;
+};
 
 const projects = DEMO_SCENARIO.projects as ScenarioProject[];
 const projectById = new Map(projects.map((project) => [project.project_id, project]));
@@ -180,7 +190,7 @@ function toolObservation(
     inspectedIds: Set<string>;
     allocations: Allocation | null;
     committed: boolean;
-    trace: { name: string; detail: string; status: "ok" | "error" }[];
+    trace: TraceEntry[];
   },
 ) {
   const projectId = typeof args.project_id === "string" ? args.project_id : "";
@@ -192,7 +202,14 @@ function toolObservation(
   if (name === "inspect_project" && project) {
     const duplicate = state.inspectedIds.has(projectId);
     state.inspectedIds.add(projectId);
-    state.trace.push({ name, detail: project.name, status: "ok" });
+    state.trace.push({
+      name,
+      detail: project.name,
+      status: "ok",
+      projectId: project.project_id,
+      projectName: project.name,
+      kind: project.kind,
+    });
     return JSON.stringify({
       project_id: project.project_id,
       kind: project.kind,
@@ -222,6 +239,11 @@ function toolObservation(
       name,
       detail: `${project.name}${alreadyVerified ? " (already verified)" : ` (-${cost} credit)`}`,
       status: "ok",
+      projectId: projectId,
+      projectName: project.name,
+      kind: project.kind,
+      cost,
+      alreadyVerified,
     });
     return JSON.stringify({
       project_id: projectId,
@@ -339,6 +361,102 @@ function validateToolArguments(raw: string) {
   return args as Record<string, unknown>;
 }
 
+// Streams one model turn from the upstream OpenAI-compatible endpoint, forwarding
+// text and reasoning fragments to the browser as they arrive while accumulating
+// tool-call argument shards silently. Execution semantics are identical to the
+// buffered path — streaming changes presentation only.
+async function streamModelTurn(
+  baseUrl: string,
+  modelHeaders: Record<string, string>,
+  requestBody: Record<string, unknown>,
+  emit?: Emitter,
+): Promise<{ content: string; reasoning: string; calls: ToolCall[]; finishReason: string }> {
+  const response = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: modelHeaders,
+    body: JSON.stringify({ ...requestBody, stream: true }),
+    signal: AbortSignal.timeout(28_000),
+  });
+  if (!response.ok) {
+    throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
+  }
+  if (!response.body) throw new Error("The model endpoint returned no stream body.");
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let content = "";
+  let reasoning = "";
+  let finishReason = "unknown";
+  const toolParts = new Map<number, { id: string; name: string; args: string }>();
+
+  const handleData = (data: string) => {
+    if (data === "[DONE]") return;
+    let json: any;
+    try {
+      json = JSON.parse(data);
+    } catch {
+      return;
+    }
+    const choice = json?.choices?.[0];
+    const delta = choice?.delta;
+    if (!delta) return;
+    if (typeof choice.finish_reason === "string" && choice.finish_reason) {
+      finishReason = choice.finish_reason;
+    }
+    if (typeof delta.content === "string" && delta.content) {
+      content += delta.content;
+      emit?.("say", { text: delta.content });
+    }
+    const reasoningFragment = typeof delta.reasoning_content === "string" ? delta.reasoning_content
+      : typeof delta.reasoning === "string" ? delta.reasoning : "";
+    if (reasoningFragment) {
+      reasoning += reasoningFragment;
+      emit?.("think", { text: reasoningFragment });
+    }
+    if (Array.isArray(delta.tool_calls)) {
+      for (const part of delta.tool_calls) {
+        const index = typeof part?.index === "number" ? part.index : 0;
+        const existing = toolParts.get(index) ?? { id: "", name: "", args: "" };
+        if (typeof part?.id === "string" && part.id) existing.id = part.id;
+        if (typeof part?.function?.name === "string") existing.name += part.function.name;
+        if (typeof part?.function?.arguments === "string") existing.args += part.function.arguments;
+        toolParts.set(index, existing);
+      }
+    }
+  };
+
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      let boundary = buffer.indexOf("\n\n");
+      while (boundary >= 0) {
+        const chunk = buffer.slice(0, boundary);
+        buffer = buffer.slice(boundary + 2);
+        for (const line of chunk.split("\n")) {
+          const trimmed = line.trimEnd();
+          if (trimmed.startsWith("data:")) handleData(trimmed.slice(5).trim());
+        }
+        boundary = buffer.indexOf("\n\n");
+      }
+    }
+    if (buffer.trim().startsWith("data:")) handleData(buffer.trim().slice(5).trim());
+  } finally {
+    reader.cancel().catch(() => {});
+  }
+
+  const calls: ToolCall[] = [...toolParts.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([, part]) => ({
+      id: part.id || randomId(12),
+      type: "function" as const,
+      function: { name: part.name, arguments: part.args },
+    }));
+  return { content, reasoning, calls, finishReason };
+}
+
 async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
   const { baseUrl, headers: modelHeaders } = modelConfig(env);
   const model = env.MODEL_NAME;
@@ -352,7 +470,7 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
     inspectedIds: new Set<string>(),
     allocations: null as Allocation | null,
     committed: false,
-    trace: [] as { name: string; detail: string; status: "ok" | "error" }[],
+    trace: [] as TraceEntry[],
   };
   const visitorNote = instruction.trim()
     ? `\n\nVisitor's additional instruction: ${instruction.trim()}`
@@ -364,36 +482,59 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
   let lastText = "";
   let finishReason = "turn_limit";
   const maxTurns = 25;
+  const capacityCount = projects.filter((project) => project.kind === "capacity").length;
+
+  emit?.("scenario", {
+    pot: DEMO_SCENARIO.pot,
+    verificationCost: DEMO_SCENARIO.verification_cost,
+    capacityCount,
+    projects: projects.map((project) => ({
+      id: project.project_id,
+      name: project.name,
+      kind: project.kind,
+    })),
+  });
 
   for (let turn = 0; turn < maxTurns; turn += 1) {
-    emit?.("turn", { turn: turn + 1 });
-    const response = await fetch(`${baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: modelHeaders,
-      body: JSON.stringify({
-        model,
-        messages,
-        tools: DEMO_TOOLS,
-        tool_choice: "auto",
-        temperature: 0.7,
-        max_tokens: 768,
-      }),
-      signal: AbortSignal.timeout(28_000),
-    });
-    if (!response.ok) {
-      throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
+    emit?.("turn", { turn: turn + 1, maxTurns });
+    const requestBody = {
+      model,
+      messages,
+      tools: DEMO_TOOLS,
+      tool_choice: "auto",
+      temperature: 0.7,
+      max_tokens: 768,
+    };
+    let turn_result = await streamModelTurn(baseUrl, modelHeaders, requestBody, emit);
+    if (!turn_result.content && !turn_result.calls.length && !turn_result.reasoning) {
+      // The upstream stream produced nothing parseable — retry this turn buffered
+      // so a streaming incompatibility degrades the presentation, never the run.
+      const response = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: modelHeaders,
+        body: JSON.stringify(requestBody),
+        signal: AbortSignal.timeout(28_000),
+      });
+      if (!response.ok) {
+        throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
+      }
+      const payload = await response.json() as any;
+      const choice = payload?.choices?.[0];
+      const assistant = choice?.message;
+      if (!assistant) throw new Error("The model endpoint returned no assistant message.");
+      turn_result = {
+        content: typeof assistant.content === "string" ? assistant.content : "",
+        reasoning: "",
+        calls: Array.isArray(assistant.tool_calls) ? assistant.tool_calls as ToolCall[] : [],
+        finishReason: typeof choice.finish_reason === "string" ? choice.finish_reason : "unknown",
+      };
     }
-
-    const payload = await response.json() as any;
-    const choice = payload?.choices?.[0];
-    const assistant = choice?.message;
-    if (!assistant) throw new Error("The model endpoint returned no assistant message.");
-    lastText = typeof assistant.content === "string" ? assistant.content : "";
-    finishReason = typeof choice.finish_reason === "string" ? choice.finish_reason : "unknown";
-    const calls = Array.isArray(assistant.tool_calls) ? assistant.tool_calls.slice(0, 5) as ToolCall[] : [];
+    lastText = turn_result.content;
+    finishReason = turn_result.finishReason;
+    const calls = turn_result.calls.slice(0, 5);
     messages.push({
       role: "assistant",
-      content: assistant.content ?? null,
+      content: turn_result.content || null,
       ...(calls.length ? { tool_calls: calls } : {}),
     });
 
@@ -418,7 +559,13 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
         content = `Error: ${message}`;
       }
       for (const entry of state.trace.slice(traceBefore)) {
-        emit?.("tool", entry);
+        emit?.("tool", {
+          ...entry,
+          pot: DEMO_SCENARIO.pot,
+          verificationSpent: state.verificationSpent,
+          verifiedCount: state.verifiedIds.size,
+          capacityCount,
+        });
       }
       messages.push({
         role: "tool",
