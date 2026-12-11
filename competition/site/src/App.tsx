@@ -306,7 +306,6 @@ function App() {
     setNeedsPayment(false);
     setLoginRequired(false);
     try {
-      const runBody = { instruction, ...(claimToken ? { claimToken } : {}), turnstileToken: turnstileToken.current };
       let response: (TestResult & { warming?: boolean; error?: string; needsPayment?: boolean; invalidToken?: boolean; paused?: boolean }) | null = null;
       const warmStart = Date.now();
       const warmMessage = () => {
@@ -315,6 +314,7 @@ function App() {
       };
       if (useLegacy) {
         for (let attempt = 0; attempt < 26; attempt += 1) {
+          const runBody = { instruction, ...(claimToken ? { claimToken } : {}), turnstileToken: turnstileToken.current };
           response = await requestFunction<TestResult & { warming?: boolean; error?: string }>("POST", runBody);
           if (!response.warming) break;
           setError(warmMessage());
@@ -324,6 +324,9 @@ function App() {
         for (let attempt = 0; attempt < 26; attempt += 1) {
           setTranscript(emptyTranscript);
           setRunStartedAt(Date.now());
+          // Read the widget token per attempt: warm-up can outlive the 300-second
+          // token expiry, and a consumed token is never valid twice.
+          const runBody = { instruction, ...(claimToken ? { claimToken } : {}), turnstileToken: turnstileToken.current };
           try {
             response = await streamRun(
               runBody,
@@ -333,7 +336,9 @@ function App() {
           } catch (streamFailure) {
             // Infra failures mid-stream (cold-compile timeouts, proxy drops) refund
             // the run server-side, so they are retried like the warming state rather
-            // than costing the visitor their run.
+            // than costing the visitor their run. The failed attempt consumed the
+            // Turnstile token, so reset the widget for a fresh one.
+            resetTurnstile();
             setError(warmMessage());
             await wait(20_000);
             continue;

@@ -330,8 +330,13 @@
         {%- if last_tool_call.name is none %}
             {{- raise_exception("Message has tool role, but there was no previous assistant message with a tool call!") }}
         {%- endif %}
+        {#- Concatenating the tojson Markup into the structure literals would HTML-escape
+            them (&lt;|channel|&gt;), garbling every tool response the model sees, so the
+            harmony tokens render in separate output statements from the JSON payload. #}
         {{- "<|start|>functions." + last_tool_call.name }}
-        {{- " to=assistant<|channel|>commentary<|message|>" + message.content|tojson + "<|end|>" }}
+        {{- " to=assistant<|channel|>commentary<|message|>" }}
+        {{- message.content|tojson }}
+        {{- "<|end|>" }}
     {%- else -%}
         {{- "<|start|>user<|message|>" + message.content + "<|end|>" }}
     {%- endif -%}
