@@ -40,7 +40,7 @@ type TestResult = {
   floorChecks: { id: string; label: string; value: number; floor: number; met: boolean }[];
 };
 
-const apiBase = (import.meta.env.VITE_API_URL ?? import.meta.env.VITE_SUPABASE_URL)?.replace(/\/+$/, "");
+const apiBase = (import.meta.env.VITE_API_URL ?? import.meta.env.VITE_SUPABASE_URL ?? "https://more-allocation-demo.hardwoodstablecoin.workers.dev")?.replace(/\/+$/, "");
 const legacyAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const useLegacy = Boolean(!import.meta.env.VITE_API_URL && legacyAnonKey);
 const statusUrl = apiBase ? (useLegacy ? `${apiBase}/functions/v1/model-test` : apiBase) : null;
