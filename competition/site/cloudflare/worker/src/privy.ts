@@ -6,9 +6,10 @@ export interface EnvPrivy {
 
 let cachedKeys: { keys: any[]; fetchedAt: number } | null = null;
 
-async function getJwks(): Promise<any[]> {
+async function getJwks(appId: string): Promise<any[]> {
   if (cachedKeys && Date.now() - cachedKeys.fetchedAt < 3600_000) return cachedKeys.keys;
-  const res = await fetch("https://auth.privy.io/.well-known/jwks.json");
+  // Privy signs per app — the JWKS lives under the app's own path on api.privy.io.
+  const res = await fetch(`https://api.privy.io/v1/apps/${appId}/jwks.json`);
   if (!res.ok) throw new Error("jwks-unreachable");
   const data: any = await res.json();
   cachedKeys = { keys: data.keys ?? [], fetchedAt: Date.now() };
@@ -30,7 +31,8 @@ export async function verifyPrivyToken(env: EnvPrivy, token: string): Promise<{ 
     const payload = JSON.parse(new TextDecoder().decode(b64urlDecode(parts[1])));
     if (payload.exp && payload.exp * 1000 < Date.now()) return null;
     if (env.PRIVY_APP_ID && payload.aud && payload.aud !== env.PRIVY_APP_ID) return null;
-    const keys = await getJwks();
+    if (!env.PRIVY_APP_ID) return null;
+    const keys = await getJwks(env.PRIVY_APP_ID);
     const jwk = keys.find((k: any) => k.kid === header.kid) ?? keys[0];
     if (!jwk) return null;
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);

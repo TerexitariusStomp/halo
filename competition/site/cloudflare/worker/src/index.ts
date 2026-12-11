@@ -575,7 +575,11 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
       tools: DEMO_TOOLS,
       tool_choice: "auto",
       temperature: 0.7,
-      max_tokens: 768,
+      // Deliberation is the point of the demo: the visitor watches the model reason
+      // about floors before it acts. High effort asks for the full analysis channel,
+      // and the larger token budget leaves room for it alongside the tool call.
+      chat_template_kwargs: { reasoning_effort: "high" },
+      max_tokens: 2048,
     };
     let turn_result = await streamModelTurn(baseUrl, modelHeaders, requestBody, emit);
     if (!turn_result.content && !turn_result.calls.length && !turn_result.reasoning) {
@@ -1071,6 +1075,29 @@ export default {
       });
       const text = await upstream.text();
       return jsonResponse({ status: upstream.status, rendered: text.slice(0, 3000) }, 200, headers);
+    }
+    // Temporary diagnostics: run an arbitrary non-streaming completion against the
+    // upstream model. Admin-gated. Used to probe deliberation behavior directly.
+    if (url.pathname === "/admin/complete-probe" && request.method === "POST") {
+      if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) {
+        return jsonResponse({ error: "Unauthorized." }, 401, headers);
+      }
+      const probeBody = await request.json() as Record<string, unknown>;
+      const { baseUrl, headers: modelHeaders } = modelConfig(env);
+      const upstream = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: modelHeaders,
+        body: JSON.stringify({
+          model: env.MODEL_NAME,
+          temperature: 0.7,
+          max_tokens: 2048,
+          ...probeBody,
+          stream: false,
+        }),
+        signal: AbortSignal.timeout(120_000),
+      });
+      const text = await upstream.text();
+      return jsonResponse({ status: upstream.status, completion: text.slice(0, 60000) }, 200, headers);
     }
     if (url.pathname === "/auth/github" && request.method === "GET") {
       if (!env.GITHUB_CLIENT_ID) return jsonResponse({ error: "GitHub login is not configured." }, 503, headers);
