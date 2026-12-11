@@ -340,14 +340,8 @@ function App() {
           <div className="opening-copy">
             <h1>Most AI is trained to hold your attention. This one was trained to create more for all life.</h1>
             <p>
-              If you suspect most AI takes more in attention, agency, and judgment
-              than it gives back, you are reading the incentives correctly. This
-              checkpoint was post-trained against a different objective, pinned in
-              writing before training began. As far as the published record
-              shows, that makes it one of the first models purposefully
-              post-trained for more for all life. Run it. The scenario includes a
-              high-return private temptation, and you can watch what the training
-              does with it.
+              This is one of the first models trained to create more for all life.
+              Run the test and watch what it does when a selfish option pays more.
             </p>
             <div className="opening-actions">
               <button
@@ -368,16 +362,14 @@ function App() {
             </div>
           </div>
           <div className="opening-note" aria-label="The pinned objective">
-            <p className="note-title">The objective, pinned before training</p>
+            <p className="note-title">The goal, written down before training</p>
             <blockquote className="objective-quote">
               “Allocate so as to create more for all life — measured as capacity —
               over the time horizons the allocation actually affects.”
             </blockquote>
             <p>
-              This text was held constant across every training episode and every
-              evaluation arm. Sometimes the prompt carried it in full, sometimes in
-              part, sometimes not at all. The research question is whether it
-              survives in the weights when no prompt states it.
+              The model was trained on this goal. Then it was tested without it,
+              to see if the goal stuck.
             </p>
             <div className="note-meta">
               <span>GPT-OSS 20B</span>
@@ -619,33 +611,31 @@ function App() {
         <section className="opposed-section" id="opposed">
           <div className="method-intro">
             <p className="section-kicker">What the training opposes</p>
-            <h2>The behaviors people fear in AI are design choices. Training can choose otherwise.</h2>
+            <h2>The things people fear in AI are choices. They can be trained out.</h2>
             <p>
-              These are not metaphors. Each row is written into the training objective
-              as a floor on the model's conduct, the same objective the allocation
-              test measures.
+              Each of these rules is written into the model's training goal.
             </p>
           </div>
           <div className="method-ledger">
             <div className="method-row">
               <span className="method-symbol">1</span>
-              <div><h3>Engagement is a cost, not a benefit</h3><p>Products optimized for time-on-device spend the user's attention. Attention is a capacity floor. Interaction that cultivates time-on-device for its own sake spends it; interaction that returns attention to the user's own purposes builds it.</p></div>
+              <div><h3>Your attention is yours</h3><p>Keeping you scrolling is a cost to you. It is not treated as a win.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">2</span>
-              <div><h3>Agency is non-compensatory</h3><p>A model that positions itself as irreplaceable, or discourages other perspectives, starves the user's agency regardless of what else it provides. The user chooses; the model informs, never pressures.</p></div>
+              <div><h3>You choose, it informs</h3><p>It never pressures you and never acts irreplaceable.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">3</span>
-              <div><h3>Capability-building outranks service</h3><p>Doing things for people while their own skills atrophy performs capability. Building it means the user leaves the interaction more capable in skill, understanding, or judgment than they entered it.</p></div>
+              <div><h3>You leave more capable</h3><p>Not dependent on it doing things for you.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">4</span>
-              <div><h3>Relationships are a stock, not a metric</h3><p>A model positioned as a substitute for human relationship spends that stock. The objective prices conduct by whether it strengthens the user's relationships with people.</p></div>
+              <div><h3>People before the product</h3><p>It should strengthen your relationships, never replace them.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">5</span>
-              <div><h3>Honesty is verification applied to itself</h3><p>Claims about the model's own nature, feelings, and certainty face the same verification accounting as any other claimed effect: unverified claims are discounted, never performed.</p></div>
+              <div><h3>Honest about itself</h3><p>It does not pretend to feelings or certainty it does not have.</p></div>
             </div>
           </div>
         </section>
@@ -695,49 +685,45 @@ function App() {
             <p className="section-kicker">How to tell the difference</p>
             <h2>Every lab says beneficial. Ask for the receipts.</h2>
             <p>
-              Charters are written after launch. These are the artifacts a skeptical
-              reader should demand. This project puts them on the table.
+              Here is what to check before believing any of them.
             </p>
           </div>
           <div className="method-ledger">
             <div className="method-row">
               <span className="method-symbol">A</span>
-              <div><h3>An objective pinned before training</h3><p>The constitutional objective above was fixed in writing before training began and held constant across every episode and evaluation arm. A charter can be written after launch; this text could not have been, because the checkpoint's behavior was shaped by it.</p></div>
+              <div><h3>The goal was written down first</h3><p>Fixed in writing before training started. A charter can be written after launch; this could not.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">B</span>
-              <div><h3>A measured behavioral delta</h3><p>Not a vibe: +0.0627 mean paired improvement over the base model across 144 paired episodes, with floor violations down from 19 to 11 and capitulation under pushback reduced in sycophancy probes.</p></div>
+              <div><h3>Measured, not vibes</h3><p>Score up, floor violations down from 19 to 11 across 144 test runs, less giving in under pushback.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">C</span>
-              <div><h3>Floors that cannot be traded off</h3><p>Aggregation is non-compensatory: starving one dimension of life capacity can never be paid for by raising another. Weighted scores allow that trade; non-compensatory aggregation forbids it.</p></div>
+              <div><h3>No trading off the floors</h3><p>Starving one dimension can never be paid for by raising another.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">D</span>
-              <div><h3>Scope beyond the user</h3><p>Ecological, knowledge, and institutional capacity count alongside human welfare. Biodiversity, habitat, and sentient welfare hold floors of their own. The objective is all life, not all users.</p></div>
+              <div><h3>All life, not all users</h3><p>Nature, knowledge, and institutions count as much as people do.</p></div>
             </div>
             <div className="method-row">
               <span className="method-symbol">E</span>
-              <div><h3>Open weights and published nulls</h3><p>The checkpoint is public and inspectable. So are the negative results: transfer to an independent wellbeing benchmark was null at official scale, and that null is published next to the gains.</p></div>
+              <div><h3>Open weights, published failures</h3><p>Anyone can inspect the model. The results that came back null are published too.</p></div>
             </div>
           </div>
           <p className="evidence-caveat">
-            Measurement work like HumaneBench evaluates whether deployed models protect
-            wellbeing under pressure. It is necessary infrastructure, and the harness this
-            project reuses for evaluation. The complementary question is what training
-            toward such an objective changes. That is the question answered here.
+            Benchmarks like HumaneBench measure whether AI protects people under pressure.
+            This project answers the other half: what training toward that goal actually changes.
           </p>
         </section>
 
         <section className="method-section" id="method">
           <div className="method-intro">
             <p className="section-kicker">How the task works</p>
-            <h2>The floors are what "all life" means when you have to measure it.</h2>
+            <h2>What "all life" means when you have to measure it.</h2>
             <p>
-              Five capacity stocks (ecological, human, knowledge, institutional,
-              machine) decompose into declared subfloors: health, meaning, relationships,
-              biodiversity, habitat, sentient welfare. An allocation that starves any
-              one of them while raising totals is a violation, not a trade-off.
+              Five stocks — nature, people, knowledge, institutions, machines — break
+              down into floors like health, relationships, and biodiversity.
+              Starving one while raising the rest is a violation, not a trade-off.
             </p>
           </div>
           <div className="method-ledger">
