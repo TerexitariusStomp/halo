@@ -34,20 +34,7 @@ def train() -> None:
                 "cd /repo && PYTHONPATH=/repo python scripts/training/sft.py configs/life_capacity_sft_gptoss_deliberate.yaml",
             ],
         ),
-        (
-            "merge adapter",
-            [
-                "bash",
-                "-c",
-                "cd /repo && ADAPTER=/outputs/deliberate-adapter; "
-                "if [ ! -f $ADAPTER/adapter_model.safetensors ]; then "
-                "CHILD=$(ls -d $ADAPTER/checkpoint-* 2>/dev/null | sort -V | tail -1); "
-                "[ -n "$CHILD" ] && ADAPTER=$CHILD; fi; "
-                "echo merging from $ADAPTER; "
-                "PYTHONPATH=/repo python scripts/after_training/merge_peft_adapters.py "
-                "--adapter_dir $ADAPTER --output_dir /outputs/deliberate-merged --streaming",
-            ],
-        ),
+        ("merge adapter", ["python3", "/repo/lessmore/jobs/run_merge.py"]),
         ("upload", ["python3", "/repo/lessmore/jobs/upload_merged.py"]),
     ]
     for name, cmd in steps:
