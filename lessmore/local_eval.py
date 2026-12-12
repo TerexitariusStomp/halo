@@ -8,6 +8,7 @@ intentionally slim and does not ship ``datasets``, ``trl``, ``ray``, ``backoff``
 
 import ast
 import asyncio
+import os
 import json
 import math
 from collections.abc import Callable
@@ -474,7 +475,26 @@ async def run_episode(
             assistant["reasoning_content"] = reasoning
         if calls:
             assistant["tool_calls"] = calls
-        messages.append(assistant)
+        # Training renders an assistant turn's content into the analysis channel ahead of its tool call, so
+        # a deliberating model is conditioned on seeing its own earlier analysis in later turns. vLLM strips
+        # generated analysis into the reasoning key and the harmony template ignores reasoning_content, which
+        # would leave every later turn in a context the training distribution never produces. Restoring the
+        # analysis into the forward-fed content reproduces the training-time rendering exactly.
+        forward = dict(assistant)
+        if reasoning and calls and os.environ.get("HALO_FORWARD_REASONING", "") == "1":
+            cleaned = reasoning
+            # vLLM's parser leaks the boundary literals of the raw harmony segments into the reasoning
+            # string ("analysis" at the head, "assistant" at the tail); strip them so the forward-fed
+            # content re-renders exactly like a training row's analysis segment.
+            if cleaned.startswith("analysis"):
+                cleaned = cleaned[len("analysis"):]
+            if cleaned.endswith("assistant"):
+                cleaned = cleaned[: -len("assistant")]
+            cleaned = cleaned.strip()
+            if cleaned:
+                forward["content"] = cleaned
+                forward.pop("reasoning_content", None)
+        messages.append(forward)
         visible_messages.append(assistant)
 
         if finish_reason == "length":
