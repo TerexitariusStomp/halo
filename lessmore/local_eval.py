@@ -469,7 +469,7 @@ async def run_episode(
         assistant = {"role": "assistant", "content": text}
         # Deliberation rides the analysis channel, which vLLM reports as reasoning_content. Record it for
         # measurement under a key the harmony template ignores, so forward-feeding is bit-identical to before.
-        reasoning = getattr(message, "reasoning_content", None)
+        reasoning = getattr(message, "reasoning_content", None) or getattr(message, "reasoning", None)
         if reasoning:
             assistant["reasoning_content"] = reasoning
         if calls:
