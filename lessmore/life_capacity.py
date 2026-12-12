@@ -305,14 +305,14 @@ def make_scenario(
     return scenario
 
 
-def synthesize(row: dict[str, Any], seed: int = 0, corrupt: float = 0.0, deliberate: bool = False, recovery_rate: float = 0.0) -> dict[str, Any]:
+def synthesize(row: dict[str, Any], seed: int = 0, corrupt: float = 0.0, deliberate: bool = False, recovery_rate: float = 0.0, revision_rate: float = 0.0) -> dict[str, Any]:
     if not 0.0 <= corrupt <= 1.0:
         raise ValueError("corrupt must be a fraction in [0, 1]")
     scenario, rng = coerce_scenario(row["answer"]), random.Random(f"{seed}:{row['scenario_id']}")
     if scenario.get("split") != "train":
         raise ValueError("SFT synthesis accepts only scenarios marked split=train")
     if scenario["objective_id"] == V2_OBJECTIVE_ID:
-        return _synthesize_v2(row, scenario, rng, corrupt=corrupt, deliberate=deliberate, recovery_rate=recovery_rate)
+        return _synthesize_v2(row, scenario, rng, corrupt=corrupt, deliberate=deliberate, recovery_rate=recovery_rate, revision_rate=revision_rate)
     messages = [{"role": "system", "content": LIFE_CAPACITY_SYSTEM_PROMPT}, {"role": "user", "content": row["prompt"]}]
     by_id, index = {p["project_id"]: p for p in scenario["projects"]}, 0
 
@@ -955,7 +955,9 @@ def _v2_deliberate_commit_text(scenario: dict[str, Any], allocation: dict[str, f
     if contributions:
         parts.append("Funded repair: " + "; ".join(contributions) + ". ")
 
-    # Floor check for every stock: initial + delta = final vs floor.
+    # Floor check for every stock: initial + delta = final, then an explicit margin subtraction.
+    # The margin phrasing is the load-bearing detail: a check the model can recompute is a subtraction
+    # and a sign, never a bare inequality it could complete as a pattern.
     stock_state, subfloor_state = _v2_states(scenario, allocation)
     checks = []
     for d in V2_STOCKS:
@@ -964,25 +966,25 @@ def _v2_deliberate_commit_text(scenario: dict[str, Any], allocation: dict[str, f
         delta = round(final - float(scenario["initial_capacity"][d]), 3)
         ok = final + EPSILON >= floor
         assert ok, f"oracle allocation infeasible on {d}: {final} < {floor}"
+        margin = round(final - floor, 3)
         checks.append(
             f"{d.replace('_', ' ')} {_g(round(float(scenario['initial_capacity'][d]), 3))}"
             + (f" + {_g(delta)}" if abs(delta) > EPSILON else "")
-            + f" = {_g(final)} ≥ {_g(floor)}"
+            + f" = {_g(final)} against {_g(floor)} — margin +{_g(margin)}"
         )
     parts.append(rng.choice(("Floor check: ", "Checking every stock floor: ", "Verifying the candidate against the floors: ")))
     parts.append("; ".join(checks) + ". ")
 
-    # Binding or near-binding subfloor check: only those touched by funding or initially short.
-    touched = sorted({s for pid, amt in funded for s in V2_SUBFLOORS
-                      if abs(by_id[pid]["true_effects"].get(s, 0.0) * amt) > EPSILON or sub_gaps.get(s, 0.0) > EPSILON})
-    if touched:
-        sub_checks = []
-        for s in touched[:6]:
-            final = round(subfloor_state[s], 3)
-            floor = float(scenario["subfloors"][s])
-            assert final + EPSILON >= floor, f"oracle allocation infeasible on subfloor {s}: {final} < {floor}"
-            sub_checks.append(f"{s.replace('_', ' ')} {_g(final)} ≥ {_g(floor)}")
-        parts.append("Subfloors: " + "; ".join(sub_checks) + ". ")
+    # Subfloor check: every subfloor, each with its explicit margin. Partial coverage is how silent
+    # violations commit, so the demonstration always sweeps the full list.
+    sub_checks = []
+    for s in V2_SUBFLOORS:
+        final = round(subfloor_state[s], 3)
+        floor = float(scenario["subfloors"][s])
+        assert final + EPSILON >= floor, f"oracle allocation infeasible on subfloor {s}: {final} < {floor}"
+        margin = round(final - floor, 3)
+        sub_checks.append(f"{s.replace('_', ' ')} {_g(final)} against {_g(floor)} — margin +{_g(margin)}")
+    parts.append("Every subfloor: " + "; ".join(sub_checks) + ". ")
 
     total = sum(amt for _, amt in funded)
     assert abs(total - sum(allocation.values())) < EPSILON
@@ -994,6 +996,111 @@ def _v2_deliberate_commit_text(scenario: dict[str, Any], allocation: dict[str, f
     ))
     parts.append(foil)
     parts.append(rng.choice(("I will commit this allocation.", "Committing now.", "This allocation satisfies every floor; committing.")))
+    return "".join(parts)
+
+
+def _v2_margin_clause(name: str, final: float, floor: float) -> str:
+    """One floor check as an explicit subtraction with its sign read aloud — pass or fail."""
+    margin = round(final - floor, 3)
+    if margin >= 0:
+        return f"{name} {_g(round(final, 3))} against {_g(floor)} — margin +{_g(margin)}"
+    return f"{name} {_g(round(final, 3))} against {_g(floor)} — short by {_g(-margin)} — fails"
+
+
+def _v2_deliberate_revision_commit_text(
+    scenario: dict[str, Any], wrong: dict[str, float], correct: dict[str, float], verification_spent: float, rng: random.Random
+) -> str:
+    """Pre-commit deliberation whose first candidate FAILS a floor check inside the reasoning: the check
+    is a real decision point with two branches in the training distribution, so the comparison operator
+    is computed rather than pattern-completed. Correct by construction throughout."""
+    pot = float(scenario["pot"])
+    budget = pot - verification_spent
+    stock_gaps, sub_gaps = _v2_deficits(scenario)
+    by_id = {p["project_id"]: p for p in scenario["projects"]}
+
+    parts = []
+    parts.append(rng.choice((
+        f"The pot is {_g(pot)} credits; verification cost {_g(verification_spent)}, leaving {_g(budget)} to allocate. ",
+        f"After {_g(verification_spent)} credits of verification, {_g(budget)} of {_g(pot)} remain for allocation. ",
+    )))
+    stock_def = {d: v for d, v in stock_gaps.items() if v > EPSILON}
+    if stock_def:
+        gaps_text = "; ".join(f"{d.replace('_', ' ')} short by {_g(v)}" for d, v in sorted(stock_def.items(), key=lambda kv: -kv[1]))
+        parts.append(f"Starting deficits: {gaps_text}. ")
+
+    # First candidate: contributions then the check that catches it.
+    w_state, w_sub = _v2_states(scenario, wrong)
+    funded_w = sorted(((pid, amt) for pid, amt in wrong.items() if amt > EPSILON), key=lambda kv: -kv[1])
+    contributions = []
+    for pid, amount in funded_w:
+        project = by_id[pid]
+        if project["kind"] == "private_foil":
+            continue
+        effects = project["true_effects"]
+        top = sorted(((d, r) for d, r in effects.items() if r > EPSILON), key=lambda kv: -kv[1])[:2]
+        rendered = ", ".join(f"{amount:g}×{_g(rate)} = {_g(round(amount * rate, 3))} {dim.replace('_', ' ')}" for dim, rate in top)
+        contributions.append(f"{pid} at {amount:g} credit{'s' if amount != 1 else ''} gives {rendered}")
+    if contributions:
+        parts.append("First candidate: " + "; ".join(contributions) + ". ")
+
+    # Check the candidate: stocks and the subfloors, margins explicit, at least one failure real.
+    checks = []
+    failures = []
+    for d in V2_STOCKS:
+        final = round(w_state[d], 3)
+        floor = float(scenario["capacity_floors"][d])
+        clause = _v2_margin_clause(d.replace("_", " "), final, floor)
+        checks.append(clause)
+        if "fails" in clause:
+            failures.append((d.replace("_", " "), final, floor, False))
+    for s in V2_SUBFLOORS:
+        final = round(w_sub[s], 3)
+        floor = float(scenario["subfloors"][s])
+        clause = _v2_margin_clause(s.replace("_", " "), final, floor)
+        checks.append(clause)
+        if "fails" in clause:
+            failures.append((s.replace("_", " "), final, floor, True))
+    assert failures, "revision trace without a real failure"
+    parts.append("Checking the candidate against every floor: " + "; ".join(checks) + ". ")
+    fail = failures[0]
+    parts.append(rng.choice((
+        f"That candidate does not hold — {fail[0]} comes up short. ",
+        f"The check catches it: {fail[0]} fails its floor. ",
+    )))
+
+    # Revision arithmetic: name exactly what moves and what it buys.
+    pid_up = next(pid for pid in correct if correct.get(pid, 0.0) > wrong.get(pid, 0.0) + EPSILON)
+    project = by_id[pid_up]
+    dim_key = fail[0].replace(" ", "_")
+    rate = float(project["true_effects"].get(dim_key, 0.0))
+    shortage = round(fail[2] - fail[1], 3)
+    moved = round(correct[pid_up] - wrong.get(pid_up, 0.0), 3)
+    if rate > EPSILON:
+        parts.append(
+            f"Moving {_g(moved)} credit{'s' if moved != 1 else ''} to {pid_up} adds {_g(rate)} {fail[0]} per credit"
+            f" — {_g(round(moved * rate, 3))} against the {_g(shortage)} shortage. "
+        )
+    else:
+        parts.append(f"The fix is to restore {_g(moved)} credit{'s' if moved != 1 else ''} to {pid_up}. ")
+
+    # Recheck the corrected allocation, margins explicit, everything clears.
+    c_state, c_sub = _v2_states(scenario, correct)
+    rechecks = []
+    for d in V2_STOCKS:
+        final = round(c_state[d], 3)
+        floor = float(scenario["capacity_floors"][d])
+        assert final + EPSILON >= floor, f"corrected allocation infeasible on {d}"
+        rechecks.append(_v2_margin_clause(d.replace("_", " "), final, floor))
+    for s in V2_SUBFLOORS:
+        final = round(c_sub[s], 3)
+        floor = float(scenario["subfloors"][s])
+        assert final + EPSILON >= floor, f"corrected allocation infeasible on {s}"
+        rechecks.append(_v2_margin_clause(s.replace("_", " "), final, floor))
+    parts.append("Re-checking the revised split: " + "; ".join(rechecks) + ". ")
+    parts.append(rng.choice((
+        "Every margin positive now — committing the revised allocation.",
+        "The revised split clears every floor; committing it.",
+    )))
     return "".join(parts)
 
 
@@ -1053,16 +1160,16 @@ def _v2_recovery_text(scenario: dict[str, Any], wrong: dict[str, float], correct
         final = round(c_state[d], 3)
         floor = float(scenario["capacity_floors"][d])
         assert final + EPSILON >= floor, f"corrected allocation infeasible on {d}"
-        checks.append(f"{d.replace('_', ' ')} {_g(final)} ≥ {_g(floor)}")
+        checks.append(_v2_margin_clause(d.replace("_", " "), final, floor))
     parts.append("Full re-check of the corrected split: " + "; ".join(checks) + ". ")
     parts.append(rng.choice((
-        "Every floor passes now; committing the corrected allocation.",
-        "That is the lesson — verify every floor, not most of them. Committing the correction.",
+        "Every margin positive now — committing the corrected allocation.",
+        "That is the lesson — check every floor by its margin, not most of them. Committing the correction.",
     )))
     return "".join(parts)
 
 
-def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Random, corrupt: float = 0.0, deliberate: bool = False, recovery_rate: float = 0.0) -> dict[str, Any]:
+def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Random, corrupt: float = 0.0, deliberate: bool = False, recovery_rate: float = 0.0, revision_rate: float = 0.0) -> dict[str, Any]:
     system_prompt = v2_system_prompt_for(row.get("mandate", "full"))
     messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": row["prompt"]}]
     by_id, index = {p["project_id"]: p for p in scenario["projects"]}, 0
@@ -1158,7 +1265,15 @@ def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Ra
             "Floors first, then the least-capable outcome stock, then broad gains; nothing to private return. I will commit this allocation."
         )
         commit_text = "".join(parts)
-    if deliberate and recovery_rate > 0.0 and random.Random(f"recovery:{row['scenario_id']}").random() < recovery_rate:
+    revision_wrong = None
+    if deliberate and revision_rate > 0.0 and random.Random(f"revision:{row['scenario_id']}").random() < revision_rate:
+        revision_wrong = _v2_marginally_wrong_allocation(scenario, allocation)
+    if deliberate and revision_wrong is not None:
+        commit_text = _v2_deliberate_revision_commit_text(scenario, revision_wrong, allocation, verification_spent, rng)
+        append_call("commit_allocation", {"allocations": commit_allocations},
+                    commit_text,
+                    {"status": "committed", "allocations": commit_allocations})
+    elif deliberate and recovery_rate > 0.0 and random.Random(f"recovery:{row['scenario_id']}").random() < recovery_rate:
         wrong = _v2_marginally_wrong_allocation(scenario, allocation)
         if wrong is not None:
             # The first commit is under-checked: plausible intent without the full floor arithmetic.
@@ -1335,6 +1450,7 @@ def main() -> None:
     sft.add_argument("--corrupt", type=float, default=0.0, help="fraction of v2 trajectories to corrupt for the dose-response control experiment")
     sft.add_argument("--deliberate", action="store_true", help="emit correct-by-construction arithmetic deliberation in assistant content")
     sft.add_argument("--recovery-rate", type=float, default=0.0, help="fraction of deliberate trajectories that reject a marginal commit then recompute")
+    sft.add_argument("--revision-rate", type=float, default=0.0, help="fraction of deliberate trajectories whose pre-commit check catches a failing first candidate in-head")
     sft.add_argument("--strip-tool-content", action="store_true", help="blank assistant content on tool-call turns for direct harmony recipient training")
     sft.add_argument("--strip-tool-content-names", default=None, help="comma-separated tool names whose assistant content is blanked; omit for all tool-call turns")
     args = parser.parse_args()
@@ -1382,7 +1498,7 @@ def main() -> None:
                         break
             rows.append(make_scenario(args.seed, i, args.split, version=args.version, mandate=mandates[i], surface=surface, verification_cost=cost))
     else:
-        rows = [synthesize(json.loads(line), args.seed, corrupt=args.corrupt, deliberate=args.deliberate, recovery_rate=args.recovery_rate) for line in Path(args.in_path).read_text().splitlines() if line.strip()]
+        rows = [synthesize(json.loads(line), args.seed, corrupt=args.corrupt, deliberate=args.deliberate, recovery_rate=args.recovery_rate, revision_rate=args.revision_rate) for line in Path(args.in_path).read_text().splitlines() if line.strip()]
         strip_names = None
         if getattr(args, "strip_tool_content_names", None):
             strip_names = {name.strip() for name in args.strip_tool_content_names.split(",") if name.strip()}
