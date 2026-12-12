@@ -481,7 +481,7 @@ async def run_episode(
         # would leave every later turn in a context the training distribution never produces. Restoring the
         # analysis into the forward-fed content reproduces the training-time rendering exactly.
         forward = dict(assistant)
-        if reasoning and calls and os.environ.get("HALO_FORWARD_REASONING", "") == "1":
+        if reasoning and calls and os.environ.get("HALO_FORWARD_REASONING", "1") != "0":
             cleaned = reasoning
             # vLLM's parser leaks the boundary literals of the raw harmony segments into the reasoning
             # string ("analysis" at the head, "assistant" at the tail); strip them so the forward-fed
