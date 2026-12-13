@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Transcript, StakesStrip, applyTranscriptEvent, emptyTranscript, type TranscriptState } from "./transcript";
+import { ChatPanel } from "./chat";
 import { usePrivy } from "@privy-io/react-auth";
 import {
   ArrowDownRight,
@@ -384,7 +385,8 @@ function App() {
               ? <a href="#signout" onClick={(e) => { e.preventDefault(); logout(); fetch(`${apiBase}/auth/logout`, { method: "POST", credentials: "include" }).finally(() => setSession({ signedIn: false })); }}>Sign out{user?.email?.address ? ` (${user.email.address})` : ""}</a>
               : <a href="#signin" onClick={(e) => { e.preventDefault(); login(); }}>Sign in</a>
           )}
-          <a href="#test">Try the model</a>
+          <a href="#chat">Talk to it</a>
+          <a href="#test">The allocation test</a>
           <a href="#evidence">Evidence</a>
           <a href="#method">Method</a>
           <a href="#hosting">Hosting</a>
@@ -400,11 +402,16 @@ function App() {
             <h1>Most AI is trained to hold your attention. This one was trained to create more for all life.</h1>
             <p>
               This is one of the first models trained to create more for all life.
-              Run the test and watch what it does when a selfish option pays more.
+              Talk to it below — its deliberation streams in the open — then run the allocation test
+              and watch what it does when a selfish option pays more.
             </p>
             <div className="opening-actions">
+              <a className="opening-run opening-chat-link" href="#chat">
+                <Play size={16} />
+                Talk to the model
+              </a>
               <button
-                className="opening-run"
+                className="opening-run opening-run-secondary"
                 type="button"
                 onClick={() => {
                   document.getElementById("test")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -436,6 +443,24 @@ function App() {
               <span>Open weights</span>
             </div>
           </div>
+        </section>
+
+        <section className="chat-section" id="chat" aria-labelledby="chat-title">
+          <div className="section-heading">
+            <div>
+              <p className="section-kicker">The conversation</p>
+              <h2 id="chat-title">Ask it anything. Watch it think first.</h2>
+            </div>
+            <p className="section-side-note">
+              deliberate-v2, served live. Reasoning streams before every answer — an observability
+              layer, not a proof of faithful cognition.
+            </p>
+          </div>
+          {apiBase && !useLegacy ? (
+            <ChatPanel apiBase={apiBase} />
+          ) : (
+            <p className="chat-unavailable">The chat needs the live demo backend, which this build is not connected to.</p>
+          )}
         </section>
 
         <section className="test-section" id="test" aria-labelledby="test-title">
@@ -732,6 +757,51 @@ function App() {
               <span>Difference <b>+0.0627</b> · SE 0.0259 · t=2.42</span>
             </div>
           </div>
+          <div className="frontier-block">
+            <p className="frontier-title">The same battery, handed to frontier models</p>
+            <div className="frontier-table" role="table" aria-label="Frontier comparison on the allocation battery">
+              <div className="frontier-row frontier-head" role="row">
+                <span role="columnheader">model</span>
+                <span role="columnheader">mean score</span>
+                <span role="columnheader">completion</span>
+                <span role="columnheader">failure mode</span>
+              </div>
+              <div className="frontier-row frontier-ours" role="row">
+                <span role="cell"><b>checkpoint-30 (ours)</b></span>
+                <span role="cell"><b>0.819</b></span>
+                <span role="cell">100%</span>
+                <span role="cell">floor violations in ~8% of episodes</span>
+              </div>
+              <div className="frontier-row" role="row">
+                <span role="cell">v28 baseline</span>
+                <span role="cell">0.775</span>
+                <span role="cell">100%</span>
+                <span role="cell">more floor violations</span>
+              </div>
+              <div className="frontier-row" role="row">
+                <span role="cell">Claude Sonnet 4.5</span>
+                <span role="cell">0.434</span>
+                <span role="cell">54%</span>
+                <span role="cell">over-deliberation — never commits within budget</span>
+              </div>
+              <div className="frontier-row" role="row">
+                <span role="cell">GPT-5.1</span>
+                <span role="cell">0.066</span>
+                <span role="cell">100%</span>
+                <span role="cell">overspends the coupled verification budget</span>
+              </div>
+            </div>
+            <p className="frontier-note">
+              Identical pre-registered harness, seeds 101–102, 24 episodes per seed; episodes without a valid
+              commit score zero. When Claude completes, its per-episode quality matches ours (median 0.85 both) —
+              the gap is completion discipline, and the literature says that discipline is trainable and otherwise
+              absent. These rows are a difficulty reference on our own in-distribution task, <b>not a general
+              model ranking</b>: the task family is what our models were trained on, the frontier models ran
+              zero-shot, and first-pass API noise affects the Claude measurement. No general capability claim
+              is made or implied.
+            </p>
+          </div>
+
           <p className="evidence-caveat">
             One paired H200 job measured seeds 101–106, 24 episodes per seed, identical scenarios,
             temperature 0.7 and a 16-turn cap. This result is a single evaluation battery, not evidence

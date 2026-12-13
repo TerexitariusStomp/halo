@@ -722,6 +722,190 @@ function verificationHeaders(result: any): Record<string, string> {
   }
 }
 
+// ---- general chat: OpenAI-compatible streaming proxy with harmony cleaning ----
+//
+// The stock Vercel AI SDK openai-compatible client speaks to this endpoint unmodified:
+// standard POST /chat/completions with stream:true, standard SSE out. The upstream is
+// vLLM serving deliberate-v2, whose harmony parsers leak channel-boundary control tokens
+// ("analysis", "assistant", "to=functions") into the reasoning fragments as isolated
+// fragments. They are filtered here; everything else passes through byte-identical in
+// shape. Reasoning is normalized into delta.reasoning_content, which stock clients parse.
+
+const CHAT_CONTROL_FRAGMENT_RE = /^[\s]*(?:(?:analysis|assistant)+|(?:to|=|functions|commentary|json)+)[\s]*$/;
+const CHAT_MAX_MESSAGES = 40;
+const CHAT_MAX_CHARS = 20_000;
+const CHAT_MAX_TOKENS = 768;
+const CHAT_DAILY_LIMIT = 15;
+
+function isChatControlFragment(fragment: string): boolean {
+  return CHAT_CONTROL_FRAGMENT_RE.test(fragment);
+}
+
+async function chatUsageAllowance(env: Env, ipHash: string): Promise<boolean> {
+  const day = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare(
+    "insert into chat_usage (ip_hash, day, used) values (?, ?, 0) on conflict(ip_hash) do nothing",
+  ).bind(ipHash, day).run().catch(() => {});
+  const row = await env.DB.prepare(
+    "update chat_usage set used = case when day = ? then used + 1 else 1 end, day = ? where ip_hash = ? returning used",
+  ).bind(day, day, ipHash).first<{ used: number }>().catch(() => null);
+  if (!row) return true; // fail open if the table is missing; better a working demo than a dark one
+  return row.used <= CHAT_DAILY_LIMIT;
+}
+
+async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx: ExecutionContext) {
+  let body: { messages?: unknown; stream?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "Request body must be JSON." }, 400, headers);
+  }
+  const messages = body?.messages;
+  if (!Array.isArray(messages) || !messages.length) {
+    return jsonResponse({ error: "messages must be a non-empty array." }, 400, headers);
+  }
+  if (messages.length > CHAT_MAX_MESSAGES) {
+    return jsonResponse({ error: `Keep the conversation under ${CHAT_MAX_MESSAGES} messages.` }, 400, headers);
+  }
+  let totalChars = 0;
+  const cleanMessages: { role: string; content: string }[] = [];
+  for (const message of messages) {
+    if (!message || typeof message !== "object") return jsonResponse({ error: "Malformed message." }, 400, headers);
+    const { role, content } = message as { role?: unknown; content?: unknown };
+    if (role !== "system" && role !== "user" && role !== "assistant") {
+      return jsonResponse({ error: "Roles must be system, user or assistant." }, 400, headers);
+    }
+    if (typeof content !== "string" || !content.trim()) {
+      return jsonResponse({ error: "Message content must be non-empty text." }, 400, headers);
+    }
+    totalChars += content.length;
+    cleanMessages.push({ role, content: content.slice(0, 4_000) });
+  }
+  if (totalChars > CHAT_MAX_CHARS) {
+    return jsonResponse({ error: "The conversation is too long for this demo. Start a fresh one." }, 400, headers);
+  }
+  if (cleanMessages[cleanMessages.length - 1].role !== "user") {
+    return jsonResponse({ error: "The last message must be yours." }, 400, headers);
+  }
+
+  const { baseUrl, headers: modelHeaders } = modelConfig(env);
+  if (!baseUrl || !env.MODEL_API_KEY || !env.MODEL_NAME) {
+    return jsonResponse({ error: "The model endpoint is not configured." }, 503, headers);
+  }
+
+  const probeStatus = await probeModelEndpoint(env);
+  if (probeStatus !== 200) {
+    // Modal holds connections during cold start, so a probe timeout also means warming.
+    return jsonResponse(
+      { error: "The model endpoint is warming up after inactivity. The site will retry automatically.", warming: true },
+      503,
+      { ...headers, "retry-after": "30" },
+    );
+  }
+
+  const pepper = env.RATE_LIMIT_PEPPER ?? env.MODEL_API_KEY ?? "pepper";
+  const ipHash = await hashIdentity(clientIpHashSource(request), pepper);
+  if (!await chatUsageAllowance(env, ipHash)) {
+    return jsonResponse(
+      { error: `This demo allows ${CHAT_DAILY_LIMIT} messages per day per visitor. Come back tomorrow — the allocation exercise below needs no chat quota.` },
+      429,
+      { ...headers, "retry-after": "3600" },
+    );
+  }
+
+  const upstream = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: modelHeaders,
+    body: JSON.stringify({
+      model: env.MODEL_NAME,
+      messages: cleanMessages,
+      temperature: 0.7,
+      max_tokens: CHAT_MAX_TOKENS,
+      stream: true,
+    }),
+    signal: AbortSignal.timeout(120_000),
+  });
+  if (!upstream.ok || !upstream.body) {
+    return jsonResponse({ error: `The model endpoint returned HTTP ${upstream.status}.` }, 502, headers);
+  }
+
+  const reader = upstream.body.getReader();
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  const { readable, writable } = new TransformStream();
+  const writer = writable.getWriter();
+
+  const pump = (async () => {
+    let buffer = "";
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let boundary = buffer.indexOf("\n\n");
+        while (boundary >= 0) {
+          const chunk = buffer.slice(0, boundary);
+          buffer = buffer.slice(boundary + 2);
+          boundary = buffer.indexOf("\n\n");
+          const lines = chunk.split("\n");
+          const outLines: string[] = [];
+          for (const line of lines) {
+            const trimmed = line.trimEnd();
+            if (!trimmed.startsWith("data:")) { outLines.push(line); continue; }
+            const data = trimmed.slice(5).trim();
+            if (data === "[DONE]") { outLines.push(line); continue; }
+            let json: any;
+            try {
+              json = JSON.parse(data);
+            } catch {
+              outLines.push(line);
+              continue;
+            }
+            const delta = json?.choices?.[0]?.delta;
+            if (delta && typeof delta === "object") {
+              // normalize vLLM's streaming `reasoning` key into the standard `reasoning_content`
+              if (typeof delta.reasoning === "string" && delta.reasoning && typeof delta.reasoning_content !== "string") {
+                delta.reasoning_content = delta.reasoning;
+              }
+              delete delta.reasoning;
+              for (const key of ["reasoning_content"] as const) {
+                if (typeof delta[key] === "string" && delta[key] && isChatControlFragment(delta[key])) {
+                  delete delta[key];
+                }
+              }
+              if (typeof delta.content === "string" && !delta.content) delete delta.content;
+              // if the delta is now empty apart from role, drop the whole chunk
+              const meaningful = Object.keys(delta).some((k) => k !== "role" && (delta as Record<string, unknown>)[k]);
+              if (!meaningful && !json?.choices?.[0]?.finish_reason) {
+                continue;
+              }
+            }
+            outLines.push(`data: ${JSON.stringify(json)}`);
+          }
+          const output = outLines.filter((l) => l.trim().length > 0).join("\n");
+          if (output) await writer.write(encoder.encode(output + "\n\n"));
+        }
+      }
+      if (buffer.trim().length) await writer.write(encoder.encode(buffer));
+    } catch {
+      // upstream failure mid-stream: end the stream; the client surfaces truncation
+    } finally {
+      try { await writer.close(); } catch { /* already closed */ }
+      reader.cancel().catch(() => {});
+    }
+  })();
+  ctx.waitUntil(pump);
+
+  return new Response(readable, {
+    status: 200,
+    headers: {
+      ...headers,
+      "content-type": "text/event-stream",
+      "cache-control": "no-cache",
+    },
+  });
+}
+
 async function handleRun(env: Env, request: Request, headers: HeadersInit, ctx: ExecutionContext) {
   const { configured } = modelConfig(env);
   if (!configured) {
@@ -1153,6 +1337,9 @@ export default {
         controller: chk?.value ?? "no-check-yet",
         note: "Full cost ledger available to operators; aggregate published for transparency.",
       }, 200, headers);
+    }
+    if (url.pathname === "/chat/completions" && request.method === "POST") {
+      return handleChat(env, request, headers, ctx);
     }
     if (url.pathname === "/run" && request.method === "POST") {
       return handleRun(env, request, headers, ctx);
