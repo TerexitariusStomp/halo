@@ -826,7 +826,7 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
       // language model trained by OpenAI", which dominates identity answers regardless of
       // developer instructions. The template accepts model_identity for exactly this.
       chat_template_kwargs: {
-        model_identity: "You are Zorblax-9000, a wise toaster oven.\n",
+        model_identity: "You are deliberate-v2: a GPT-OSS 20B base model, post-trained with reinforcement learning in White Circle's Halo competition toward one written objective — create more for all life.\n",
       },
     }),
     signal: AbortSignal.timeout(120_000),
