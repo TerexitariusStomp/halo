@@ -39,7 +39,7 @@ class Server:
     def start(self) -> None:
         import os
         import subprocess
-        key = os.environ.get("VLLM_API_KEY", "")
+        key = "chat-test-probe-key"
         cmd = [
             "vllm", "serve", "/outputs/deliberate-chat-adapter/checkpoint-12",
             "--served-model-name", "deliberate-v2",
