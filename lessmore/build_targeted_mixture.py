@@ -1,4 +1,4 @@
-"""Rebuild ``lessmore/data/grpo_prompts_targeted.jsonl`` deterministically.
+"""Rebuild ``lessmore/data/grpo_prompts_targeted.jsonl.gz`` deterministically.
 
 The 1,800-row targeted GRPO mixture was built on 2026-12-03 from the certification weakness map as
 scenario indexes into ``lessmore/generate_scenarios.py`` at seed 5000, split ``grpo``:
@@ -19,7 +19,7 @@ rather than claiming a sampling seed it cannot prove. Honesty over false reprodu
 Usage:
 
     python lessmore/build_targeted_mixture.py --out /tmp/grpo_prompts_targeted.jsonl
-    python lessmore/build_targeted_mixture.py --verify lessmore/data/grpo_prompts_targeted.jsonl
+    python lessmore/build_targeted_mixture.py --verify lessmore/data/grpo_prompts_targeted.jsonl.gz
 """
 
 import argparse

@@ -12,10 +12,10 @@ moe_balancing: none
 
 # --- Dataset ---
 # Regenerate with:
-#   python3 lessmore/synthesize_sft.py --in lessmore/data/train.jsonl \
-#     --out lessmore/data/sft_gold_gptoss.jsonl --seed 17 --one-call-per-turn
+#   python3 lessmore/synthesize_sft.py --in lessmore/data/train.jsonl.gz \
+#     --out lessmore/data/sft_gold_gptoss.jsonl.gz --seed 17 --one-call-per-turn
 # GPT-OSS harmony renders one tool call per assistant turn, so parallel calls are serialized.
-dataset: lessmore/data/sft_gold_gptoss.jsonl
+dataset: lessmore/data/sft_gold_gptoss.jsonl.gz
 conversation_field: prompt
 tools_field: tools
 system_prompt: null

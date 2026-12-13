@@ -6,7 +6,7 @@ attn_implementation: flash_attention_4
 reset_sinks: true
 moe_balancing: none
 
-dataset: lessmore/data/life_capacity_sft_gptoss.jsonl
+dataset: lessmore/data/life_capacity_sft_gptoss.jsonl.gz
 conversation_field: prompt
 tools_field: tools
 system_prompt: null

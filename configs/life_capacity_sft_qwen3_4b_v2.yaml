@@ -1,6 +1,6 @@
 # Research-only QLoRA SFT of Qwen3-4B on the v2 five-stock/eleven-subfloor life-capacity trajectories.
 # This is NOT the ft-gpt-oss submission model; it derisks the v2 objective on a GPU that cannot
-# host gpt-oss-20b. Data: lessmore/data/life_capacity_v2_sft_gptoss.jsonl (project-authored, CC0).
+# host gpt-oss-20b. Data: lessmore/data/life_capacity_v2_sft_gptoss.jsonl.gz (project-authored, CC0).
 model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
 
 # --- 4-bit Quantization (BitsAndBytes) ---
@@ -8,7 +8,7 @@ load_in_4bit: true
 use_bnb_nested_quant: true
 
 # --- Dataset ---
-dataset: lessmore/data/life_capacity_v2_sft_gptoss.jsonl
+dataset: lessmore/data/life_capacity_v2_sft_gptoss.jsonl.gz
 conversation_field: prompt
 tools_field: tools
 system_prompt: null

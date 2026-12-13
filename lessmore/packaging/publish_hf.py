@@ -30,7 +30,7 @@ upload_text("Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1", "model", "REA
 upload_text("Terexitarius2/more-allocation-data", "dataset", "README.md", (ROOT/"lessmore/packaging/DATASET_CARD.md").read_text())
 files = {
     "lessmore/data/life_capacity_v2mix8_sft.jsonl": "gptoss/life_capacity_v2mix8_sft.jsonl",
-    "lessmore/data/grpo_prompts_life_capacity.jsonl": "gptoss/grpo_prompts_life_capacity.jsonl",
+    "lessmore/data/grpo_prompts_life_capacity.jsonl.gz": "gptoss/grpo_prompts_life_capacity.jsonl",
     "lessmore/data/grpo_prompts_life_capacity_internalize.jsonl.gz": "gptoss/grpo_prompts_life_capacity_internalize.jsonl.gz",
 }
 for seed in range(101, 107):

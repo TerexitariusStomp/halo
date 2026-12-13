@@ -33,7 +33,7 @@ rollout_max_episode_tokens: 2048
 train_on_sampled_tokens: true
 
 dataset:
-- /repo/lessmore/data/grpo_prompts_targeted.jsonl
+- /repo/lessmore/data/grpo_prompts_targeted.jsonl.gz
 prompt_field: prompt
 answer_field: answer
 context_fields: []
