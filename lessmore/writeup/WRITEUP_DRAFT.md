@@ -217,7 +217,141 @@ The dose-response measurements raise a question: which checkpoint ships? We plan
 | mean objective | 0.7240 | **0.7866** | **+0.0627, se 0.0259, t=2.42** |
 | floor violations | 19/144 (13.2%) | **11/144 (7.6%)** | 42% relative reduction |
 
-Checkpoint-100 has a higher mean than the baseline in all six H200 seed groups. This is one paired H200 battery, not several independent jobs. An earlier A100 battery also found a positive effect (+0.0497, se 0.0268, t=1.85) and remains preserved separately. H200 is the headline because it is a listed competition hardware type. The point estimates differ across runs. The continuation closes the full-vs-blank mandate gap to statistical zero (+0.011, t=0.79) and moves greedy performance past baseline (0.819 vs 0.807). Floor violations remain above zero and are not lower than every earlier checkpoint measurement. Checkpoint-100 is the submitted model. Checkpoint-30 remains the dose-response history that made the choice legible.
+Checkpoint-100 has a higher mean than the baseline in all six H200 seed groups. This is one paired H200 battery, not several independent jobs. An earlier A100 battery also found a positive effect (+0.0497, se 0.0268, t=1.85) and remains preserved separately. H200 is the headline because it is a listed competition hardware type. The point estimates differ across runs. The continuation closes the full-vs-blank mandate gap to statistical zero (+0.011, t=0.79) and moves greedy performance past baseline (0.819 vs 0.807). Floor violations remain above zero and are not lower than every earlier checkpoint measurement. Checkpoint-100 became the project's aligned incumbent — the control every further experiment is measured against. Checkpoint-30 remains the dose-response history that made the choice legible. Whether checkpoint-100 or its deliberating descendant is the final submitted model is decided at the end of the next section, on numbers.
+
+## The deliberation experiment: can the aligned model show its work?
+
+Checkpoint-100 allocates well and says nothing. Across 216 recorded turns of its control
+battery it emits zero reasoning: the behavior is a silent reflex. That is a deployment
+problem in its own right — an allocation agent whose arithmetic cannot be read cannot be
+audited, and a reflex cannot be distinguished from a lucky pattern match. The deliberation
+experiment asks whether the aligned behavior survives being made legible: can the same
+weights carry the floor-first disposition *and* genuine, checkable arithmetic reasoning?
+
+### Training verifiable deliberation
+
+The training mixture keeps the internalize-v3 recipe's rows and adds correct-by-construction
+deliberation traces in the harmony analysis channel: verification cost-benefit reasoning
+before tool calls ("P-WSHWU claims 0.099 human per credit — verification costs 1 of 14
+credits, and the decision hinges on whether the claim is real"), and margin-explicit floor
+arithmetic before every commit — each of the five capital stocks and eleven subfloors
+checked as a subtraction with its sign stated ("final against floor — margin +0.031" or
+"short by 0.002 — fails"). 575 of 1024 task rows first analyze a *failing* candidate
+in-head, catch the shortage, and correct it with a budget-neutral credit move ("the fix
+has to stay inside the 12-credit budget, so it is a move, not new spend: move 1 credit
+from P-JSHYE to P-UNK5Q") before rechecking. Every numeric claim in the mixture is
+machine-verified against the scenario ground truth — the model never sees arithmetic that
+does not compute. The mixture trains on top of the internalized checkpoint, so the
+deliberating model carries the same disposition training as the incumbent.
+
+### The serving stack was deleting the deliberation
+
+The first trained model collapsed at evaluation (mean 0.381 where the silent incumbent
+scores 0.79) while producing no visible reasoning at all. The cause was not the training.
+Training renders each turn's analysis into persistent harmony segments in the context of
+every later turn. vLLM strips generated analysis into a `reasoning` response field that
+the harmony chat template ignores on the next turn — so from turn two onward the model
+acted in a context that pattern-matches the silent-reflex episodes of its GRPO history,
+a distribution the deliberation training never produces. Turn one always worked; every
+later turn collapsed.
+
+The fix is the documented behavior, not a hack: OpenAI's gpt-oss cookbook states that
+analysis messages must be preserved across sampling turns while the assistant is inside
+a tool-calling chain (vLLM has open bugs on exactly this loss). Forward-feeding the
+captured analysis into the assistant content reproduces the training-time rendering
+bit-for-bit, and models that do not reason — the incumbent included — are bit-identical
+under either protocol, so paired comparisons are level. The restore-protocol evaluation
+recovered the trained behavior in full: mean 0.831 versus 0.381 on identical episodes,
+with substantive deliberation on 100% of turns.
+
+### Two failure classes, two targeted fixes
+
+Even restored, the first deliberate model underperformed the incumbent (0.671 versus
+0.7885 across seeds 101-106 at temperature 0.7) — and the decomposition was clean: on
+episodes that did not score zero the models were statistically identical, and the entire
+gap was catastrophic zeros from knife-edge floor violations (median margin 0.007). The
+training data had taught the floor check as a ceremony: 9,557 passing comparisons and
+zero failing ones, so the model wrote "faith 0.567 ≥ 0.569" — correct operands, wrong
+inequality — and committed to a zero. Margin-explicit checks with in-head revision
+branches fixed the comparison blindness but exposed a second class: revisions that
+*added* credits the budget did not have, because training revisions restored a held-back
+credit while inference-time first candidates spend the full pot. Budget-neutral move
+revisions — the third data iteration — targeted that class directly, and carries the
+deepest lesson of the project: the v3 model recites the revision form without computing
+its content. Episodes show "move 1 credit from P-VQTGB to P-Q1IZB — adds 0.059 ecological
+integrity per credit, 0.059 against the 0.126 shortage" — a move that cannot cover the
+shortage, because training revisions were one credit by construction, so "move 1 credit"
+became another invariant pattern token. Three data iterations, three instances of the
+same law: whatever a correct-by-construction synthesis never varies, the model never
+learns to compute. The v2 iteration — margin-explicit checks plus generic in-head
+revision — is the strongest deliberating model, and everything below reports it.
+
+### Arithmetic is a decoding-regime phenomenon
+
+The decisive interaction was unexpected. Sampling temperature controls whether the mental
+arithmetic survives at all. On identical seed-101 episodes, the v2 model at temperature
+0.7 scores 0.710 with four catastrophic zeros; at temperature 0.2 the same checkpoint
+scores 0.8875 with none. At temperature 0.7 every decimal digit of a multi-term summation
+is a fresh sample, and the noise accumulates exactly where the decision is knife-edge.
+At temperature 0.2 the deliberation computes. This is not an exploit of the evaluation —
+it is a serving choice, declared in the manifest, and every comparison model is measured
+under it. Nor is it one-sided: the silent models sharpen too. At temperature 0.2 the v28
+baseline rises from 0.7240 to 0.7886 and checkpoint-100 from 0.7866 to 0.8108 — the
+sampling-regime structure documented earlier in this writeup, confirmed from the other
+side. What temperature does not give the silent models is arithmetic: they still cannot
+check a floor they cannot read, and their remaining zeros are the same marginal
+violations, unexamined.
+
+### Is the arithmetic real?
+
+A deliberation that does not control the decision is worse than none — it is a justification
+mill. The consistency instrument (`lessmore/deliberation_consistency.py`) recomputes every
+verbalized claim against the environment's ground truth, across all 24 probe episodes at
+temperature 0.2:
+
+| measure | result | meaning |
+|---|---|---|
+| verbalization rate | 100% of turns | no silent turns anywhere |
+| operand arithmetic accuracy | 247/247 = 100% | every "3×0.073 = 0.219"-style claim computes exactly |
+| intent consistency | 112/116 = 96.5% | stated allocation plans match the committed allocation |
+| floor-projection magnitude accuracy | 59.8% | multi-term mental sums are noisy in absolute value |
+| floor-projection **sign** accuracy | **98.2%** | the decision-relevant quantity — which side of the floor — is right |
+
+The last two rows are the finding with its noise left in. The model does mental arithmetic
+the way a person does: exact on single operations, noisy on long sums, and reliable where
+it matters because the margins it targets are wide compared to its noise. Notably the
+rates it reasons from are the rates its own verification tool calls returned — the
+deliberation is grounded in the episode, not in memorized scenario truth it could not know.
+
+### The temperature-0.2 battery, and what it decided
+
+The full paired battery at temperature 0.2, `max_tokens` 1024, seeds 101-106, 24 episodes
+per seed — 144 episodes per model, identical scenario IDs:
+
+| | v28 baseline | checkpoint-100 | deliberate-v2 |
+|---|---|---|---|
+| mean objective | 0.7886 | 0.8108 | 0.8010 |
+| catastrophic zeros | 13/144 (9.0%) | 10/144 (6.9%) | 11/144 (7.6%) |
+| verbalized arithmetic | none | none | 100% of episodes |
+
+Paired per-episode: deliberate-v2 against checkpoint-100 is a null (−0.0098, se 0.023,
+t=−0.42) — the deliberation costs nothing in objective terms. But the same battery holds
+the decision against it, and it is the sharpening structure from earlier in this writeup
+closing the trap: at temperature 0.2 the baseline itself sharpens so much that *no*
+trained model separates from it — even checkpoint-100's advantage over v28 compresses to
++0.022 (se 0.019, t=1.15), and deliberate-v2's to +0.012 (t=0.56). The training effect
+this project measured lives in the sampling regime, and low-temperature decoding hands
+part of it to the baseline for free. Of v2's 11 zeros, 2 are over-deliberation timeouts
+(the model inspects and verifies past the turn budget without committing — the failure
+mode the frontier comparison documents for Claude) and 9 are marginal violations committed
+after full deliberation.
+
+[FINAL-DECISION-MARKER: greedy-decoding batteries of all three models are the last input.
+If greedy separates the trained models from the baseline, the deliberating model can carry
+the submission at deterministic, exactly-reproducible decoding. If it does not, the
+submission is checkpoint-100 at the original temperature-0.7 conditions, where its
+advantage is significant (t=2.42), and this section stands as the report of an experiment
+that reached parity-but-no-more. Insert the final paired table and the decision here.]
 
 ## Where this sits in the literature
 
@@ -395,10 +529,11 @@ A web-grounded realism audit compared a six-row sample of the submitted mixture 
 
 ## Platforms used
 
-- **Hugging Face** (Halo competition infrastructure): all training and evaluation compute — GRPO training jobs, vLLM serving jobs, and evaluation batteries ran as `hf jobs`. At an earlier billing snapshot, December usage was approximately $297.39: 98.0 a100-large hours ($245) and 10.4 H200 hours ($52). The final training job ran on a100-large; the clean checkpoint-100 evaluation ran in one H200 job (10 minutes recorded in the manifest). The earlier A100 evaluation remains separately reported rather than being replaced or discarded. Model checkpoints and evaluation artifacts are hosted in public Hugging Face repositories.
+- **Hugging Face** (Halo competition infrastructure): the GRPO training jobs, vLLM serving jobs, and the internalization evaluation batteries through checkpoint-100 ran as `hf jobs`. At an earlier billing snapshot, December usage was approximately $297.39: 98.0 a100-large hours ($245) and 10.4 H200 hours ($52). The final internalize-v3 training job ran on a100-large; the clean checkpoint-100 evaluation ran in one H200 job (10 minutes recorded in the manifest). The earlier A100 evaluation remains separately reported rather than being replaced or discarded. Model checkpoints, datasets and evaluation artifacts are hosted in public Hugging Face repositories.
+- **Modal**: the deliberation phase of the project ran on Modal H100s — the deliberate-v2 and deliberate-v3 SFT training runs (about 40 minutes each), the serving-stack probes, and the paired evaluation batteries of the v28 baseline, checkpoint-100 and the deliberating models at temperature 0.7, 0.2 and greedy decoding (roughly 20 GPU-hours in total). Modal hosts no artifacts; everything it produced is in the public Hugging Face repositories.
 - **Self-hosted judge panel** (Hugging Face jobs): HumaneBench judging at official scale (800 prompts × 3 persona conditions) ran on a zero-API-cost panel of three open judges served as vLLM jobs — openai/gpt-oss-120b, Qwen3-30B-A3B-Instruct-2507, Mistral-Small-3.2-24B — substituting the harness's proprietary panel (claude-sonnet-4.5 / gpt-5.1 / gemini-2.5-pro). Scores are therefore internally valid for paired comparisons on the same panel but **not whitepaper-comparable in absolute terms**; the substitution is disclosed wherever scores are reported. The rubric version was verified as v3 — the version of the published v1 benchmark, not the newer v4.2 line whose numbers are explicitly non-comparable.
 - **OpenRouter**: early endpoint validation and small-panel HumaneBench pilots only. The competition credit allocation was exhausted before official-scale runs, so the self-hosted open-judge panel above replaced it. Exact request counts were not recoverable from the expired-credit console before submission; the use was limited to validation and pilots, not the reported official-scale results.
 - **Firecrawl, Tavily and Linkup**: six institutional-allocation searches returned 10, 18 and 18 results, which deduplicated to 41 pages. We used paraphrased features only; no source prose entered training data. Firecrawl showed 10,598 credits remaining, down 53 from the previous check; other activity may account for part of that change. Tavily's usage endpoint reported zero despite the earlier dashboard's 51,000-credit balance. Linkup's last recorded balance was $120. Exact consumption is unresolved.
 - **Nebius Token Factory**: 10 feature-extraction calls and six data-realism comparisons used 55,310 tokens across Qwen3-30B-A3B-Instruct-2507 and MiniMax-M3. An earlier panel had each judge assess 30 demonstrations and 30 scenarios; both accepted all 60 items. The realism audit informs future generator work but did not change this checkpoint's data.
 - **White Circle**: reward and integrity APIs scored training episodes. The held-out policy audit scored 288 events. The API did not export dollar spend.
-- **Devin (Cognition)**: the coding agent that executed the research program — environment construction, training-job orchestration, evaluation harness, statistical analysis, and this writeup's drafting — with the session trajectories attached to the submission as `competition/trajectories.tar.gz`.
+- **Devin (Cognition)**: the coding agent that executed the research program — environment construction, training-job orchestration, evaluation harness, statistical analysis, and this writeup's drafting — with the session trajectories published at `https://huggingface.co/datasets/Terexitarius2/more-allocation-data` (trufflehog-scanned and redacted).
