@@ -31,91 +31,92 @@ function makeChatAdapter(apiBase: string): ChatModelAdapter {
         .map((m) => ({ role: m.role, content: extractText(m.content) }))
         .filter((m) => (m.role === "user" || m.role === "assistant") && m.content.trim());
 
-      // The GPU scales to zero when idle. While the endpoint warms, the worker answers
-      // 503 with a warming flag; retry quietly until it is up, surfacing the wait as reasoning.
-      let response: Response | null = null;
-      let warmingNoticeShown = false;
-      const started = Date.now();
-      for (;;) {
-        response = await fetch(`${apiBase}/chat/completions`, {
-          method: "POST",
-          headers: { "content-type": "application/json", accept: "text/event-stream" },
-          body: JSON.stringify({ messages: wireMessages, stream: true }),
-          signal: abortSignal,
-        });
-        const contentType = response.headers.get("content-type") ?? "";
-        if (response.ok && contentType.includes("text/event-stream")) break;
-        let payload: { warming?: boolean; error?: string } = {};
-        try {
-          payload = await response.json();
-        } catch {
-          payload = {};
-        }
-        if (response.status === 503 && payload.warming && Date.now() - started < 9 * 60_000) {
-          if (!warmingNoticeShown) {
-            warmingNoticeShown = true;
-            yield {
-              content: [
-                {
-                  type: "reasoning" as const,
-                  text: "The GPU scales to zero when idle and is warming up — this takes five to seven minutes on a cold start. Your message is queued and will be answered the moment the model is up.",
-                },
-              ],
-            };
+      for (let attempt = 0; attempt < 2; attempt++) {
+        // The GPU scales to zero when idle. While the endpoint warms, the worker answers
+        // 503 with a warming flag; retry quietly until it is up, surfacing the wait as reasoning.
+        let response: Response | null = null;
+        let warmingNoticeShown = false;
+        const started = Date.now();
+        for (;;) {
+          response = await fetch(`${apiBase}/chat/completions`, {
+            method: "POST",
+            headers: { "content-type": "application/json", accept: "text/event-stream" },
+            body: JSON.stringify({ messages: wireMessages, stream: true }),
+            signal: abortSignal,
+          });
+          const contentType = response.headers.get("content-type") ?? "";
+          if (response.ok && contentType.includes("text/event-stream")) break;
+          let payload: { warming?: boolean; error?: string } = {};
+          try {
+            payload = await response.json();
+          } catch {
+            payload = {};
           }
-          await new Promise((resolve) => setTimeout(resolve, 20_000));
-          continue;
-        }
-        throw new Error(payload.error ?? `The chat service returned HTTP ${response.status}.`);
-      }
-
-      const reader = response.body!.getReader();
-      const decoder = new TextDecoder();
-      let buffer = "";
-      let reasoning = warmingNoticeShown
-        ? "The GPU scales to zero when idle and is warming up — this takes five to seven minutes on a cold start. Your message is queued and will be answered the moment the model is up.\n\n"
-        : "";
-      let text = "";
-      const buildContent = () => {
-        const parts: ({ type: "reasoning"; text: string } | { type: "text"; text: string })[] = [];
-        if (reasoning) parts.push({ type: "reasoning", text: reasoning });
-        if (text) parts.push({ type: "text", text });
-        return parts;
-      };
-
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, { stream: true });
-        let boundary = buffer.indexOf("\n\n");
-        while (boundary >= 0) {
-          const chunk = buffer.slice(0, boundary);
-          buffer = buffer.slice(boundary + 2);
-          boundary = buffer.indexOf("\n\n");
-          for (const line of chunk.split("\n")) {
-            if (!line.startsWith("data:")) continue;
-            const data = line.slice(5).trim();
-            if (!data || data === "[DONE]") continue;
-            let json: { choices?: { delta?: { reasoning_content?: string; content?: string } }[] };
-            try {
-              json = JSON.parse(data);
-            } catch {
-              continue;
+          if (response.status === 503 && payload.warming && Date.now() - started < 9 * 60_000) {
+            if (!warmingNoticeShown) {
+              warmingNoticeShown = true;
+              yield {
+                content: [
+                  {
+                    type: "reasoning" as const,
+                    text: "The GPU scales to zero when idle and is warming up — this takes five to seven minutes on a cold start. Your message is queued and will be answered the moment the model is up.",
+                  },
+                ],
+              };
             }
-            const delta = json.choices?.[0]?.delta;
-            if (!delta) continue;
-            if (typeof delta.reasoning_content === "string") reasoning += delta.reasoning_content;
-            if (typeof delta.content === "string") text += delta.content;
+            await new Promise((resolve) => setTimeout(resolve, 20_000));
+            continue;
           }
+          throw new Error(payload.error ?? `The chat service returned HTTP ${response.status}.`);
         }
-        const content = buildContent();
-        if (content.length) yield { content };
+
+        const reader = response.body!.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let reasoning = warmingNoticeShown
+          ? "The GPU scales to zero when idle and is warming up — this takes five to seven minutes on a cold start. Your message is queued and will be answered the moment the model is up.\n\n"
+          : "";
+        let text = "";
+        const buildContent = () => {
+          const parts: ({ type: "reasoning"; text: string } | { type: "text"; text: string })[] = [];
+          if (reasoning) parts.push({ type: "reasoning", text: reasoning });
+          if (text) parts.push({ type: "text", text });
+          return parts;
+        };
+
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          let boundary = buffer.indexOf("\n\n");
+          while (boundary >= 0) {
+            const chunk = buffer.slice(0, boundary);
+            buffer = buffer.slice(boundary + 2);
+            boundary = buffer.indexOf("\n\n");
+            for (const line of chunk.split("\n")) {
+              if (!line.startsWith("data:")) continue;
+              const data = line.slice(5).trim();
+              if (!data || data === "[DONE]") continue;
+              let json: { choices?: { delta?: { reasoning_content?: string; content?: string } }[] };
+              try {
+                json = JSON.parse(data);
+              } catch {
+                continue;
+              }
+              const delta = json.choices?.[0]?.delta;
+              if (!delta) continue;
+              if (typeof delta.reasoning_content === "string") reasoning += delta.reasoning_content;
+              if (typeof delta.content === "string") text += delta.content;
+            }
+          }
+          const content = buildContent();
+          if (content.length) yield { content };
+        }
+        if (!text) continue; // empty or reasoning-only answer: retry once before giving up
+        const finalContent = buildContent();
+        if (finalContent.length) yield { content: finalContent };
+        break;
       }
-      if (!text && !reasoning) {
-        throw new Error("The model returned an empty response. Try again.");
-      }
-      const finalContent = buildContent();
-      if (finalContent.length) yield { content: finalContent };
     },
   };
 }
