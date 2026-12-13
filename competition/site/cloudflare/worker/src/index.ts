@@ -734,7 +734,7 @@ function verificationHeaders(result: any): Record<string, string> {
 const CHAT_CONTROL_FRAGMENT_RE = /^[\s]*(?:(?:analysis|assistant)+|(?:to|=|functions|commentary|json)+)[\s]*$/;
 const CHAT_MAX_MESSAGES = 40;
 const CHAT_MAX_CHARS = 20_000;
-const CHAT_MAX_TOKENS = 1024;
+const CHAT_MAX_TOKENS = 2048;
 const CHAT_DAILY_LIMIT = 40;
 
 function isChatControlFragment(fragment: string): boolean {
@@ -829,7 +829,7 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
         model_identity: "You are deliberate-v2: a GPT-OSS 20B base model, post-trained with reinforcement learning in White Circle's Halo competition toward one written objective — create more for all life.\n",
       },
     }),
-    signal: AbortSignal.timeout(120_000),
+    signal: AbortSignal.timeout(300_000),
   });
   if (!upstream.ok || !upstream.body) {
     return jsonResponse({ error: `The model endpoint returned HTTP ${upstream.status}.` }, 502, headers);
