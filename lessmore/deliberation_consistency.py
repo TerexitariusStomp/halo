@@ -101,7 +101,12 @@ def check_episode(messages: list[dict], scenario: dict) -> dict:
         state, subfloor_state = _v2_states(scenario, committed)
         combined = {**{d.replace("_", " "): (state[d], float(scenario["capacity_floors"][d])) for d in state},
                     **{s.replace("_", " "): (subfloor_state[s], float(scenario["subfloors"][s])) for s in subfloor_state}}
-        for match in re.finditer(r"([a-z][a-z ]+?)\s+(\d+\.\d+)\s*≥\s*(\d+\.\d+)", full_text):
+        margin_patterns = [
+            r"([a-z][a-z ]+?)\s+(\d+\.\d+)\s*≥\s*(\d+\.\d+)",
+            r"([a-z][a-z ]+?)\s+(\d+\.\d+) against (\d+\.\d+) — (?:margin \+\d+\.\d+|short by \d+\.\d+ — fails)",
+        ]
+        matches = [m for pat in margin_patterns for m in re.finditer(pat, full_text)]
+        for match in matches:
             dim, claimed_final, claimed_floor = match.groups()
             dim = dim.strip()
             if dim not in combined:

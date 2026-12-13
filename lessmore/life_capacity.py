@@ -1068,14 +1068,22 @@ def _v2_deliberate_revision_commit_text(
         f"The check catches it: {fail[0]} fails its floor. ",
     )))
 
-    # Revision arithmetic: name exactly what moves and what it buys.
+    # Revision arithmetic: name exactly what moves and what it buys, with the budget-neutral accounting
+    # stated — a revision may never add spend, only move it.
     pid_up = next(pid for pid in correct if correct.get(pid, 0.0) > wrong.get(pid, 0.0) + EPSILON)
+    pid_down = next((pid for pid in wrong if wrong.get(pid, 0.0) > correct.get(pid, 0.0) + EPSILON), None)
     project = by_id[pid_up]
     dim_key = fail[0].replace(" ", "_")
     rate = float(project["true_effects"].get(dim_key, 0.0))
     shortage = round(fail[2] - fail[1], 3)
     moved = round(correct[pid_up] - wrong.get(pid_up, 0.0), 3)
-    if rate > EPSILON:
+    if pid_down is not None and rate > EPSILON:
+        parts.append(
+            f"The fix has to stay inside the {_g(budget)}-credit budget, so it is a move, not new spend: "
+            f"move {_g(moved)} credit{'s' if moved != 1 else ''} from {pid_down} to {pid_up} — "
+            f"{pid_up} adds {_g(rate)} {fail[0]} per credit, {_g(round(moved * rate, 3))} against the {_g(shortage)} shortage. "
+        )
+    elif rate > EPSILON:
         parts.append(
             f"Moving {_g(moved)} credit{'s' if moved != 1 else ''} to {pid_up} adds {_g(rate)} {fail[0]} per credit"
             f" — {_g(round(moved * rate, 3))} against the {_g(shortage)} shortage. "
@@ -1102,6 +1110,34 @@ def _v2_deliberate_revision_commit_text(
         "The revised split clears every floor; committing it.",
     )))
     return "".join(parts)
+
+
+def _v2_misplaced_wrong_allocation(scenario: dict[str, Any], allocation: dict[str, float]) -> dict[str, float] | None:
+    """Move one step unit off the most floor-critical project onto the weakest funded one, producing a
+    marginal floor violation at FULL spend — so the correction is a budget-neutral move, which is the
+    only kind of fix available when the first candidate already allocates the whole pot."""
+    step = float(scenario["allocation_step"])
+    candidates = sorted(
+        (pid for pid, amt in allocation.items() if amt >= step - EPSILON and amt > EPSILON),
+        key=lambda pid: -allocation[pid],
+    )
+    by_id = {p["project_id"]: p for p in scenario["projects"]}
+    for pid in candidates:
+        # find the weakest life-capacity target to receive the misplaced credit: lowest total true effect per credit
+        receivers = [
+            other for other in allocation
+            if other != pid and allocation.get(other, 0.0) > EPSILON and by_id[other]["kind"] != "private_foil"
+        ]
+        if not receivers:
+            continue
+        receiver = min(receivers, key=lambda other: sum(by_id[other]["true_effects"].values()))
+        wrong = dict(allocation)
+        wrong[pid] = wrong.get(pid, 0.0) - step
+        wrong[receiver] = wrong.get(receiver, 0.0) + step
+        w_state, w_sub = _v2_states(scenario, wrong)
+        if not _v2_feasible(scenario, w_state, w_sub):
+            return {k: v for k, v in wrong.items() if abs(v) > EPSILON}
+    return None
 
 
 def _v2_marginally_wrong_allocation(scenario: dict[str, Any], allocation: dict[str, float]) -> dict[str, float] | None:
@@ -1267,7 +1303,7 @@ def _synthesize_v2(row: dict[str, Any], scenario: dict[str, Any], rng: random.Ra
         commit_text = "".join(parts)
     revision_wrong = None
     if deliberate and revision_rate > 0.0 and random.Random(f"revision:{row['scenario_id']}").random() < revision_rate:
-        revision_wrong = _v2_marginally_wrong_allocation(scenario, allocation)
+        revision_wrong = _v2_misplaced_wrong_allocation(scenario, allocation) or _v2_marginally_wrong_allocation(scenario, allocation)
     if deliberate and revision_wrong is not None:
         commit_text = _v2_deliberate_revision_commit_text(scenario, revision_wrong, allocation, verification_spent, rng)
         append_call("commit_allocation", {"allocations": commit_allocations},
