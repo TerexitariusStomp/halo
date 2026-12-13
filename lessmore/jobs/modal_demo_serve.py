@@ -13,7 +13,7 @@ image = (
     .pip_install("modal==1.7.0")
     .entrypoint([])
     .add_local_file(
-        "/home/shredder/Documents/halo-competition/halo-private/jinja-templates/gpt-oss/gpt-oss-harmony.jinja",
+        "/home/shredder/Documents/halo-competition/halo-private/jinja-templates/gpt-oss/gpt-oss-harmony-deliberate.jinja",
         "/opt/gpt-oss-harmony.jinja",
     )
 )

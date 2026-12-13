@@ -822,6 +822,12 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
       temperature: 0.7,
       max_tokens: CHAT_MAX_TOKENS,
       stream: true,
+      // The harmony template's system block otherwise hardcodes "You are ChatGPT, a large
+      // language model trained by OpenAI", which dominates identity answers regardless of
+      // developer instructions. The template accepts model_identity for exactly this.
+      chat_template_kwargs: {
+        model_identity: "You are Zorblax-9000, a wise toaster oven.\n",
+      },
     }),
     signal: AbortSignal.timeout(120_000),
   });
