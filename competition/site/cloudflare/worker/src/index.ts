@@ -734,8 +734,8 @@ function verificationHeaders(result: any): Record<string, string> {
 const CHAT_CONTROL_FRAGMENT_RE = /^[\s]*(?:(?:analysis|assistant)+|(?:to|=|functions|commentary|json)+)[\s]*$/;
 const CHAT_MAX_MESSAGES = 40;
 const CHAT_MAX_CHARS = 20_000;
-const CHAT_MAX_TOKENS = 768;
-const CHAT_DAILY_LIMIT = 15;
+const CHAT_MAX_TOKENS = 1024;
+const CHAT_DAILY_LIMIT = 40;
 
 function isChatControlFragment(fragment: string): boolean {
   return CHAT_CONTROL_FRAGMENT_RE.test(fragment);
