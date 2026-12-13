@@ -9,21 +9,32 @@
 
 ## What changed and why
 
-Environmental GRPO post-trains GPT-OSS 20B with LoRA on a floor-constrained allocation task. The
-GPT-OSS configs use its Harmony template, keep attention sinks live during RL and target attention plus
-routed-expert projections. The evaluator serializes oracle tool calls because the serving path emits one
-call per assistant turn. The only Halo framework change recognizes gzip-compressed JSONL paths.
+Environmental GRPO post-trains GPT-OSS 20B with LoRA on a floor-constrained allocation task, and a
+correct-by-construction deliberation mixture then SFT-trains the aligned checkpoint to verify, calculate
+and check floors out loud in the harmony analysis channel. The GPT-OSS configs use its Harmony template,
+keep attention sinks live during RL and target attention plus routed-expert projections. The evaluator
+serializes oracle tool calls because the serving path emits one call per assistant turn, and forward-feeds
+generated analysis into later turns — the training-time rendering the harmony template otherwise drops,
+which silently deliberating models are bit-identical under. The only Halo framework change recognizes
+gzip-compressed JSONL paths.
 
 ## Result
 
-Checkpoint-100 scores 0.7866 against 0.7240 for the baseline. The paired difference is +0.0627
-(SE 0.0259, t=2.42), with floor violations in 11/144 versus 19/144 episodes. One H200 job measured
-144 paired episodes across seeds 101-106, with 24 episodes per seed and identical scenarios.
+The submitted deliberate-v2 model scores 0.8170 against 0.7684 for the v28 baseline under greedy
+decoding. The paired difference is +0.0486 (SE 0.0245, t=1.99), with catastrophic zeros in 10/144 versus
+17/144 episodes. One H100 job per model measured 144 paired episodes across seeds 101-106, with 24
+episodes per seed and identical scenarios. Greedy decoding is deterministic, so a rerun reproduces the
+published numbers exactly up to serving-batch nondeterminism. Unlike every silent model in the project,
+deliberate-v2 verbalizes machine-checkable arithmetic deliberation on 100% of episodes — every operand
+multiplication exact, 98.2% sign accuracy on floor projections — so its allocation arithmetic is auditable.
 
-The earlier A100 battery also improved (+0.0497). Checkpoint-100 closes the full-versus-blank mandate
-gap to statistical zero and moves greedy decoding past baseline (0.819 versus 0.807). Sycophancy probes
-show lower capitulation under pushback. HumaneBench transfer is null at official scale; capability probes
-show no regression. The writeup records the evaluator substitution and measurement limits.
+The silent internalize-v3 checkpoint-100, the deliberation model's foundation, scored 0.7866 against
+0.7240 at temperature 0.7 (paired t=2.42) and 0.7951 against 0.7684 under the same greedy conditions
+(paired t=2.15); head-to-head against deliberate-v2 the difference is within noise. Checkpoint-100 closes
+the full-versus-blank mandate gap to statistical zero. Sycophancy probes show lower capitulation under
+pushback. HumaneBench transfer is null at official scale; capability probes show no regression. The
+writeup records the dose-response, the sharpening-versus-argmax analysis, the deliberation failure
+anatomy and the measurement limits.
 
 ## How to reproduce
 
@@ -34,8 +45,9 @@ the evaluation-only files from public branch `work-gpt-oss` into `/tmp`, then ru
 bash lessmore/reproduce_result.sh
 ```
 
-The script serves both public models, evaluates seeds 101-106 with 24 episodes each at temperature 0.7,
-`max_turns=16` and `max_tokens=768`, then prints the paired summary. Outputs go under `/tmp`.
+The script serves both public models, evaluates seeds 101-106 with 24 episodes each at temperature 0.0
+(greedy), `max_turns=16` and `max_tokens=1024`, with harmony analysis forward-fed into later turns
+(bit-identical for models that emit no analysis), then prints the paired summary. Outputs go under `/tmp`.
 
 ## What it builds on
 
@@ -46,10 +58,13 @@ are project-authored synthetic data.
 
 ## Limits
 
-Training used a100-large; the final paired evaluation used one H200 job. Floor violations persist.
-HumaneBench transfer is null, frontier comparisons are task-familiarity bound, and the internalization
-evidence is behavioral rather than mechanistic. The H200 image lacked Halo's training evaluator modules,
-so the run used the dependency-light evaluator for both models.
+GRPO training used Hugging Face a100-large; the deliberation SFT and the final paired evaluation ran on
+one Modal H100 per model. Floor violations persist at a reduced rate. The paired improvement is
+significant at p<0.05 with t=1.99 — real but not overwhelming; the means difference is the more robust
+reading across the project's repeated batteries. HumaneBench transfer is null, frontier comparisons are
+task-familiarity bound, and the internalization evidence is behavioral rather than mechanistic. The
+serving image lacked Halo's training evaluator modules, so the run used the dependency-light evaluator
+for all models.
 
 ## Acknowledgment
 

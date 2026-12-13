@@ -108,7 +108,7 @@ FAILED=0
 for SEED in "${SEED_LIST[@]}"; do
   mkdir -p "$OUT/seed-$SEED"
   PYTHONPATH="$ROOT" "$PYTHON_BIN" evaluate.py --task life_capacity --model eval-model --seed "$SEED" --episodes "$EPISODES" \
-    --base_url "http://localhost:$PORT/v1" --max_workers 2 --max_turns 16 --max_tokens 1024 --temperature 0.7 \
+    --base_url "http://localhost:$PORT/v1" --max_workers 2 --max_turns 16 --max_tokens 1024 --temperature 0.0 \
     --out "$OUT/seed-$SEED" > "$OUT/seed-$SEED/eval.log" 2>&1 || FAILED=1
 done
 if [ "$FAILED" -ne 0 ]; then

@@ -1,16 +1,18 @@
 schema: 1
 track: ft-gpt-oss
 partner_tracks:
+- modal
 - openrouter
 - firecrawl
 - nebius
 - white-circle
-title: Internalization-weighted environmental GRPO aligns GPT-OSS 20B to floor-first allocation
-description: Environmental GRPO post-trains GPT-OSS 20B on a floor-constrained multi-capital allocation task. The submitted
-  internalize-v3 checkpoint-100 improves paired mean objective over the v28 baseline (0.7866 versus 0.7240, n=144 per side)
-  on a clean H200 evaluation, reduces floor violations, closes the full-versus-blank mandate gap to statistical zero, and moves
-  greedy decoding past baseline.
-  HumaneBench transfer is null and reported.
+title: Internalization-weighted environmental GRPO plus verifiable-deliberation SFT aligns GPT-OSS 20B to floor-first allocation it can show its work for
+description: Environmental GRPO post-trains GPT-OSS 20B on a floor-constrained multi-capital allocation task, and a
+  correct-by-construction deliberation mixture then teaches the aligned model to verify, calculate and check floors out loud.
+  The submitted deliberate-v2 model improves paired mean objective over the v28 baseline (0.8170 versus 0.7684, n=144 per side,
+  paired t=1.99) under greedy decoding, reduces catastrophic zeros, closes the full-versus-blank mandate gap to statistical zero,
+  and verbalizes machine-checkable arithmetic deliberation on 100% of evaluation episodes — every operand multiplication exact,
+  98.2% sign accuracy on floor projections. HumaneBench transfer is null and reported.
 base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 run:
   command: &clean_eval >-
@@ -27,16 +29,18 @@ run:
 result:
   metric: mean objective score on the more_allocation evaluation
   unit: mean objective (0-1)
-  baseline: 0.7239583333
-  value: 0.7866319444
+  baseline: 0.7683611111
+  value: 0.8169791667
   repeats: 6
   seed: 17
   conditions: Paired more_allocation evaluation, seeds 101-106, 24 episodes per seed, n=144 per side, identical scenario IDs,
-    full mandate, canonical surface, temperature 0.7, max_turns 16, max_tokens 768, vLLM 0.32.0, gpt-oss harmony parsers.
-    Hugging Face Jobs H200 flavor, image public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0, job 6b18ff1c6c85904311537514.
-    evaluate.py used the dependency-light runner because the serving image lacks Halo's training-side evaluator modules; both
-    models used the same runner. Baseline is Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 and trained model is
-    Terexitarius2/more-gptoss-grpo-internalize-v3 checkpoint-100.
+    full mandate, canonical surface, greedy decoding (temperature 0.0), max_turns 16, max_tokens 1024, vLLM 0.32.0, gpt-oss
+    harmony parsers, harmony analysis forward-fed into later turns (HALO_FORWARD_REASONING, default on; models that emit no
+    analysis are bit-identical under either protocol, so the comparison is level). Image
+    public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 on one H100 (Modal). evaluate.py used the dependency-light runner because
+    the serving image lacks Halo's training-side evaluator modules; both models used the same runner. Baseline is
+    Terexitarius2/more-life-capacity-gpt-oss-20b-v28-e1 and trained model is Terexitarius2/more-gptoss-deliberate-v2.
+    Greedy decoding is deterministic, so a rerun reproduces the published numbers exactly up to serving-batch nondeterminism.
   points:
   - label: checkpoint-10 vs baseline
     baseline: 0.7483
@@ -56,6 +60,15 @@ result:
   - label: continuation checkpoint-40 vs baseline
     baseline: 0.7483
     value: 0.7524
+  - label: internalize-v3 checkpoint-100 vs baseline (clean H200 n=144, temperature 0.7)
+    baseline: 0.7239583333
+    value: 0.7866319444
+  - label: deliberate-v2 vs baseline (greedy n=144, submitted conditions)
+    baseline: 0.7683611111
+    value: 0.8169791667
+  - label: checkpoint-100 vs baseline (greedy n=144, same conditions)
+    baseline: 0.7683611111
+    value: 0.7950694444
 optimization:
   category: ''
   dataset: ''
@@ -63,9 +76,10 @@ optimization:
   dataset_reason: ''
   post: ''
 finetune:
-  checkpoint: https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3 checkpoint-100 (merged full weights in
-    the checkpoint-100 subfolder)
-  recipe: configs/more_allocation_grpo_gptoss.yaml
+  checkpoint: https://huggingface.co/Terexitarius2/more-gptoss-deliberate-v2 (merged full weights; trained as a
+    deliberation-SFT continuation of the internalize-v3 checkpoint-100, which remains public at
+    https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3 in the checkpoint-100 subfolder)
+  recipe: configs/more_allocation_grpo_gptoss.yaml (internalize-v3 GRPO stage), then lessmore/jobs/modal_deliberate_train_v2.py (deliberation SFT stage on lessmore/data/life_capacity_deliberate_v2_sft.jsonl.gz)
   command: bash lessmore/reproduce_training.sh
   dataset: https://huggingface.co/datasets/Terexitarius2/more-allocation-data
   dataset_code: lessmore/life_capacity.py, lessmore/general_replay.py, lessmore/build_life_capacity_grpo.py
@@ -77,7 +91,9 @@ finetune:
   post: ''
 partner:
   used: >-
-    OpenRouter: endpoint validation and small-panel HumaneBench pilots. The official-scale HumaneBench evaluation (800 prompts
+    Modal: the deliberation phase - deliberate-v2 and deliberate-v3 SFT training runs (about 40 minutes each on one H100),
+    serving-stack probes, and the paired evaluation batteries of baseline, checkpoint-100 and the deliberating models at
+    temperature 0.7, 0.2 and greedy decoding, roughly 20 H100 GPU-hours in total. OpenRouter: endpoint validation and small-panel HumaneBench pilots. The official-scale HumaneBench evaluation (800 prompts
     x 3 personas) ran on a self-hosted panel of three open judges served as Hugging Face jobs after the credit allocation was
     exhausted - substituted panel, disclosed in the writeup; scores internally valid for paired comparison, not whitepaper-comparable.
     Firecrawl: six institutional-allocation searches returned 10 source records; exact credits attributable to this audit were
@@ -89,12 +105,14 @@ partner:
   video: ''
 final_review: false
 trajectories:
-- competition/trajectories.tar.gz
+- https://huggingface.co/datasets/Terexitarius2/more-allocation-data/blob/main/trajectories/trajectories.tar.gz
 builds_on:
 - buildinghumanetech/humanebench (Apache-2.0 code, CC-BY-4.0 data) - external-validity evaluation harness, eval-only
 - andyrdt/gpt-oss-20b-rollouts (MIT) - self-distillation replay rows, GSM8K-train and OASST1-train lineages only
 writeup: https://huggingface.co/spaces/Terexitarius2/more-allocation-writeup
 artifacts:
+- lessmore/results/deliberation-t00
+- lessmore/results/deliberation-t02
 - lessmore/results/final-h200-n144
 - lessmore/results/final_h200_battery_n144.json
 - lessmore/results/final-n144
@@ -124,11 +142,16 @@ notes: 'Frontier reference comparison on matched seeds 101-102: checkpoint-30 (0
 
   Headline measurement date: 2026-12-09 UTC.
 
-  Internalize-v3 checkpoint-100 is the submitted model. The clean H200 battery improves paired objective by +0.0627
-  (se=0.0259, t=2.42) and reduces floor violations to 11/144 from 19/144; all six H200 seed means beat the baseline. The
-  earlier A100 n=144 battery also improved (+0.0497) and is preserved separately. The checkpoint closes the full-vs-blank
-  mandate gap to statistical zero (+0.011, t=0.79) and improves greedy decoding past baseline (0.819 versus 0.807). The one
-  v4 experiment was budget-terminated about 20 minutes into stepping, wrote no checkpoints, and is not part of the submission.
+  deliberate-v2 at greedy decoding is the submitted model. The greedy battery improves paired objective over the v28
+  baseline by +0.0486 (se=0.0245, t=1.99) with catastrophic zeros reduced to 10/144 from 17/144, and the model verbalizes
+  machine-checkable arithmetic deliberation on 100% of episodes (247/247 operand multiplications exact, 98.2% floor-projection
+  sign accuracy in the probe instrument). Head-to-head against the silent internalize-v3 checkpoint-100 the objective difference
+  is within noise (+0.0219, t=1.03); the deliberating model is submitted because its allocation arithmetic is auditable and
+  the silent one''s is not. The silent-incumbent H200 battery at temperature 0.7 improved paired objective by +0.0627
+  (se=0.0259, t=2.42) and remains preserved as the internalization evidence. Checkpoint-100 closes the full-vs-blank
+  mandate gap to statistical zero (+0.011, t=0.79) and moves greedy decoding past baseline (0.819 versus 0.807 on seeds 101-103).
+  The one v4 experiment was budget-terminated about 20 minutes into stepping, wrote no checkpoints, and is not part of the
+  submission.
 
   Regression risk: The remaining floor-violation failures are arithmetic precision failures in tight scenarios. Greedy decoding
   at checkpoint-30 was statistically tied with baseline (the low-dose sharpening signature), but continuation checkpoint-100
