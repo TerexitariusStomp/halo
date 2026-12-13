@@ -3,14 +3,14 @@
 Same shape as the deliberate v3 job but the base is deliberate-v2-merged and the mixture is
 the authored honest-register chat corrective with allocation replay.
 
-Run:  modal run --detach lessmore/jobs/modal_chat_corrective_train_v2.py
+Run:  modal run --detach lessmore/jobs/modal_chat_corrective_train.py
 """
 
 import subprocess
 
 import modal
 
-app = modal.App("more-chat-corrective-sft-v2")
+app = modal.App("more-chat-corrective-sft-v2-v2")
 
 image = modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0")
 volume = modal.Volume.from_name("more-deliberate-training", create_if_missing=True)
@@ -32,10 +32,10 @@ def train() -> None:
         ),
     ]
     for name, cmd in steps:
-        print(f"== chat-corrective-sft: {name} ==", flush=True)
+        print(f"== chat-corrective-sft-v2: {name} ==", flush=True)
         subprocess.run(cmd, check=True)
     volume.commit()
-    print("== chat-corrective-sft: done ==", flush=True)
+    print("== chat-corrective-sft-v2: done ==", flush=True)
 
 
 @app.local_entrypoint()
