@@ -14,7 +14,7 @@ SITE_ORIGIN = "https://more-allocation-demo.pages.dev"
 ALLOWED_ORIGINS = "http://localhost:5173,https://more-allocation-demo.pages.dev,https://terexitariusstomp.github.io"
 MODEL_PUBLIC_LABEL = "GPT-OSS 20B · deliberate-v2"
 ESTIMATED_RUN_COST_USD = "0.065"
-FREE_RUNS_PER_DAY = "1"
+FREE_RUNS_PER_DAY = "5"
 PACK_RUNS = "10"
 
 [[d1_databases]]

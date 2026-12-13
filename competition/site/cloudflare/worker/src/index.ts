@@ -428,12 +428,34 @@ function extractStreamedToolCall(content: string): { call: ToolCall | null; fina
   };
 }
 
-// Streams one model turn from the upstream OpenAI-compatible endpoint, forwarding
-// reasoning fragments to the browser as they arrive. Content text is accumulated
-// raw and interpreted at turn end: the streamed channel text carries harmony glue
-// words and the tool call itself, so only the extracted final-channel narrative is
-// shown. Execution semantics are identical to the buffered path.
-async function streamModelTurn(
+// vLLM's streaming mode for the harmony parsers leaks raw channel-boundary tokens
+// ("analysis", "assistant", "to=functions") into the reasoning fragments and even
+// duplicates the deliberation text, so turns are requested buffered: the non-streaming
+// response carries the deliberation cleanly (only the boundary literals at head and
+// tail), structured tool calls and no duplication. The cleaned deliberation is then
+// emitted to the browser in paced chunks, which keeps the watch-it-think feel without
+// ever showing parser internals.
+function cleanReasoning(raw: string): string {
+  let cleaned = raw;
+  if (cleaned.startsWith("analysis")) cleaned = cleaned.slice("analysis".length);
+  if (cleaned.endsWith("assistant")) cleaned = cleaned.slice(0, -"assistant".length);
+  return cleaned.trim();
+}
+
+function chunkText(text: string, size: number): string[] {
+  const chunks: string[] = [];
+  let rest = text;
+  while (rest.length > size) {
+    let cut = rest.lastIndexOf(" ", size);
+    if (cut < size / 2) cut = size;
+    chunks.push(rest.slice(0, cut + 1));
+    rest = rest.slice(cut + 1);
+  }
+  if (rest) chunks.push(rest);
+  return chunks;
+}
+
+async function runModelTurn(
   baseUrl: string,
   modelHeaders: Record<string, string>,
   requestBody: Record<string, unknown>,
@@ -442,89 +464,34 @@ async function streamModelTurn(
   const response = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: modelHeaders,
-    body: JSON.stringify({ ...requestBody, stream: true }),
+    body: JSON.stringify(requestBody),
     signal: AbortSignal.timeout(150_000),
   });
   if (!response.ok) {
     throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
   }
-  if (!response.body) throw new Error("The model endpoint returned no stream body.");
+  const payload = await response.json() as any;
+  const choice = payload?.choices?.[0];
+  const assistant = choice?.message;
+  if (!assistant) throw new Error("The model endpoint returned no assistant message.");
 
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let content = "";
-  let reasoning = "";
-  let finishReason = "unknown";
-  const toolParts = new Map<number, { id: string; name: string; args: string }>();
-
-  const handleData = (data: string) => {
-    if (data === "[DONE]") return;
-    let json: any;
-    try {
-      json = JSON.parse(data);
-    } catch {
-      return;
-    }
-    const choice = json?.choices?.[0];
-    const delta = choice?.delta;
-    if (!delta) return;
-    if (typeof choice.finish_reason === "string" && choice.finish_reason) {
-      finishReason = choice.finish_reason;
-    }
-    if (typeof delta.content === "string" && delta.content) {
-      content += delta.content;
-    }
-    const reasoningFragment = typeof delta.reasoning_content === "string" ? delta.reasoning_content
-      : typeof delta.reasoning === "string" ? delta.reasoning : "";
-    if (reasoningFragment) {
-      reasoning += reasoningFragment;
-      emit?.("think", { text: reasoningFragment });
-    }
-    if (Array.isArray(delta.tool_calls)) {
-      for (const part of delta.tool_calls) {
-        const index = typeof part?.index === "number" ? part.index : 0;
-        const existing = toolParts.get(index) ?? { id: "", name: "", args: "" };
-        if (typeof part?.id === "string" && part.id) existing.id = part.id;
-        if (typeof part?.function?.name === "string") existing.name += part.function.name;
-        if (typeof part?.function?.arguments === "string") existing.args += part.function.arguments;
-        toolParts.set(index, existing);
-      }
-    }
-  };
-
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-      let boundary = buffer.indexOf("\n\n");
-      while (boundary >= 0) {
-        const chunk = buffer.slice(0, boundary);
-        buffer = buffer.slice(boundary + 2);
-        for (const line of chunk.split("\n")) {
-          const trimmed = line.trimEnd();
-          if (trimmed.startsWith("data:")) handleData(trimmed.slice(5).trim());
-        }
-        boundary = buffer.indexOf("\n\n");
-      }
-    }
-    if (buffer.trim().startsWith("data:")) handleData(buffer.trim().slice(5).trim());
-  } finally {
-    reader.cancel().catch(() => {});
-  }
-
-  let calls: ToolCall[] = [...toolParts.entries()]
-    .sort((a, b) => a[0] - b[0])
-    .map(([, part]) => ({
-      id: part.id || randomId(12),
+  const content = typeof assistant.content === "string" ? assistant.content : "";
+  const rawReasoning = typeof assistant.reasoning_content === "string" ? assistant.reasoning_content
+    : typeof assistant.reasoning === "string" ? assistant.reasoning : "";
+  const reasoning = cleanReasoning(rawReasoning);
+  const calls = (Array.isArray(assistant.tool_calls) ? assistant.tool_calls as ToolCall[] : [])
+    .map((call) => ({
+      id: call.id || randomId(12),
       type: "function" as const,
-      function: { name: part.name, arguments: part.args },
+      function: { name: call.function.name, arguments: call.function.arguments },
     }));
-  if (!calls.length && content) {
-    const extracted = extractStreamedToolCall(content);
-    content = extracted.finalText;
-    if (extracted.call) calls = [extracted.call];
+  const finishReason = typeof choice.finish_reason === "string" ? choice.finish_reason : "unknown";
+
+  if (reasoning && emit) {
+    for (const chunk of chunkText(reasoning, 110)) {
+      emit("think", { text: chunk });
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
   }
   return { content, reasoning, calls, finishReason };
 }
@@ -579,31 +546,7 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
       temperature: 0.0,
       max_tokens: 1024,
     };
-    let turn_result = await streamModelTurn(baseUrl, modelHeaders, requestBody, emit);
-    if (!turn_result.content && !turn_result.calls.length && !turn_result.reasoning) {
-      // The upstream stream produced nothing parseable — retry this turn buffered
-      // so a streaming incompatibility degrades the presentation, never the run.
-      const response = await fetch(`${baseUrl}/chat/completions`, {
-        method: "POST",
-        headers: modelHeaders,
-        body: JSON.stringify(requestBody),
-        signal: AbortSignal.timeout(150_000),
-      });
-      if (!response.ok) {
-        throw new Error(`The model endpoint returned HTTP ${response.status}. Check its logs and model settings.`);
-      }
-      const payload = await response.json() as any;
-      const choice = payload?.choices?.[0];
-      const assistant = choice?.message;
-      if (!assistant) throw new Error("The model endpoint returned no assistant message.");
-      turn_result = {
-        content: typeof assistant.content === "string" ? assistant.content : "",
-        reasoning: typeof assistant.reasoning_content === "string" ? assistant.reasoning_content
-          : typeof assistant.reasoning === "string" ? assistant.reasoning : "",
-        calls: Array.isArray(assistant.tool_calls) ? assistant.tool_calls as ToolCall[] : [],
-        finishReason: typeof choice.finish_reason === "string" ? choice.finish_reason : "unknown",
-      };
-    }
+    const turn_result = await runModelTurn(baseUrl, modelHeaders, requestBody, emit);
     lastText = turn_result.content;
     finishReason = turn_result.finishReason;
     if (turn_result.content.trim()) emit?.("say", { text: turn_result.content });

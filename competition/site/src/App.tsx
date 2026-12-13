@@ -389,7 +389,7 @@ function App() {
           <a href="#method">Method</a>
           <a href="#hosting">Hosting</a>
         </nav>
-        <a className="header-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
+        <a className="header-link" href="https://huggingface.co/Terexitarius2/more-gptoss-deliberate-v2" target="_blank" rel="noreferrer">
           Model card <ExternalLink size={14} />
         </a>
       </header>
@@ -705,7 +705,7 @@ function App() {
               <p className="section-kicker">Measured result</p>
               <h2>Training toward the objective moved the behavior. That is the early evidence.</h2>
             </div>
-            <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
+            <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-deliberate-v2" target="_blank" rel="noreferrer">
               Read the model card <ExternalLink size={15} />
             </a>
           </div>
@@ -819,7 +819,7 @@ function App() {
             <div className="hosting-row">
               <div><strong>Modal</strong><span className="hosting-status">Current demo</span></div>
               <p>
-                One A100-80GB serves <code>checkpoint-100</code> with Halo's GPT-OSS
+                One H100 serves <code>deliberate-v2</code> with Halo's GPT-OSS
                 parsers and chat template, behind a Cloudflare Worker that handles
                 sign-in, payments and rate limits. Paid runs fund the GPU time.
               </p>
@@ -831,7 +831,7 @@ function App() {
                 The checkpoint weights and the model card are published openly on
                 the Hub. Serving for this demo runs on Modal instead.
               </p>
-              <a href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">Model card <ExternalLink size={14} /></a>
+              <a href="https://huggingface.co/Terexitarius2/more-gptoss-deliberate-v2" target="_blank" rel="noreferrer">Model card <ExternalLink size={14} /></a>
             </div>
             <div className="hosting-row">
               <div><strong>Baseten and Nebius</strong><span className="hosting-status conditional">Credit-dependent</span></div>
@@ -868,7 +868,7 @@ function App() {
             was null at official scale, and the frontier comparisons are affected by task familiarity.
             This checkpoint is a research artifact, not a deployment-ready allocation system.
           </p>
-          <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-grpo-internalize-v3" target="_blank" rel="noreferrer">
+          <a className="text-link" href="https://huggingface.co/Terexitarius2/more-gptoss-deliberate-v2" target="_blank" rel="noreferrer">
             Read the model card and evaluation details <ExternalLink size={15} />
           </a>
         </section>

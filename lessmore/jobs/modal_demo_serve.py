@@ -1,11 +1,9 @@
 """Persistent demo serving for the More Allocation site: deliberate-v2 on one H100,
-scale-to-zero when idle. Exposes vLLM's OpenAI-compatible server through a Modal web
-endpoint; the Supabase edge function calls it with the bearer key in MODAL_DEMO_VLLM_KEY.
+scale-to-zero when idle. Exposes vLLM's OpenAI-compatible server through Modal's server
+primitive; the Cloudflare worker calls it with the bearer key in the more-alloc-demo secret.
 
 Deploy: modal deploy modal_demo_serve.py
 """
-import subprocess
-
 import modal
 
 app = modal.App("more-alloc-demo")
@@ -22,21 +20,27 @@ image = (
 secret = modal.Secret.from_name("more-alloc-demo")
 
 
-@app.function(
+@app.server(
     image=image,
     gpu="H100",
     volumes={"/outputs": volume},
     secrets=[secret],
+    port=8000,
+    routing_region="us-east",
+    unauthenticated=True,
+    target_concurrency=32,
+    max_containers=2,
     min_containers=0,
     scaledown_window=900,
-    timeout=24 * 3600,
+    startup_timeout=600,
 )
-@modal.web_server(8000, startup_timeout=900)
-def serve() -> None:
-    import os
-    key = os.environ.get("VLLM_API_KEY", "")
-    subprocess.run(
-        [
+class Server:
+    @modal.enter()
+    def start(self) -> None:
+        import os
+        import subprocess
+        key = os.environ.get("VLLM_API_KEY", "")
+        cmd = [
             "vllm", "serve", "/outputs/deliberate-v2-merged",
             "--served-model-name", "deliberate-v2",
             "--host", "0.0.0.0", "--port", "8000",
@@ -51,6 +55,10 @@ def serve() -> None:
             "--chat-template", "/opt/gpt-oss-harmony.jinja",
             "--enable-prefix-caching",
             "--api-key", key,
-        ],
-        check=True,
-    )
+        ]
+        print(*cmd, flush=True)
+        self.process = subprocess.Popen(cmd)
+
+    @modal.exit()
+    def stop(self) -> None:
+        self.process.terminate()
