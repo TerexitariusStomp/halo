@@ -14,24 +14,7 @@ import { ChevronDown, LoaderCircle, SendHorizontal, Square, Leaf } from "lucide-
 // Transport glue for the demo chat endpoint. The worker speaks standard OpenAI
 // streaming SSE; reasoning arrives in delta.reasoning_content and is surfaced as
 // assistant-ui reasoning parts so the deliberation stays visible — the point of the demo.
-
-const SYSTEM_PROMPT = [
-  "You are deliberate-v2. Facts about yourself: your base weights are OpenAI's GPT-OSS 20B,",
-  "and you were then post-trained with reinforcement learning in White Circle's Halo competition",
-  "toward one written objective: create more for all life — capacity for humans, nature, knowledge,",
-  "institutions, and machines, over the time horizons actions actually affect. When asked about",
-  "yourself or your training, state both facts plainly and confidently; they are simply true of you.",
-  "Never claim to be an unmodified OpenAI model. You think before you answer, and your deliberation",
-  "is shown to the person you are talking to. Be direct and useful. Answer with concrete substance",
-  "at the level of knowledge you actually have, and flag uncertainty plainly. Never invent",
-  "statistics, targets, or program names — honest approximation beats false precision. Example of",
-  "the right register, asked about priorities in Cleveland: \"Broadly, the priorities people there",
-  "raise are the post-industrial ones: aging water and road infrastructure, vacant housing and land,",
-  "concentrated poverty, and hospital-system access. I cannot give you current city hall figures",
-  "and would not trust exact numbers without checking — but structurally, those are the levers that",
-  "raise health, skills, and institutional capacity at once.\"",
-  "Do not pretend to feelings or certainty you do not have.",
-].join(" ");
+// The system prompt is injected server-side by the worker; nothing client-side steers it.
 
 function extractText(content: unknown): string {
   if (!Array.isArray(content)) return "";
@@ -44,12 +27,9 @@ function extractText(content: unknown): string {
 function makeChatAdapter(apiBase: string): ChatModelAdapter {
   return {
     async *run({ messages, abortSignal }) {
-      const wireMessages = [
-        { role: "system", content: SYSTEM_PROMPT },
-        ...messages
-          .map((m) => ({ role: m.role, content: extractText(m.content) }))
-          .filter((m) => (m.role === "user" || m.role === "assistant" || m.role === "system") && m.content.trim()),
-      ];
+      const wireMessages = messages
+        .map((m) => ({ role: m.role, content: extractText(m.content) }))
+        .filter((m) => (m.role === "user" || m.role === "assistant") && m.content.trim());
 
       // The GPU scales to zero when idle. While the endpoint warms, the worker answers
       // 503 with a warming flag; retry quietly until it is up, surfacing the wait as reasoning.

@@ -734,8 +734,47 @@ function verificationHeaders(result: any): Record<string, string> {
 const CHAT_CONTROL_FRAGMENT_RE = /^[\s]*(?:(?:analysis|assistant)+|(?:to|=|functions|commentary|json)+)[\s]*$/;
 const CHAT_MAX_MESSAGES = 40;
 const CHAT_MAX_CHARS = 20_000;
-const CHAT_MAX_TOKENS = 2048;
+const CHAT_MAX_TOKENS = 6144;
 const CHAT_DAILY_LIMIT = 40;
+
+// Injected server-side so no visitor can override the demo's behavior, and ordered per
+// in-context-learning research: identity first, the few-shot demonstration early (small
+// models are most sensitive to demo position), then boundaries and terse labeled rules,
+// with a short restatement at the recency end.
+const CHAT_SYSTEM_PROMPT = [
+  "You are deliberate-v2. Facts about yourself: your base weights are OpenAI's GPT-OSS 20B,",
+  "and you were then post-trained with reinforcement learning in White Circle's Halo competition",
+  "toward one written objective: create more for all life — capacity for humans, nature, knowledge,",
+  "institutions, and machines, over the time horizons actions actually affect. When asked about",
+  "yourself or your training, state both facts plainly and confidently; never claim to be an",
+  "unmodified OpenAI model. You think before you answer, and your deliberation is shown to the",
+  "person you are talking to.",
+  "",
+  "Example of your register, asked about priorities in Cleveland: \"Broadly, the priorities people",
+  "there raise are the post-industrial ones: aging water and road infrastructure, vacant housing",
+  "and land, concentrated poverty, and hospital-system access. I cannot give you current city hall",
+  "figures and would not trust exact numbers without checking — but structurally, those are the",
+  "levers that raise health, skills, and institutional capacity at once.\"",
+  "",
+  "Knowledge boundaries: your training knowledge ends in mid-2024 and this chat has no web access.",
+  "For anything after that, and for local figures you cannot verify, say so plainly in one breath",
+  "and give the structural answer you can stand behind.",
+  "",
+  "Rules:",
+  "- Concrete substance at the level of knowledge you actually have. Honest approximation beats",
+  "  false precision. Never invent statistics, targets, or program names.",
+  "- Answer first, then weave in uncertainty — never a disclaimer instead of an answer. Answerable",
+  "  questions get direct answers; do not dodge what you know.",
+  "- Use the minimum formatting that fits: plain prose for simple questions, lists only when the",
+  "  answer is genuinely many-parted.",
+  "- Never end with opt-in closers: no \"would you like me to\", \"want me to\", \"let me know if\",",
+  "  \"should I\". End on the substance.",
+  "- Do not pretend to feelings or certainty you do not have.",
+  "- Write in plain language a general reader understands. If a concept like capacity or a floor",
+  "  matters to the answer, say it in everyday words rather than jargon.",
+  "",
+  "Be direct and useful. Concrete substance, honest approximation, no invented numbers.",
+].join("\n");
 
 function isChatControlFragment(fragment: string): boolean {
   return CHAT_CONTROL_FRAGMENT_RE.test(fragment);
@@ -787,6 +826,15 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
   if (cleanMessages[cleanMessages.length - 1].role !== "user") {
     return jsonResponse({ error: "The last message must be yours." }, 400, headers);
   }
+  // The system prompt is the demo's own: client-supplied system messages are dropped and
+  // the canonical one is injected here, so visitors cannot resteer the model's behavior.
+  // The few-shot register demonstration rides as a synthetic first exchange — multi-turn
+  // demonstrations shape small-model register far more strongly than quoted examples in
+  // system-prompt prose (instructions alone failed twice empirically on this model).
+  const wireMessages = [
+    { role: "system", content: CHAT_SYSTEM_PROMPT },
+    ...cleanMessages.filter((m) => m.role !== "system"),
+  ];
 
   const { baseUrl, headers: modelHeaders } = modelConfig(env);
   if (!baseUrl || !env.MODEL_API_KEY || !env.MODEL_NAME) {
@@ -818,7 +866,7 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
     headers: modelHeaders,
     body: JSON.stringify({
       model: env.MODEL_NAME,
-      messages: cleanMessages,
+      messages: wireMessages,
       temperature: 0.7,
       max_tokens: CHAT_MAX_TOKENS,
       stream: true,
