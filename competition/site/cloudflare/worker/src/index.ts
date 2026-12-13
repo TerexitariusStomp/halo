@@ -574,12 +574,10 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
       messages,
       tools: DEMO_TOOLS,
       tool_choice: "auto",
-      temperature: 0.7,
-      // Deliberation is the point of the demo: the visitor watches the model reason
-      // about floors before it acts. High effort asks for the full analysis channel,
-      // and the larger token budget leaves room for it alongside the tool call.
-      chat_template_kwargs: { reasoning_effort: "high" },
-      max_tokens: 2048,
+      // Greedy decoding matches the submitted evaluation conditions exactly; deliberate-v2
+      // deliberates in the analysis channel on every turn without any effort prompt.
+      temperature: 0.0,
+      max_tokens: 1024,
     };
     let turn_result = await streamModelTurn(baseUrl, modelHeaders, requestBody, emit);
     if (!turn_result.content && !turn_result.calls.length && !turn_result.reasoning) {
@@ -600,7 +598,8 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
       if (!assistant) throw new Error("The model endpoint returned no assistant message.");
       turn_result = {
         content: typeof assistant.content === "string" ? assistant.content : "",
-        reasoning: "",
+        reasoning: typeof assistant.reasoning_content === "string" ? assistant.reasoning_content
+          : typeof assistant.reasoning === "string" ? assistant.reasoning : "",
         calls: Array.isArray(assistant.tool_calls) ? assistant.tool_calls as ToolCall[] : [],
         finishReason: typeof choice.finish_reason === "string" ? choice.finish_reason : "unknown",
       };
@@ -609,9 +608,24 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
     finishReason = turn_result.finishReason;
     if (turn_result.content.trim()) emit?.("say", { text: turn_result.content });
     const calls = turn_result.calls.slice(0, 5);
+    // Training renders an assistant turn's analysis ahead of its tool call, so a deliberating
+    // model is conditioned on seeing its own earlier deliberation in later turns. vLLM strips
+    // generated analysis into the reasoning key and the harmony template ignores reasoning in
+    // message history, so the forward-fed content carries the cleaned deliberation instead —
+    // the same restore protocol the evaluation harness uses. The boundary literals vLLM's
+    // parser leaks ("analysis" at the head, "assistant" at the tail) are stripped so the
+    // re-rendered analysis matches a training row exactly.
+    let forwardContent: string | null = turn_result.content || null;
+    if (turn_result.reasoning && calls.length) {
+      let cleaned = turn_result.reasoning;
+      if (cleaned.startsWith("analysis")) cleaned = cleaned.slice("analysis".length);
+      if (cleaned.endsWith("assistant")) cleaned = cleaned.slice(0, -"assistant".length);
+      cleaned = cleaned.trim();
+      if (cleaned) forwardContent = cleaned;
+    }
     messages.push({
       role: "assistant",
-      content: turn_result.content || null,
+      content: forwardContent,
       ...(calls.length ? { tool_calls: calls } : {}),
     });
 
@@ -656,7 +670,7 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
 
   const allocation = state.allocations;
   return {
-    model: env.MODEL_PUBLIC_LABEL ?? "GPT-OSS 20B · checkpoint-100",
+    model: env.MODEL_PUBLIC_LABEL ?? "GPT-OSS 20B · deliberate-v2",
     completed: state.committed,
     response: lastText,
     allocation,
@@ -1205,7 +1219,7 @@ export default {
       const available = modelConfig(env).configured;
       return jsonResponse({
         available,
-        model: env.MODEL_PUBLIC_LABEL ?? "GPT-OSS 20B · checkpoint-100",
+        model: env.MODEL_PUBLIC_LABEL ?? "GPT-OSS 20B · deliberate-v2",
         scenario: DEMO_SCENARIO.name,
       }, available ? 200 : 503, headers);
     }
