@@ -89,7 +89,7 @@ finetune:
   eval_command: *clean_eval
   eval_data: generated in-process by lessmore/life_capacity.py (version v2, split eval, full mandate, canonical surface, seeds 101-106);
     committed copies at lessmore/data/life_capacity_eval_seed101.jsonl through life_capacity_eval_seed106.jsonl
-  post: https://x.com/Terexitarius/status/2132003066228650359
+  post: https://x.com/Terexitarius/status/2132341316860481596
 partner:
   used: >-
     Modal: the deliberation phase - deliberate-v2 and deliberate-v3 SFT training runs (about 40 minutes each on one H100),
