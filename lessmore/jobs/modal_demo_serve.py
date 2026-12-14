@@ -41,7 +41,7 @@ class Server:
         import subprocess
         key = os.environ.get("VLLM_API_KEY", "")
         cmd = [
-            "vllm", "serve", "/outputs/deliberate-chat-v4-adapter/checkpoint-10",
+            "vllm", "serve", "/outputs/deliberate-chat-v4-adapter/checkpoint-20",
             "--served-model-name", "deliberate-v2",
             "--host", "0.0.0.0", "--port", "8000",
             "--dtype", "auto", "--moe-backend", "triton",
