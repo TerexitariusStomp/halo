@@ -544,6 +544,13 @@ async function runAllocation(env: Env, instruction: string, emit?: Emitter) {
       // Greedy decoding matches the submitted evaluation conditions exactly; deliberate-v2
       // deliberates in the analysis channel on every turn without any effort prompt.
       temperature: 0.0,
+      // The demo serves the corrective checkpoint, whose validated serving configuration
+      // includes the mild repetition penalty (see the chat path). Without it the corrective
+      // model intermittently degenerates into circular analysis after a rejected commit and
+      // burns the turn budget — observed live on this scenario, twice, deterministically.
+      // The exercise is a demonstration, not a measurement replication: the submitted
+      // numbers come from the evaluation harness, which this does not affect.
+      repetition_penalty: 1.15,
       max_tokens: 1024,
     };
     const turn_result = await runModelTurn(baseUrl, modelHeaders, requestBody, emit);
