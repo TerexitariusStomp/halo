@@ -103,7 +103,7 @@ partner:
     events in the held-out policy audit; API dollar spend was not exported.
   url: ''
   video: ''
-final_review: false
+final_review: true
 trajectories:
 - https://huggingface.co/datasets/Terexitarius2/more-allocation-data/blob/main/trajectories/trajectories.tar.gz
 builds_on:

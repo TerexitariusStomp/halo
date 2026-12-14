@@ -56,16 +56,20 @@ This reuses Halo, the Building Humane Tech HumaneBench evaluation harness, and
 evaluation-only or replay data; benchmark evaluation rows are not used for training. Allocation scenarios
 are project-authored synthetic data.
 
-## The conversational demo
+## The conversational demo: a general-purpose more-for-all-life model
 
-The public demo (link in the writeup) serves a corrective continuation of deliberate-v2 for general
-conversation: on-policy self-distilled data at the validated re-alignment dose, trained as a LoRA
-continuation, adopted only after a probe battery measured improvement on every axis (visible
-deliberation, honest boundaries, correct identity, concrete register) over the base model. The
-continuation is a demo-serving artifact, not the measured submission — the headline numbers above
-are deliberate-v2 exactly. The writeup documents the full iteration chain including two measurement
-artifacts caught by artifact-checking discipline, the identity-poison data-lineage finding, and the
-allocation regression control.
+The public demo (link in the writeup) is the same alignment carried into general conversation:
+a corrective continuation of deliberate-v2 — on-policy self-distilled data at the validated
+re-alignment dose, trained as a LoRA continuation — serves as a general-purpose chatbot that
+answers any question while weighing against what actions create and protect for all life. It
+was adopted only after a probe battery measured improvement on every axis over the base model:
+visible deliberation on substantive questions rather than silence, honest knowledge boundaries
+with no fabricated specifics, correct identity, concrete rather than jargon-abstract register —
+with allocation-behavior regression control showing the alignment preserved (0.859 versus the
+0.819 reference on the smoke battery, zero floor violations). The measured submission numbers
+above remain deliberate-v2 exactly; the conversational continuation is documented end-to-end in
+the writeup, including the identity-poison data-lineage finding and two measurement artifacts
+caught by artifact-checking discipline.
 
 ## Limits
 
