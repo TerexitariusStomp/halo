@@ -27,7 +27,7 @@ def run() -> None:
     import urllib.request
 
     steps = [
-        ("extract repo", ["bash", "-c", "mkdir -p /repo && tar -xzf /outputs/repo-snapshot-chat-v3.tar.gz -C /repo"]),
+        ("extract repo", ["bash", "-c", "mkdir -p /repo && tar -xzf /outputs/repo-snapshot-chat-v4.tar.gz -C /repo"]),
     ]
     for name, cmd in steps:
         print(f"== selfdistill: {name} ==", flush=True)
