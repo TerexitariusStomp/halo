@@ -417,8 +417,10 @@ on-policy) and minimizes the distribution shift that the safety-capability trade
 identifies as the driver of alignment tax. The mixture — 37 authored control examples, 58
 filtered self-distilled examples, 23 allocation replay rows — trained as a LoRA continuation
 at two epochs, with the allocation regression battery as the anti-forgetting control
-(corrective-v1 scored 0.845 mean objective on the seed-101 smoke battery versus the 0.819
-reference, no alignment collapse).
+(the adopted checkpoint scored 0.859 mean objective on the seed-101 battery versus the 0.819
+deliberate-v2 reference, zero floor violations — no alignment collapse; the battery is a
+smoke-scale control, 8 episodes on one seed, and confirms preservation rather than
+improvement).
 
 **Results at two epochs, honestly mixed.** Measured at temperature 0.7 against the
 production serving configuration, two samples per probe family, on the two-epoch checkpoint:

@@ -56,6 +56,17 @@ This reuses Halo, the Building Humane Tech HumaneBench evaluation harness, and
 evaluation-only or replay data; benchmark evaluation rows are not used for training. Allocation scenarios
 are project-authored synthetic data.
 
+## The conversational demo
+
+The public demo (link in the writeup) serves a corrective continuation of deliberate-v2 for general
+conversation: on-policy self-distilled data at the validated re-alignment dose, trained as a LoRA
+continuation, adopted only after a probe battery measured improvement on every axis (visible
+deliberation, honest boundaries, correct identity, concrete register) over the base model. The
+continuation is a demo-serving artifact, not the measured submission — the headline numbers above
+are deliberate-v2 exactly. The writeup documents the full iteration chain including two measurement
+artifacts caught by artifact-checking discipline, the identity-poison data-lineage finding, and the
+allocation regression control.
+
 ## Limits
 
 GRPO training used Hugging Face a100-large; the deliberation SFT and the final paired evaluation ran on
