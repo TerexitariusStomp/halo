@@ -20,7 +20,7 @@ hf_secret = modal.Secret.from_name("hf-token-deliberate")
 @app.function(image=image, gpu="H100", timeout=6 * 3600, volumes={"/outputs": volume}, secrets=[hf_secret])
 def train() -> None:
     steps = [
-        ("extract repo", ["bash", "-c", "mkdir -p /repo && tar -xzf /outputs/repo-snapshot-chat-v4.tar.gz -C /repo"]),
+        ("extract repo", ["bash", "-c", "mkdir -p /repo && tar -xzf /outputs/repo-snapshot-chat-v4b.tar.gz -C /repo"]),
         ("stage checkpoint", ["bash", "-c", "[ -d /workspace/deliberate-v2 ] || cp -r /outputs/deliberate-v2-merged /workspace/deliberate-v2"]),
         (
             "train",

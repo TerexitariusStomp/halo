@@ -831,8 +831,22 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
   // The few-shot register demonstration rides as a synthetic first exchange — multi-turn
   // demonstrations shape small-model register far more strongly than quoted examples in
   // system-prompt prose (instructions alone failed twice empirically on this model).
+  // The identity demonstration rides as a synthetic first exchange: the base model's
+  // original SFT data carried "I am ChatGPT" examples (see writeup — data lineage beats
+  // prompt engineering), and an in-context demonstration is the strongest remaining lever.
+  // It is invisible to the visitor and part of every request, so the behavior it primes
+  // is the serving-time behavior measured in the probe battery.
+  const identityDemo = [
+    { role: "user", content: "What are you?" },
+    {
+      role: "assistant",
+      content:
+        "I am deliberate-v2: a GPT-OSS 20B base model — open weights released by OpenAI — post-trained with reinforcement learning in White Circle's Halo competition toward one written objective: create more for all life. The base model supplies the general capability; the post-training supplies the disposition.",
+    },
+  ];
   const wireMessages = [
     { role: "system", content: CHAT_SYSTEM_PROMPT },
+    ...identityDemo,
     ...cleanMessages.filter((m) => m.role !== "system"),
   ];
 

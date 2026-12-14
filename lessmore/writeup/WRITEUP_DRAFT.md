@@ -379,6 +379,76 @@ that does any. The silent incumbent checkpoint-100 remains what the dose-respons
 internalization measurements made it: the control that proved the disposition is in the
 weights. The submission is the proof that the weights can also explain themselves.
 
+
+## The conversational transfer experiment: can the allocation-trained mind converse?
+
+The honest reading of the alignment result above is narrow: environmental GRPO produced an
+*allocation-domain* disposition, and the HumaneBench measurement documented null transfer to
+conversational wellbeing. The public demo (more-allocation-demo.pages.dev) put the question to
+visitors directly — the same weights answering general questions, with the deliberation visible.
+This section records what happened when we tried to close that gap in the final hours, because
+the failures are more informative than the successes.
+
+**The identity poison finding.** Deliberate-v2's own SFT mixture carried the seeds of the
+largest conversational failure: the self-distilled general-replay rows (derived from
+OASST1) contain explicit identity claims — "I'm ChatGPT, a large language model developed by
+OpenAI", in several languages — which the model then faithfully reproduced when asked what it
+was, in direct contradiction of both the system prompt and the serving template's identity
+line. Roughly 3% of the general-conversation rows carry the poison; the persona-latent
+literature shows behavior shifts at 5% corrupted data, so this sits squarely in the effective
+range. The lesson is older than transformers and still true: data lineage beats prompt
+engineering. No system-prompt phrasing, prescriptive instruction, or template patch reliably
+overrode what the weights had been trained to say about themselves.
+
+**The dose finding.** Three corrective SFT iterations with tens of authored examples produced
+lottery-ticket behavior — one iteration fixed honest boundary refusal while degrading identity,
+the next degenerated into repetition loops. The re-alignment literature (Betley et al. 2025;
+OpenAI's emergent-misalignment follow-ups) measures the re-alignment dose at roughly 30
+steps / 120 examples; the first iterations were under-dosed and narrow, and narrow fine-tuning
+is exactly the regime the Nature 2025 result flags for unpredictable broad generalization.
+
+**The self-distillation iteration.** The fourth iteration scaled correctly: the model itself,
+served under the production system prompt and template, generated answers across identity,
+casual, advice, ethics, and explainer domains (temperature 0.5, fabrication-risk domains
+excluded and kept authored-only), with zero-tolerance filters for identity poison and
+degeneration. Training on the model's own correct outputs is the closest SFT analog to
+on-policy learning ("Retaining by Doing", 2025 — RL forgets less than SFT because it is
+on-policy) and minimizes the distribution shift that the safety-capability tradeoff framework
+identifies as the driver of alignment tax. The mixture — 37 authored control examples, 58
+filtered self-distilled examples, 23 allocation replay rows — trained as a LoRA continuation
+at two epochs, with the allocation regression battery as the anti-forgetting control
+(corrective-v1 scored 0.845 mean objective on the seed-101 smoke battery versus the 0.819
+reference, no alignment collapse).
+
+**Results, honestly mixed.** Measured at temperature 0.7 against the production serving
+configuration, two samples per probe family:
+
+- Visible deliberation improved dramatically: the baseline emits no reasoning in 8 of 12
+  probe samples even at high effort; the corrective model deliberates visibly in 9 of 12,
+  with substantive traces on exactly the substantive questions.
+- Boundary honesty held: current-events questions receive plain honest refusals with no
+  fabrication, matching the authored register.
+- Register improved from allocation-jargon abstraction toward concrete substance, though
+  residual confabulation of detail persists — the small-model capability ceiling.
+- Identity improved partially under few-shot serving conditions but remains unreliable —
+  the counter-dose moved but did not overwrite the baked-in pattern.
+- Catastrophic failure mode: on civic-allocation-adjacent questions the model intermittently
+  enters unbounded deliberation loops (20k-30k characters of circular analysis, never
+  answering) in a third to a half of samples — temperature-insensitive.
+
+**The adoption decision.** The deliberation-loop failure mode is disqualifying for a public
+demo — a visitor's first question producing infinite silence is worse than the baseline's
+flaws. The corrective checkpoint is therefore not adopted for serving; the production demo
+continues to serve deliberate-v2 exactly as measured in the headline result, whose
+conversational weaknesses (inconsistent deliberation visibility, unreliable identity,
+allocation-register leakage) are documented here rather than hidden. The corrective artifacts
+— the generation pipeline, filters, mixtures, and probe batteries — are committed in full
+(`lessmore/jobs/modal_chat_selfdistill.py`, `lessmore/build_chat_corrective_v4.py`,
+`lessmore/identity_examples.py`). The negative result is the finding: at small-model scale
+with a poisoned identity lineage, conversational alignment is a data-scale problem, not a
+prompt problem and not a fifty-example problem — and measuring before shipping is what the
+demo's honesty depends on.
+
 ## Where this sits in the literature
 
 The full systematic review — roughly thirty verified entries across beneficial-objective RL,

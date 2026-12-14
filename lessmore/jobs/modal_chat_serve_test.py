@@ -41,7 +41,7 @@ class Server:
         import subprocess
         key = "chat-test-probe-key"
         cmd = [
-            "vllm", "serve", "/outputs/deliberate-v2-merged",
+            "vllm", "serve", "/outputs/deliberate-chat-v4-adapter/checkpoint-10",
             "--served-model-name", "deliberate-v2",
             "--host", "0.0.0.0", "--port", "8000",
             "--dtype", "auto", "--moe-backend", "triton",
