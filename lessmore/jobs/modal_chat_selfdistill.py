@@ -10,7 +10,7 @@ import modal
 
 app = modal.App("more-chat-selfdistill")
 volume = modal.Volume.from_name("more-deliberate-training", create_if_missing=True)
-hf_secret = modal.Secret.from_name("huggingface-secret")
+hf_secret = modal.Secret.from_name("hf-token-deliberate")
 
 image = (
     modal.Image.from_registry("public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0", add_python="3.12")
