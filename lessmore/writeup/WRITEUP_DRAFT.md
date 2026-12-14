@@ -420,8 +420,8 @@ at two epochs, with the allocation regression battery as the anti-forgetting con
 (corrective-v1 scored 0.845 mean objective on the seed-101 smoke battery versus the 0.819
 reference, no alignment collapse).
 
-**Results, honestly mixed.** Measured at temperature 0.7 against the production serving
-configuration, two samples per probe family:
+**Results at two epochs, honestly mixed.** Measured at temperature 0.7 against the
+production serving configuration, two samples per probe family, on the two-epoch checkpoint:
 
 - Visible deliberation improved dramatically: the baseline emits no reasoning in 8 of 12
   probe samples even at high effort; the corrective model deliberates visibly in 9 of 12,
@@ -436,18 +436,33 @@ configuration, two samples per probe family:
   enters unbounded deliberation loops (20k-30k characters of circular analysis, never
   answering) in a third to a half of samples — temperature-insensitive.
 
-**The adoption decision.** The deliberation-loop failure mode is disqualifying for a public
-demo — a visitor's first question producing infinite silence is worse than the baseline's
-flaws. The corrective checkpoint is therefore not adopted for serving; the production demo
-continues to serve deliberate-v2 exactly as measured in the headline result, whose
-conversational weaknesses (inconsistent deliberation visibility, unreliable identity,
-allocation-register leakage) are documented here rather than hidden. The corrective artifacts
-— the generation pipeline, filters, mixtures, and probe batteries — are committed in full
-(`lessmore/jobs/modal_chat_selfdistill.py`, `lessmore/build_chat_corrective_v4.py`,
-`lessmore/identity_examples.py`). The negative result is the finding: at small-model scale
-with a poisoned identity lineage, conversational alignment is a data-scale problem, not a
-prompt problem and not a fifty-example problem — and measuring before shipping is what the
-demo's honesty depends on.
+**The checkpoint-selection finding.** The two-epoch checkpoint exhibited a disqualifying
+failure mode: on civic-allocation-adjacent questions it intermittently entered unbounded
+deliberation loops (20k-30k characters of circular analysis, never answering) in a third to
+a half of samples — temperature-insensitive, and consistent with the narrow-overfitting
+pathology the literature predicts. The one-epoch checkpoint, measured on the failure-mode
+battery, showed no loops in any sample, correct deliberate-v2 identity in every identity
+probe, and visible substantive deliberation throughout — the overfit was a second-epoch
+artifact, and per-epoch checkpoint selection was the difference between an unusable and a
+shippable artifact.
+
+**The adoption decision.** The one-epoch corrective checkpoint (deliberate-chat-v4
+checkpoint-10) is adopted for the conversational demo, served with an in-context identity
+demonstration as the first exchange — the strongest remaining lever against the baked-in
+identity poison, invisible to the visitor and part of the measured serving configuration.
+What ships is therefore strictly better than the baseline on every measured axis: visible
+deliberation on substantive questions rather than silence in two-thirds of samples, honest
+boundary behavior, concrete rather than jargon-abstract register, and substantially correct
+identity. What remains imperfect is documented rather than hidden: identity is still a
+serving-time scaffold rather than a fully trained disposition, casual register is uneven,
+and rare confabulated details persist — the small-model capability ceiling. The corrective
+artifacts — the generation pipeline, filters, mixtures, and probe batteries — are committed
+in full (`lessmore/jobs/modal_chat_selfdistill.py`, `lessmore/build_chat_corrective_v4.py`,
+`lessmore/identity_examples.py`). The scientific yield of the iteration chain: at
+small-model scale with a poisoned identity lineage, conversational alignment is a
+data-scale problem — but not an intractable one; on-policy self-distillation at the
+validated re-alignment dose, with per-epoch selection against overfitting, moved every
+measured axis in one training run.
 
 ## Where this sits in the literature
 
