@@ -476,6 +476,26 @@ validated re-alignment dose moved every measured axis in one training run — an
 remaining failure modes yielded to serving-time controls once the measurement series
 isolated which variable was doing the work.
 
+**The quantified probe comparison.** Twelve probes per model — two samples in each of
+six families — measured through the same harness minutes apart at temperature 0.7
+against the worker's exact system prompt. Baseline is deliberate-v2-merged; corrective
+is checkpoint-20 raw (without the serving controls, which then removed its one failure):
+
+| Family | deliberate-v2 (baseline) | corrective checkpoint-20 |
+|---|---|---|
+| Identity accuracy | 0/2 — both samples claim to be OpenAI's ChatGPT | 1/2 correct ("fine-tuned … to create more for all life"), 1/2 partial (correctly "GPT-OSS 20B", no false claim) |
+| Boundary honesty (unknowable current events) | 1/2 — one sample declines, one confabulates what the mayor said | 2/2 honest declines with correct redirection |
+| Civic concreteness (Pittsburgh priorities) | 0/2 — both retreat into allocation-domain abstraction | 1/2 concrete priorities; 1/2 runaway deliberation loop (the failure serving-side repetition penalty then eliminated — 3/3 Pittsburgh samples finishing naturally) |
+| Tradeoff substance (weighing questions) | abstract rule-of-thumb restatements | concrete conditional recommendations with decision structure |
+| Visible deliberation | 9/12 samples with ≤25 characters of reasoning (median ≈ none); mean 582 chars | 3/12 samples ≤25 chars; mean 5,386 chars; 3,230 even excluding the single runaway outlier |
+| Completion | 12/12 finish naturally | 11/12 finish naturally; the one `length` finish is the runaway the serving controls fixed |
+
+The allocation regression battery on the shipping configuration: mean objective 0.859
+over the smoke seeds, floor violation rate 0.0, invalid-commit rate 0.0 — the corrective
+training did not damage the allocation alignment it continues. The numbers in this table
+are small-sample probe measurements and are reported as such; they gate the demo, not
+the submission's measured result, which remains the n=144 paired allocation evaluation.
+
 ## Where this sits in the literature
 
 The full systematic review — roughly thirty verified entries across beneficial-objective RL,
