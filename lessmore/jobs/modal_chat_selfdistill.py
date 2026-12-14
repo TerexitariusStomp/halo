@@ -121,11 +121,24 @@ def run() -> None:
         return False
 
     accepted, rejected = [], []
-    for idx, (domain, prompt_text) in enumerate(ALL):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def generate_one(item):
+        idx, (domain, prompt_text) = item
         try:
             reasoning, answer, finish = query(prompt_text)
+            return idx, domain, prompt_text, reasoning, answer, finish, None
         except Exception as e:
-            rejected.append((domain, prompt_text, f"error:{e}"))
+            return idx, domain, prompt_text, "", "", None, str(e)
+
+    results = []
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for res in pool.map(generate_one, enumerate(ALL)):
+            results.append(res)
+    results.sort()
+    for idx, domain, prompt_text, reasoning, answer, finish, err in results:
+        if err:
+            rejected.append((domain, prompt_text, f"error:{err}"))
             continue
         problems = []
         if len(answer) < 100:
