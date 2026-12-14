@@ -27,7 +27,7 @@ def run() -> None:
             [
                 "bash", "-c",
                 "cd /repo && PYTHONPATH=/repo bash lessmore/score_model.sh "
-                "--model /outputs/deliberate-chat-v4-adapter/checkpoint-10 "
+                "--model /outputs/deliberate-chat-v4-adapter/checkpoint-20 "
                 "--seeds 101 --episodes 8 --outdir /outputs/chat-smoke-battery-v4",
             ],
         ),

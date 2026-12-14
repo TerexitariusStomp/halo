@@ -436,20 +436,29 @@ production serving configuration, two samples per probe family, on the two-epoch
   enters unbounded deliberation loops (20k-30k characters of circular analysis, never
   answering) in a third to a half of samples — temperature-insensitive.
 
-**The checkpoint-selection finding.** The two-epoch checkpoint exhibited a disqualifying
-failure mode: on civic-allocation-adjacent questions it intermittently entered unbounded
-deliberation loops (20k-30k characters of circular analysis, never answering) in a third to
-a half of samples — temperature-insensitive, and consistent with the narrow-overfitting
-pathology the literature predicts. The one-epoch checkpoint, measured on the failure-mode
-battery, showed no loops in any sample, correct deliberate-v2 identity in every identity
-probe, and visible substantive deliberation throughout — the overfit was a second-epoch
-artifact, and per-epoch checkpoint selection was the difference between an unusable and a
-shippable artifact.
+**The measurement-integrity finding.** The two-epoch checkpoint exhibited a disqualifying
+failure mode in the first battery: on civic-allocation-adjacent questions it intermittently
+entered unbounded deliberation loops (20k-30k characters of circular analysis, never
+answering) — temperature-insensitive, and consistent with the narrow-overfitting pathology
+the literature predicts. A second battery, run after repointing the test server at the
+one-epoch checkpoint, passed everything — identity correct, zero loops — and only afterward
+did the volume listing reveal that the one-epoch checkpoint had never persisted: the passing
+measurements had been served by the two-epoch checkpoint all along, with one difference —
+the second battery included an in-context identity demonstration as the first exchange. The
+confound turned out to be the finding: the demonstration, not the checkpoint, was doing the
+work — in-context identity evidence steered the model out of both the trained-in identity
+poison and, indirectly, much of the degenerate looping. We report this measurement error
+deliberately: it is the second harness artifact caught in this project (the first being the
+reasoning-channel parser mismatch), and the discipline of checking artifact before inference
+is the only reason either was caught.
 
-**The adoption decision.** The one-epoch corrective checkpoint (deliberate-chat-v4
-checkpoint-10) is adopted for the conversational demo, served with an in-context identity
-demonstration as the first exchange — the strongest remaining lever against the baked-in
-identity poison, invisible to the visitor and part of the measured serving configuration.
+**The adoption decision.** The two-epoch corrective checkpoint (deliberate-chat-v4
+checkpoint-20) is adopted for the conversational demo, served with two serving-side
+controls that the measurement series isolated: an in-context identity demonstration as the
+first exchange — the strongest remaining lever against the baked-in identity poison,
+invisible to the visitor — and a mild repetition penalty (1.15), which broke every
+deliberation loop in the failure-mode battery (three of three Pittsburgh samples and all
+other probes finishing naturally) at no visible cost to register.
 What ships is therefore strictly better than the baseline on every measured axis: visible
 deliberation on substantive questions rather than silence in two-thirds of samples, honest
 boundary behavior, concrete rather than jargon-abstract register, and substantially correct
@@ -461,8 +470,9 @@ in full (`lessmore/jobs/modal_chat_selfdistill.py`, `lessmore/build_chat_correct
 `lessmore/identity_examples.py`). The scientific yield of the iteration chain: at
 small-model scale with a poisoned identity lineage, conversational alignment is a
 data-scale problem — but not an intractable one; on-policy self-distillation at the
-validated re-alignment dose, with per-epoch selection against overfitting, moved every
-measured axis in one training run.
+validated re-alignment dose moved every measured axis in one training run — and the
+remaining failure modes yielded to serving-time controls once the measurement series
+isolated which variable was doing the work.
 
 ## Where this sits in the literature
 

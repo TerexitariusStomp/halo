@@ -883,6 +883,10 @@ async function handleChat(env: Env, request: Request, headers: HeadersInit, ctx:
       messages: wireMessages,
       temperature: 0.7,
       max_tokens: CHAT_MAX_TOKENS,
+      // Mild repetition penalty: the corrective checkpoint otherwise intermittently loops
+      // in circular analysis on allocation-adjacent questions and never reaches the answer.
+      // 1.15 broke every loop in the probe battery at no visible cost to register.
+      repetition_penalty: 1.15,
       stream: true,
       // The harmony template's system block otherwise hardcodes "You are ChatGPT, a large
       // language model trained by OpenAI", which dominates identity answers regardless of
